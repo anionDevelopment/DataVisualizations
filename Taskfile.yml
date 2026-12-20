@@ -1,0 +1,53 @@
+version: '3'
+
+tasks:
+
+  BaseBuildAllCodeunits:
+    desc: "Base: Build all codeunits"
+    silent: true
+    dir: "."
+    cmds:
+      - "scbuildcodeunits {{.CLI_ARGS}}"
+    aliases:
+      - basebuildallcodeunits
+      - bb
+
+  BaseExampleStart:
+    desc: "Base: Example start"
+    silent: true
+    dir: "./WorldExplorer/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
+    cmds:
+      - "python StartExample.py {{.CLI_ARGS}}"
+    aliases:
+      - baseexamplestart
+      - beu
+
+  BaseExampleStop:
+    desc: "Base: Example stop"
+    silent: true
+    dir: "./WorldExplorer/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
+    cmds:
+      - "python StopExample.py {{.CLI_ARGS}}"
+    aliases:
+      - baseexamplestop
+      - bed
+
+  RunFrontend:
+    desc: "Run: Frontend"
+    silent: true
+    dir: "./WorldExplorerWebsite"
+    cmds:
+      - "npm run start {{.CLI_ARGS}}"
+    aliases:
+      - runfrontend
+      - rf
+
+  UpdateVisualRegressionBaselines:
+    desc: "Update: Visual-regression-baselines"
+    silent: true
+    dir: "./Other/Scripts"
+    cmds:
+      - "python UpdateVisualRegressionBaselines.py {{.CLI_ARGS}}"
+    aliases:
+      - updatevisualregressionbaselines
+      - uvrb

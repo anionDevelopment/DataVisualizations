@@ -1,0 +1,143 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "WorldExplorerWebsite": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "defaultConfiguration": "Development",
+          "builder": "@angular/build:application",
+          "configurations": {
+            "Productive": {
+              "optimization": true,
+              "sourceMap": false,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "700kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "QualityCheck": {
+              "optimization": true,
+              "sourceMap": false,
+              "outputHashing": "all"
+            },
+            "Development": {
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "options": {
+            "outputPath": {
+              "base": "Other/Artifacts/BuildResult_WebApplication",
+              "browser": ""
+            },
+            "extractLicenses": true,
+            "index": "src/index.html",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "src/assets",
+              {
+                "glob": "DataVisualizationsLogo.*",
+                "input": "Other/Resources/Logo"
+              },
+              {
+                "glob": "*.json",
+                "input": "Other/Resources/CountryData",
+                "output": "data"
+              }
+            ],
+            "styles": [
+              "node_modules/@fontsource/roboto/400.css",
+              "node_modules/@fontsource/roboto/500.css",
+              "node_modules/@fontsource/material-icons/index.css",
+              "src/styles.scss"
+            ],
+            "scripts": [],
+            "browser": "src/main.ts"
+          }
+        },
+        "serve": {
+          "defaultConfiguration": "Development",
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "Productive": {
+              "buildTarget": "WorldExplorerWebsite:build:Productive"
+            },
+            "QualityCheck": {
+              "buildTarget": "WorldExplorerWebsite:build:QualityCheck"
+            },
+            "Development": {
+              "buildTarget": "WorldExplorerWebsite:build:Development"
+            }
+          },
+          "options": {
+            "port": 4200
+          }
+        },
+        "test": {
+          "defaultConfiguration": "Development",
+          "builder": "@angular/build:unit-test",
+          "configurations": {
+            "Productive": {
+              "buildTarget": "WorldExplorerWebsite:build:Productive"
+            },
+            "QualityCheck": {
+              "buildTarget": "WorldExplorerWebsite:build:QualityCheck"
+            },
+            "Development": {
+              "buildTarget": "WorldExplorerWebsite:build:Development"
+            }
+          },
+          "options": {
+            "runner": "vitest",
+            "runnerConfig": "vitest-base.config.ts",
+            "tsConfig": "tsconfig.spec.json",
+            "coverage": true,
+            "coverageReporters": [
+              "cobertura",
+              "text-summary"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "schematicCollections": [
+      "@angular-eslint/schematics"
+    ],
+    "analytics": false
+  }
+}

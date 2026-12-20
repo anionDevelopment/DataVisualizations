@@ -1,0 +1,16 @@
+Other/Resources/CA
+Other/Resources/DevelopmentCertificate
+Other/Resources/CycloneDXCLI
+Other/Resources/PlantUML
+Other/Resources/Artifacts
+Other/Logs
+
+/.notes/
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/*.lock
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/*.lock
+/.notes/
+__pycache__/

@@ -1,0 +1,105 @@
+{
+  "folders": [
+    {
+      "path": ".",
+      "name": "Entire project"
+    }
+  ],
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Base: Build all codeunits",
+        "command": "scbuildcodeunits",
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "aliases": [
+          "bb"
+        ],
+        "allowcustomarguments": true
+      },
+      {
+        "label": "Base: Example start",
+        "command": "python StartExample.py",
+        "args": [],
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}/WorldExplorer/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
+        },
+        "aliases": [
+          "beu"
+        ],
+        "allowcustomarguments": true
+      },
+      {
+        "label": "Base: Example stop",
+        "command": "python StopExample.py",
+        "args": [],
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}/WorldExplorer/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
+        },
+        "aliases": [
+          "bed"
+        ],
+        "allowcustomarguments": true
+      },
+      {
+        "label": "Run: Frontend",
+        "command": "npm run start",
+        "args": [],
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}/WorldExplorerWebsite"
+        },
+        "aliases": [
+          "rf"
+        ],
+        "allowcustomarguments": true
+      },
+      {
+        "label": "Update: Visual-regression-baselines",
+        "command": "python UpdateVisualRegressionBaselines.py",
+        "args": [],
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}/Other/Scripts"
+        },
+        "aliases": [
+          "uvrb"
+        ],
+        "allowcustomarguments": true
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Debug current file",
+        "type": "python",
+        "request": "launch",
+        "program": "${file}",
+        "console": "integratedTerminal"
+      }
+    ]
+  },
+  "settings": {
+    "terminal.integrated.cwd": "${workspaceFolder}",
+    "window.title": "${dirty} ${rootName}",
+    "files.exclude": {
+      ".coverage": true,
+      "TestResults": true,
+      ".vs": true
+    },
+    "spellright.language": [
+      "en"
+    ],
+    "spellright.documentTypes": [
+      "markdown",
+      "plaintext"
+    ]
+  }
+}

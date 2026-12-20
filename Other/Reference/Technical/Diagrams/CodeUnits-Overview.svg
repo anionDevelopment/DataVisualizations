@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-diagram-type="DESCRIPTION" style="width:1325px;height:297px;background:#FFFFFF;" width="1325px" height="297px" viewBox="0 0 1325 297" zoomAndPan="magnify" preserveAspectRatio="none" contentStyleType="text/css">
+  <defs />
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="title" data-source-line="2">
+      <text x="532.573" y="22.995" fill="#000" font-size="14" textLength="253.217" font-weight="700" font-family="'DejaVu Sans'">CodeUnits of DataVisualizations</text>
+    </g>
+    <g class="entity" data-qualified-name="WorldExplorerWebsite" id="ent0001" data-source-line="4">
+      <rect x="455.35" y="150.597" width="196.167" height="46.297" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <rect x="631.517" y="155.597" width="15" height="10" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <rect x="629.517" y="157.597" width="4" height="2" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <rect x="629.517" y="161.597" width="4" height="2" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <text x="470.35" y="183.592" fill="#000" font-size="14" textLength="156.167" font-family="'DejaVu Sans'">WorldExplorerWebsite</text>
+    </g>
+    <g class="entity" data-qualified-name="WorldExplorerWebsiteNote" id="ent0002" data-source-line="6">
+      <path d="M6,256.897 L6,282.03 A0,0 0 0 0 6,282.03 L1100.871,282.03 A0,0 0 0 0 1100.871,282.03 L1100.871,266.897 L1090.871,256.897 L557.44,256.897 L553.44,196.957 L549.44,256.897 L6,256.897 A0,0 0 0 0 6,256.897" style="stroke:#181818;stroke-width:0.5;" fill="#FEFFDD" />
+      <path d="M1090.871,256.897 L1090.871,266.897 L1100.871,266.897 L1090.871,256.897" style="stroke:#181818;stroke-width:0.5;" fill="#FEFFDD" />
+      <text x="12" y="273.964" fill="#000" font-size="13" textLength="1073.871" font-family="'DejaVu Sans'">WorldExplorerWebsite is an Angular-web-application which shows the earth as interactive globe on which the borders of a country are highlighted when it is clicked.</text>
+    </g>
+    <g class="entity" data-qualified-name="WorldExplorer" id="ent0004" data-source-line="10">
+      <rect x="705.67" y="44.297" width="139.538" height="46.297" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <rect x="825.208" y="49.297" width="15" height="10" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <rect x="823.208" y="51.297" width="4" height="2" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <rect x="823.208" y="55.297" width="4" height="2" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <text x="720.67" y="77.292" fill="#000" font-size="14" textLength="99.538" font-family="'DejaVu Sans'">WorldExplorer</text>
+    </g>
+    <g class="entity" data-qualified-name="WorldExplorerNote" id="ent0005" data-source-line="12">
+      <path d="M686.5,161.177 L686.5,186.31 A0,0 0 0 0 686.5,186.31 L1310.362,186.31 A0,0 0 0 0 1310.362,186.31 L1310.362,171.177 L1300.362,161.177 L976.69,161.177 L823.82,91.077 L968.69,161.177 L686.5,161.177 A0,0 0 0 0 686.5,161.177" style="stroke:#181818;stroke-width:0.5;" fill="#FEFFDD" />
+      <path d="M1300.362,161.177 L1300.362,171.177 L1310.362,171.177 L1300.362,161.177" style="stroke:#181818;stroke-width:0.5;" fill="#FEFFDD" />
+      <text x="692.5" y="178.244" fill="#000" font-size="13" textLength="602.862" font-family="'DejaVu Sans'">WorldExplorer is the container-image which hosts WorldExplorerWebsite as a static website.</text>
+    </g>
+    <g class="link" data-entity-1="ent0004" data-entity-2="ent0001" id="lnk7" data-source-line="16" data-link-type="dependency">
+      <path d="M727.26,91.077 C690.03,108.577 643.256,130.551 606.036,148.031" style="stroke:#181818;stroke-width:1;" fill="none" id="WorldExplorer-to-WorldExplorerWebsite" />
+      <polygon points="601.51,150.157,611.357,149.952,606.036,148.031,607.956,142.71,601.51,150.157" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" />
+    </g>
+  </g>
+</svg>

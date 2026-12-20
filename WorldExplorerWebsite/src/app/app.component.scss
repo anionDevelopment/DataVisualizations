@@ -1,0 +1,31 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.toolbar {
+  gap: 0.5rem;
+}
+
+/* Moves the color-scheme-toggle-button to the right end of the toolbar. */
+.toolbar-spacer {
+  flex: 1;
+}
+
+.content {
+  flex: 1;
+}
+
+.menu {
+  width: 16rem;
+}
+
+main {
+  box-sizing: border-box;
+  padding: 0 1rem 1rem;
+}
+
+.view {
+  padding-top: 1rem;
+}

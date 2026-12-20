@@ -1,0 +1,183 @@
+:host {
+  display: block;
+}
+
+/*
+ * The globe uses the whole width of the page and the height of the screen without the toolbar, the tabs and the spaces around
+ * the globe. The globe itself is as large as the smaller side of this area, but when it is zoomed in, it fills the whole area.
+ */
+.globe-container {
+  --globe-area-height: calc(100vh - 11rem);
+  position: relative;
+  width: 100%;
+  height: var(--globe-area-height);
+  overflow: hidden;
+}
+
+.globe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  /* Without this a touch-gesture on the globe would scroll the page instead of rotating the globe. */
+  touch-action: none;
+  user-select: none;
+
+  &.dragging {
+    cursor: grabbing;
+  }
+
+  /* A click focuses the globe as well, but only a focus by the keyboard is shown, because only then the user needs to see where the focus is. */
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mat-sys-primary);
+    outline-offset: -2px;
+  }
+}
+
+.ocean {
+  fill: #a8d0ee;
+  stroke: #5b8db8;
+  stroke-width: 1;
+}
+
+.graticule {
+  fill: none;
+  stroke: #ffffff;
+  stroke-opacity: 0.4;
+  stroke-width: 0.5;
+  pointer-events: none;
+}
+
+/* The borders of all countries are always shown, but discreetly; the borders of the selected country are highlighted by ".selected-country-border". */
+.country {
+  fill: #e4dcc8;
+  stroke: #a89e86;
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+  cursor: pointer;
+
+  &:hover {
+    fill: #d6ccb2;
+  }
+
+  &.selected {
+    fill: #f2c66d;
+  }
+
+  /* The rectangular focus-ring of the browser does not fit the shape of a country, so a focused country is highlighted by its color instead. */
+  &:focus {
+    outline: none;
+  }
+
+  /* A stroke and not a fill, so that a focused country which is selected still shows the color of the selection. */
+  &:focus-visible {
+    stroke: var(--mat-sys-primary);
+    stroke-width: 1.5;
+  }
+}
+
+/* Drawn above all countries so that no neighbor covers a part of the borders. */
+.selected-country-border {
+  fill: none;
+  stroke: #b3261e;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* The popup stands above the anchor-point and points at it with its lower edge. It lets every pointer-event through, so that it does not block the globe. */
+/* The square of the coordinate-system of the svg-element (see PlacementOnScreen in globe.component.ts). */
+.popup-area {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100%, var(--globe-area-height));
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.country-popup {
+  position: absolute;
+  box-sizing: border-box;
+  /*
+   * The width of the popup and of its label-column are fixed and do not depend on the content, because the browsers measure a
+   * text slightly differently, so a width which comes from the content would make the popup look different in different browsers.
+   */
+  width: 26rem;
+  overflow-y: auto;
+  transform: translate(-50%, calc(-100% - 0.5rem));
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--mat-sys-corner-small);
+  background-color: var(--mat-sys-inverse-surface);
+  color: var(--mat-sys-inverse-on-surface);
+  font: var(--mat-sys-body-small);
+  box-shadow: var(--mat-sys-level2);
+  /* The area around the popup does not take the pointer, but the popup does, so that its content can be scrolled. */
+  pointer-events: auto;
+
+  &.opens-below {
+    transform: translate(-50%, 0.5rem);
+  }
+}
+
+.popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.country-name {
+  font: var(--mat-sys-title-small);
+}
+
+/* A small, unobtrusive button; its touch-target is reduced so that it does not enlarge the header of the popup. */
+.close-button {
+  --mat-icon-button-state-layer-size: 1.5rem;
+  --mat-icon-button-touch-target-display: none;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  margin: -0.25rem -0.25rem 0 0;
+  /* Gray in both color-schemes: the color of the text of the popup, but only partly opaque. */
+  color: color-mix(in srgb, var(--mat-sys-inverse-on-surface) 60%, transparent);
+
+  mat-icon {
+    font-size: 1.125rem;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+
+.country-facts {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  row-gap: 0.125rem;
+  margin: 0.25rem 0;
+
+  dt {
+    opacity: 0.8;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.zoom-controls {
+  position: absolute;
+  /* The touch-target of a mini-fab is larger than the button, so the buttons keep that distance to the edge; otherwise the touch-target would make the page scrollable. */
+  right: 0.25rem;
+  bottom: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}

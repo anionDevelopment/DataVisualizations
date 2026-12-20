@@ -1,0 +1,282 @@
+import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath, GeoPermissibleObjects } from 'd3-geo';
+import { CountryDataRepository } from '../country-data/country-data-repository';
+import { CountryFact, describeCountry } from '../country-data/country-facts';
+import { Country } from './country';
+import { loadWorldCountries } from './country-repository';
+import { degreesPerPixel, GlobeRotation, rotateBy } from './globe-rotation';
+import { zoomBy } from './globe-zoom';
+import { PointerGesture } from './pointer-gesture';
+
+/** A point on the earth: [longitude, latitude] in degrees. */
+type GeographicCoordinates = [number, number];
+
+/**
+ * How the coordinate-system of the svg-element is placed on the screen. The svg-element fills the whole available area, which
+ * is usually wider than high, and shows its square coordinate-system as large as possible and centered in it ("xMidYMid meet");
+ * what is drawn outside of that square (a zoomed globe for example) is visible in the rest of the area.
+ */
+interface PlacementOnScreen {
+  /** The number of screen-pixels per unit of the coordinate-system. */
+  readonly scale: number;
+  /** The screen-position of the origin of the coordinate-system. */
+  readonly left: number;
+  readonly top: number;
+}
+
+function placementOnScreen(rectangle: DOMRect): PlacementOnScreen {
+  const scale = Math.min(rectangle.width, rectangle.height) / viewBoxSize;
+  return {
+    scale,
+    left: rectangle.left + (rectangle.width - viewBoxSize * scale) / 2,
+    top: rectangle.top + (rectangle.height - viewBoxSize * scale) / 2,
+  };
+}
+
+/** A country together with its outline as it is currently visible on the globe. */
+interface VisibleCountry {
+  readonly country: Country;
+  readonly path: string;
+}
+
+/** The selected country together with the point on the earth at which the popup with its name is shown. */
+interface CountrySelection {
+  readonly country: Country;
+  readonly anchor: GeographicCoordinates;
+}
+
+/**
+ * The popup which shows the name and the properties of the selected country, positioned relatively to the square of the
+ * coordinate-system of the svg-element (see PlacementOnScreen).
+ * It opens below its anchor if the anchor is in the upper half of the globe and above it otherwise, and its height is limited to
+ * the space on that side, so that it stays within the globe; if its content is higher, it can be scrolled.
+ */
+interface CountryPopup {
+  readonly name: string;
+  readonly leftInPercent: number;
+  readonly topInPercent: number;
+  readonly opensBelow: boolean;
+  readonly maxHeightInPercent: number;
+}
+
+/** The radius of the globe at the zoom 1 in the coordinate-system of the svg-element. */
+const radius = 290;
+/** The size of the svg-element in its own coordinate-system. */
+const viewBoxSize = 600;
+/** The rotation which the globe has initially. It shows Europe and Africa. */
+const initialRotation: GlobeRotation = [-10, -30];
+/** The rotation which one press of an arrow-key causes at the zoom 1, in degrees. At a larger zoom the step is smaller by the zoom, so that the surface moves equally far on the screen. */
+const keyboardRotationStep = 10;
+/** The factor by which one press of a zoom-button or of a zoom-key changes the zoom. */
+const zoomStep = 1.5;
+/** Converts the scroll-distance of the mouse-wheel into a zoom-factor: one usual step of a wheel (100) changes the zoom by about 22 percent. */
+const wheelZoomSensitivity = 0.002;
+/** The distance between the popup and the edge of the globe, in percent of the size of the globe. */
+const popupMarginInPercent = 3;
+/** The distance in pixels which the pointer has to travel while it is pressed so that the gesture counts as drag and not as click. */
+const dragThreshold = 5;
+
+/**
+ * Shows the earth as globe. It can be rotated by dragging it or by the arrow-keys and zoomed by the mouse-wheel, by the
+ * zoom-buttons or by the keys "+" and "-". The borders of all countries are shown discreetly. A click on a country selects it,
+ * which highlights its borders and shows its name and its properties in a popup at the clicked point; a click on the ocean or the escape-key
+ * removes the selection.
+ */
+@Component({
+  selector: 'app-globe',
+  imports: [MatButtonModule, MatIconModule],
+  templateUrl: './globe.component.html',
+  styleUrl: './globe.component.scss',
+  host: {
+    '(window:pointermove)': 'onPointerMove($event)',
+    '(window:pointerup)': 'onPointerUp()',
+    '(window:pointercancel)': 'onPointerUp()',
+  },
+})
+export class GlobeComponent {
+
+  public readonly viewBox = `0 0 ${viewBoxSize} ${viewBoxSize}`;
+  public readonly countries: readonly Country[] = loadWorldCountries();
+  public readonly rotation = signal<GlobeRotation>(initialRotation);
+  public readonly zoom = signal(1);
+  public readonly selection = signal<CountrySelection | null>(null);
+  public readonly isDragging = signal(false);
+
+  /** The data of the countries, or null while it is loaded. */
+  private readonly countryDataSet = toSignal(inject(CountryDataRepository).loadCountryDataSet(), { initialValue: null });
+  private readonly svgElement = viewChild.required<ElementRef<SVGSVGElement>>('globe');
+  private readonly pointerGesture = new PointerGesture(dragThreshold);
+  /** The rotation which one screen-pixel of pointer-movement causes during the current drag. */
+  private dragDegreesPerPixel = 0;
+  private readonly keyboardActions = new Map<string, () => void>([
+    ['ArrowLeft', () => this.rotateByKeyboard(-1, 0)],
+    ['ArrowRight', () => this.rotateByKeyboard(1, 0)],
+    ['ArrowUp', () => this.rotateByKeyboard(0, -1)],
+    ['ArrowDown', () => this.rotateByKeyboard(0, 1)],
+    ['+', () => this.zoomIn()],
+    ['-', () => this.zoomOut()],
+    ['Escape', () => this.clearSelection()],
+  ]);
+
+  private readonly projection = computed(() => geoOrthographic()
+    .scale(radius * this.zoom())
+    .translate([viewBoxSize / 2, viewBoxSize / 2])
+    .rotate([...this.rotation()]));
+
+  private readonly pathGenerator = computed(() => geoPath(this.projection()));
+
+  public readonly selectedCountry = computed(() => this.selection()?.country ?? null);
+  public readonly spherePath = computed(() => this.toPath({ type: 'Sphere' }));
+  public readonly graticulePath = computed(() => this.toPath(geoGraticule10()));
+
+  /** The countries which are at least partially on the visible side of the globe. */
+  public readonly visibleCountries = computed<VisibleCountry[]>(() => this.countries
+    .map(country => ({ country, path: this.toPath(country.feature) }))
+    .filter(visibleCountry => visibleCountry.path.length > 0));
+
+  /** The highlighted outline of the selected country, or an empty string if no country is selected or if it is on the hidden side of the globe. */
+  public readonly selectedCountryPath = computed(() => {
+    const selectedCountry = this.selectedCountry();
+    return selectedCountry === null ? '' : this.toPath(selectedCountry.feature);
+  });
+
+  /**
+   * The popup with the name of the selected country. It follows its anchor when the globe is rotated or zoomed, and it is
+   * hidden while the anchor is on the hidden side of the globe. While the anchor is outside of the visible area, the popup is
+   * cut off by the edge of that area like the globe itself.
+   */
+  public readonly popup = computed<CountryPopup | null>(() => {
+    const selection = this.selection();
+    if (selection === null) {
+      return null;
+    }
+    const rotation = this.rotation();
+    const centerOfView: GeographicCoordinates = [-rotation[0], -rotation[1]];
+    if (geoDistance(selection.anchor, centerOfView) >= Math.PI / 2) {
+      return null;
+    }
+    const point = this.projection()(selection.anchor);
+    if (point === null) {
+      return null;
+    }
+    const leftInPercent = point[0] / viewBoxSize * 100;
+    const topInPercent = point[1] / viewBoxSize * 100;
+    const opensBelow = topInPercent < 50;
+    const maxHeightInPercent = (opensBelow ? 100 - topInPercent : topInPercent) - popupMarginInPercent;
+    return { name: selection.country.name, leftInPercent, topInPercent, opensBelow, maxHeightInPercent };
+  });
+
+  /**
+   * The properties of the selected country, or null if no country is selected or while the data of the countries is loaded.
+   * A country of the globe for which there is no data (for example a territory which is not an independent country) has
+   * every property unknown.
+   */
+  public readonly selectedCountryFacts = computed<CountryFact[] | null>(() => {
+    const selectedCountry = this.selectedCountry();
+    const countryDataSet = this.countryDataSet();
+    if (selectedCountry === null || countryDataSet === null) {
+      return null;
+    }
+    const countryData = selectedCountry.isoNumericCode === null ? undefined : countryDataSet.countriesByNumericCode.get(selectedCountry.isoNumericCode);
+    return describeCountry(countryData ?? null, countryDataSet.languageNamesByIso6393Code);
+  });
+
+  /** Starts a drag. */
+  public onPointerDown(event: PointerEvent): void {
+    // The svg-element is scaled to the available space, so the radius on the screen differs from the radius in the coordinate-system of the svg-element.
+    const radiusOnScreen = radius * this.zoom() * placementOnScreen(this.svgElement().nativeElement.getBoundingClientRect()).scale;
+    this.dragDegreesPerPixel = degreesPerPixel(radiusOnScreen);
+    this.pointerGesture.begin(event.clientX, event.clientY);
+    this.isDragging.set(true);
+  }
+
+  public onPointerMove(event: PointerEvent): void {
+    const movement = this.pointerGesture.move(event.clientX, event.clientY);
+    if (movement !== null) {
+      this.rotateBy(movement.deltaX, movement.deltaY, this.dragDegreesPerPixel);
+    }
+  }
+
+  public onPointerUp(): void {
+    this.pointerGesture.end();
+    this.isDragging.set(false);
+  }
+
+  /** Selects the given country with the popup at the clicked point, unless the click is the end of a drag. */
+  public onCountryClick(country: Country, event: MouseEvent): void {
+    event.stopPropagation();
+    if (!this.pointerGesture.isDrag()) {
+      this.selection.set({ country, anchor: this.geographicCoordinatesOf(event) });
+    }
+  }
+
+  /** Removes the selection unless the click is the end of a drag. */
+  public onBackgroundClick(): void {
+    if (!this.pointerGesture.isDrag()) {
+      this.clearSelection();
+    }
+  }
+
+  /** Selects the given country by the keyboard. There is no clicked point, so the popup is shown at the center of the country. */
+  public selectCountryByKeyboard(country: Country, event: Event): void {
+    event.stopPropagation();
+    event.preventDefault();
+    this.selection.set({ country, anchor: geoCentroid(country.feature) });
+  }
+
+  public onKeyDown(event: KeyboardEvent): void {
+    const action = this.keyboardActions.get(event.key);
+    if (action !== undefined) {
+      event.preventDefault();
+      action();
+    }
+  }
+
+  /** Zooms by the mouse-wheel: scrolling up zooms in, scrolling down zooms out. */
+  public onWheel(event: WheelEvent): void {
+    event.preventDefault();
+    this.zoom.update(zoom => zoomBy(zoom, Math.exp(-event.deltaY * wheelZoomSensitivity)));
+  }
+
+  public zoomIn(): void {
+    this.zoom.update(zoom => zoomBy(zoom, zoomStep));
+  }
+
+  public zoomOut(): void {
+    this.zoom.update(zoom => zoomBy(zoom, 1 / zoomStep));
+  }
+
+  public clearSelection(): void {
+    this.selection.set(null);
+  }
+
+  /** Rotates the globe by one step; the directions are the ones in which the surface moves. */
+  private rotateByKeyboard(directionX: number, directionY: number): void {
+    this.rotateBy(directionX, directionY, keyboardRotationStep / this.zoom());
+  }
+
+  private rotateBy(deltaX: number, deltaY: number, degreesPerUnit: number): void {
+    this.rotation.update(rotation => rotateBy(rotation, deltaX, deltaY, degreesPerUnit));
+  }
+
+  /**
+   * Returns the point on the earth at which the given pointer-event occurred.
+   * @throws Error if the event did not occur on the globe; the caller only passes events which occurred on a country.
+   */
+  private geographicCoordinatesOf(event: MouseEvent): GeographicCoordinates {
+    const placement = placementOnScreen(this.svgElement().nativeElement.getBoundingClientRect());
+    const point: [number, number] = [(event.clientX - placement.left) / placement.scale, (event.clientY - placement.top) / placement.scale];
+    const coordinates = this.projection().invert?.(point) ?? null;
+    if (coordinates === null || coordinates.some(Number.isNaN)) {
+      throw new Error(`The point (${point[0]}, ${point[1]}) is not located on the globe.`);
+    }
+    return coordinates;
+  }
+
+  private toPath(object: GeoPermissibleObjects): string {
+    return this.pathGenerator()(object) ?? '';
+  }
+}
