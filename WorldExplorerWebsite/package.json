@@ -1,6 +1,6 @@
 {
   "name": "world-explorer-website",
-  "version": "0.1.0",
+  "version": "1.0.2",
   "scripts": {
     "build": "npm run build-QualityCheck",
     "build-Development": "ng build --configuration Development",
