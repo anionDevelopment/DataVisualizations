@@ -5,7 +5,7 @@ from ScriptCollection.TFCPS.TFCPS_CodeUnit_BuildCodeUnit import TFCPS_CodeUnit_B
 # The visual-regression-tests start the frontend from its source-code. This requires files which are not committed but
 # generated when building the codeunits (for example the installed npm-packages), so these codeunits are built (in this
 # order) before the baselines are updated.
-CODEUNITS_TO_BUILD_BEFORE_UPDATING_BASELINES = ["WorldExplorer"]
+CODEUNITS_TO_BUILD_BEFORE_UPDATING_BASELINES = ["WorldExplorerWebsite"]
 
 
 def build_codeunit(t: TFCPS_Generic_Functions, codeunit_name: str) -> None:

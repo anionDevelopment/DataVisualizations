@@ -1,9 +1,0 @@
-services:
-  worldexplorerc:
-    container_name: worldexplorerc
-    image: worldexplorerc:0.1.0
-    ports:
-    - 443:443
-    volumes:
-    - ./Volumes/worldexplorerc/Configuration:/Workspace/Configuration
-    - ./Volumes/worldexplorerc/Logs:/Workspace/Logs

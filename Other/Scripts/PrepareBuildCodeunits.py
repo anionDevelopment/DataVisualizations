@@ -10,8 +10,8 @@ from ScriptCollection.TFCPS.TFCPS_Generic import TFCPS_Generic_CLI, TFCPS_Generi
 # always show exactly the same picture.
 LOGO_NAME = "DataVisualizationsLogo"
 LOGO_SIZE_IN_UNITS = 64
-# The tile has the primary color of the theme of WorldExplorer (tone 40 of the azure-palette of Angular Material, see
-# WorldExplorer/src/styles.scss), the globe is drawn with white lines on it.
+# The tile has the primary color of the theme of WorldExplorerWebsite (tone 40 of the azure-palette of Angular Material, see
+# WorldExplorerWebsite/src/styles.scss), the globe is drawn with white lines on it.
 LOGO_TILE_COLOR = "#005CBB"
 LOGO_GLOBE_COLOR = "#FFFFFF"
 LOGO_GLOBE_CENTER = 32

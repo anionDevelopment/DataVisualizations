@@ -26,7 +26,7 @@
         "args": [],
         "type": "shell",
         "options": {
-          "cwd": "${workspaceFolder}/WorldExplorerC/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
+          "cwd": "${workspaceFolder}/WorldExplorer/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
         },
         "aliases": [
           "beu"
@@ -39,7 +39,7 @@
         "args": [],
         "type": "shell",
         "options": {
-          "cwd": "${workspaceFolder}/WorldExplorerC/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
+          "cwd": "${workspaceFolder}/WorldExplorer/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
         },
         "aliases": [
           "bed"
@@ -52,7 +52,7 @@
         "args": [],
         "type": "shell",
         "options": {
-          "cwd": "${workspaceFolder}/WorldExplorer"
+          "cwd": "${workspaceFolder}/WorldExplorerWebsite"
         },
         "aliases": [
           "rf"

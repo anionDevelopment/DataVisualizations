@@ -2,18 +2,18 @@
 skinparam defaultFontName "DejaVu Sans"
 title CodeUnits of DataVisualizations
 
+[WorldExplorerWebsite]
+note as WorldExplorerWebsiteNote
+  WorldExplorerWebsite is an Angular-web-application which shows the earth as interactive globe on which the borders of a country are highlighted when it is clicked.
+end note
+WorldExplorerWebsite .. WorldExplorerWebsiteNote
+
 [WorldExplorer]
 note as WorldExplorerNote
-  WorldExplorer is an Angular-web-application which shows the earth as interactive globe on which the borders of a country are highlighted when it is clicked.
+  WorldExplorer is the container-image which hosts WorldExplorerWebsite as a static website.
 end note
 WorldExplorer .. WorldExplorerNote
 
-[WorldExplorerC]
-note as WorldExplorerCNote
-  WorldExplorerC is the container-image which hosts WorldExplorer as a static website.
-end note
-WorldExplorerC .. WorldExplorerCNote
-
-WorldExplorerC --> WorldExplorer
+WorldExplorer --> WorldExplorerWebsite
 
 @enduml

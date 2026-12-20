@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "WorldExplorer": {
+    "WorldExplorerWebsite": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -84,13 +84,13 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "Productive": {
-              "buildTarget": "WorldExplorer:build:Productive"
+              "buildTarget": "WorldExplorerWebsite:build:Productive"
             },
             "QualityCheck": {
-              "buildTarget": "WorldExplorer:build:QualityCheck"
+              "buildTarget": "WorldExplorerWebsite:build:QualityCheck"
             },
             "Development": {
-              "buildTarget": "WorldExplorer:build:Development"
+              "buildTarget": "WorldExplorerWebsite:build:Development"
             }
           },
           "options": {
@@ -102,13 +102,13 @@
           "builder": "@angular/build:unit-test",
           "configurations": {
             "Productive": {
-              "buildTarget": "WorldExplorer:build:Productive"
+              "buildTarget": "WorldExplorerWebsite:build:Productive"
             },
             "QualityCheck": {
-              "buildTarget": "WorldExplorer:build:QualityCheck"
+              "buildTarget": "WorldExplorerWebsite:build:QualityCheck"
             },
             "Development": {
-              "buildTarget": "WorldExplorer:build:Development"
+              "buildTarget": "WorldExplorerWebsite:build:Development"
             }
           },
           "options": {

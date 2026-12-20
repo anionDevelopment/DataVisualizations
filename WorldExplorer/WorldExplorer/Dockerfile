@@ -17,15 +17,15 @@ RUN mkdir /Workspace && \
 
 WORKDIR /Workspace/Other/EntryPoint
 
-ADD Other/Resources/DependentCodeUnits/WorldExplorer/BuildResult_WebApplication /Workspace/Application/Frontend/WebApplicationFiles
+ADD Other/Resources/DependentCodeUnits/WorldExplorerWebsite/BuildResult_WebApplication /Workspace/Application/Frontend/WebApplicationFiles
 COPY Other/Resources/DevelopmentCertificate/DataVisualizationsDevelopmentCertificate.crt /Workspace/Other/Certificates
 COPY Other/Resources/DevelopmentCertificate/DataVisualizationsDevelopmentCertificate.key /Workspace/Other/Certificates
-COPY WorldExplorerC/nginx.conf /Workspace/Application/Frontend
-COPY WorldExplorerC/nginx.loadings-settings.conf /Workspace/Application/Frontend
+COPY WorldExplorer/nginx.conf /Workspace/Application/Frontend
+COPY WorldExplorer/nginx.loadings-settings.conf /Workspace/Application/Frontend
 
-COPY WorldExplorerC/EntryPoint.sh /Workspace/Other/EntryPoint
+COPY WorldExplorer/EntryPoint.sh /Workspace/Other/EntryPoint
 RUN chmod +x /Workspace/Other/EntryPoint/EntryPoint.sh
-COPY WorldExplorerC/HealthCheck.sh /Workspace/Other/EntryPoint
+COPY WorldExplorer/HealthCheck.sh /Workspace/Other/EntryPoint
 RUN chmod +x /Workspace/Other/EntryPoint/HealthCheck.sh
 
 HEALTHCHECK --interval=30s --timeout=20s --start-period=2m CMD ./HealthCheck.sh

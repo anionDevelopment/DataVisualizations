@@ -1,12 +1,15 @@
-from ScriptCollection.TFCPS.NodeJS.TFCPS_CodeUnitSpecific_NodeJS import TFCPS_CodeUnitSpecific_NodeJS_Functions,TFCPS_CodeUnitSpecific_NodeJS_CLI
+from ScriptCollection.GeneralUtilities import Platform
+from ScriptCollection.TFCPS.Docker.TFCPS_CodeUnitSpecific_Docker import TFCPS_CodeUnitSpecific_Docker_Functions,TFCPS_CodeUnitSpecific_Docker_CLI
 
 
 def build():
-    tf:TFCPS_CodeUnitSpecific_NodeJS_Functions=TFCPS_CodeUnitSpecific_NodeJS_CLI.parse(__file__)
-    tf.build()
-    #the maintenance-page is part of the build-result because it is a page of the website and not of the webserver
-    #which serves it: WorldExplorerC shows it while the maintenance-mode is switched on (see that codeunit's Usage.md).
-    tf.add_maintenance_site(tf.get_product_name())
+    platforms:list[Platform] = [
+            Platform.Linux_AMD64,
+            Platform.Linux_ARM64,
+    ]
+    tf:TFCPS_CodeUnitSpecific_Docker_Functions=TFCPS_CodeUnitSpecific_Docker_CLI.parse(__file__)
+    tf.build(platforms,{})
+    tf.tfcps_Tools_General.merge_sbom_file_from_dependent_codeunit_into_this(tf.get_codeunit_folder(),tf.get_codeunit_name(),"WorldExplorerWebsite",tf.use_cache())
 
 
 if __name__ == "__main__":

@@ -2,8 +2,14 @@
 
 ## Requirements
 
-- To build the codeunit in the standardized container (`scbuildcodeunits -c`): Python with the package `ScriptCollection` and Docker.
-- To run the scripts of this codeunit directly on the local machine: Python with the package `ScriptCollection`, Node.js with npm, `cyclonedx-npm` (creates the BOM in `Build.py`), `docfx` (generates the reference in `GenerateReference.py`) and Docker (runs the visual-regression-tests in `RunTestcases.py` and `UpdateVisualRegressionBaselines.py` in the playwright-container).
+The following tools from the [tools-list](https://github.com/anionDev/ScriptCollection/blob/main/ScriptCollection/Other/Reference/ReferenceContent/Articles/RequirementsForCommonProjectStructure.md#Tools) are required to build this code-unit:
+
+- `docfx`
+- `docker`
+- `git`
+- `gitversion`
+- `python`
+- `scriptcollection`
 
 ## IDE
 

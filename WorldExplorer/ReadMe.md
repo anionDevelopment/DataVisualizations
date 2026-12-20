@@ -2,53 +2,64 @@
 
 ## Purpose
 
-`WorldExplorer` is an Angular-web-application which shows the earth as interactive globe. It uses Material Design (Angular Material, Material 3, light and dark color-scheme):
+`WorldExplorer` is the container-image which hosts `WorldExplorerWebsite` - the web-application of the DataVisualizations-product - as a
+static website. It contains no source-code of its own: its whole content is the image-definition (a `Dockerfile`, an
+entry-point, a health-check and the nginx-configuration) plus the scripts which the CommonProjectStructure requires
+of every codeunit. The website itself is developed in `WorldExplorerWebsite`, which this codeunit declares as its only
+dependent codeunit and whose build-result it packages.
 
-- The globe can be rotated by dragging it with the pointer (mouse, pen or touch) or, when it has the focus, by the arrow-keys.
-- The globe can be zoomed in up to the factor 8 by the mouse-wheel, by the zoom-buttons next to it or, when it has the focus, by the keys `+` and `-`. The zoom is always directed to the center of the view; zooming with two fingers is not supported. The view of the globe uses the whole width of the page, so a zoomed globe fills it completely.
-- The page has two tabs: "Globe" shows the globe, "Table" shows the data of all countries as table with one row per country and one column per property, formatted like in the popup. The table is scrolled within its own area, so its header-row stays visible.
-- The borders of all countries are always shown discreetly. A click on a country highlights the borders of that country and shows its name and its properties (for example its population, its GDP and its Human Development Index, each with the year of the value) in a popup at the clicked point. A value which is not known is shown as "unknown". The popup follows that point when the globe is rotated or zoomed.
-- A click on the ocean, the close-button ("x") at the top right of the popup or the escape-key removes the selection. A country which has the focus can be selected by the enter- or the space-key as well; then the popup is shown at the center of the country.
-- The button at the top left opens the menu, which has no entries yet.
-- The color-scheme-toggle-button at the top right (`@aniondev/ngx-darkmode-toggle-button`) switches between "Light", "System" and "Dark"; the default is "System", which follows the operating-system. A change is applied immediately. The component stores the chosen mode in the localStorage of the browser (key `theme`), so the choice is kept after a reload.
+It is its own codeunit and not a part of `WorldExplorerWebsite` because it is a deliverable of its own: `WorldExplorerWebsite` produces a
+folder of files, `WorldExplorer` produces a container-image, and both are built, versioned and published separately.
 
-## Implementation
+## What the image contains
 
-The globe is rendered as svg-element in the orthographic projection of [d3-geo](https://d3js.org/d3-geo). The countries are taken from the 1:110m-scale-dataset of [Natural Earth](https://www.naturalearthdata.com/) (public domain) as provided by the npm-package [world-atlas](https://github.com/topojson/world-atlas) in the TopoJSON-format, which is converted by [topojson-client](https://github.com/topojson/topojson-client). The code is located in `src/app/modules/globe`.
+The image is built on Debian and installs nginx. The layout inside the container is:
 
-The properties of the countries are taken from `data/Countries.json` and the names of the languages from `data/Languages.json`, which are the files of `Other/Resources/CountryData` of the repository (copied into the codeunit by `Other/CommonTasks.py` and delivered by the "assets"-section of `angular.json`). A language is always shown by its name and not by its code, and the currencies of a country are shown as one property, for example `Euro (EUR aka "€")`. The files are loaded once as separate files when the application starts, so they do not enlarge the bundle. A country of the globe is assigned to its data only by its numeric ISO-3166-1-code; a country of the globe which has no such code or no data (for example a territory which is not an independent country) shows every property as "unknown". The code is located in `src/app/modules/country-data`.
+| Path                                                                         | Content                                                                                                                |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `/Workspace/Application/Frontend/WebApplicationFiles`                        | The build-result of `WorldExplorerWebsite` (`BuildResult_WebApplication`), including the generated maintenance-page.   |
+| `/Workspace/Application/Frontend/nginx.conf`, `nginx.loadings-settings.conf` | The configuration of the webserver.                                                                                    |
+| `/Workspace/Other/Certificates`                                              | The development-certificate of the product, used for the HTTPS-endpoint.                                               |
+| `/Workspace/Configuration`                                                   | Mount-point for the configuration of a running container (currently only the optional file `MaintenanceMode.enabled`). |
+| `/Workspace/Logs`                                                            | Mount-point for the access-log and the error-log of the webserver.                                                     |
 
-`d3-geo` is pinned to `3.1.1` and excluded from the dependency-update (see `updatesettings` in `WorldExplorer.codeunit.xml`), because the published package of version `3.1.2` does not contain the entry-file which its `package.json` references.
+The container listens on 8080 (HTTP) and on 443 (HTTPS, with the development-certificate). How it is meant to be
+hosted, which routes it answers and how the maintenance-mode is switched is documented in
+[Usage.md](./Other/Reference/ReferenceContent/Articles/Usage.md).
 
-## Licenses of the used third-party software
+## The development-certificate
 
-The build writes the licenses of all third-party packages which are contained in the application into `3rdpartylicenses.txt` next to `index.html` (`extractLicenses` in `angular.json`), so that this file is deployed together with the application. The page itself does not link it.
-
-## Bundle-size
-
-The warning-threshold of the initial bundle of the `Productive`-configuration is 700 kB instead of the default of 500 kB, because the bundle contains Angular Material (among others its tabs and its table) and the map-data (about 110 kB). The initial bundle has about 680 kB; compressed, it is transferred with about 175 kB. The data of the countries (`data/Countries.json`) is not part of the bundle.
+The certificate which the HTTPS-endpoint uses is the development-certificate of the product: it is generated by
+`Other/Scripts/PrepareBuildCodeunits.py` of the repository into `Other/Resources/DevelopmentCertificate`, copied
+into this codeunit by `Other/CommonTasks.py` and is neither published nor trusted by anything. It exists so that
+the whole website can be tried out over HTTPS on a development-machine without setting up a reverse-proxy first.
+A productive installation terminates TLS in its own reverse-proxy in front of this container.
 
 ## Build and test
 
-The codeunit is built and tested by the scripts of the CommonProjectStructure, so it is built by the pipeline of the repository (`task bb` in the repository-root) and not by calling the Angular-CLI directly. The scripts are `Other/Build/Build.py`, `Other/QualityCheck/Linting.py` and `Other/QualityCheck/RunTestcases.py`.
+The codeunit is built by the pipeline of the repository (`scbuildcodeunits`, or `task bb` in the repository-root)
+and not by calling docker directly. Its scripts are `Other/CommonTasks.py`, `Other/Build/Build.py`,
+`Other/QualityCheck/Linting.py`, `Other/Reference/GenerateReference.py` and `Other/OnBuildingFinished.py`.
 
-The npm-scripts behind them exist per target-environment (`Development`, `QualityCheck`, `Productive`):
+The image is built for `linux/amd64` and for `linux/arm64`; the result is written to
+`Other/Artifacts/BuildResult_OCIImage`. `Other/OnBuildingFinished.py` starts the built image afterwards and
+verifies over a docker-network that it becomes healthy and really answers a request - which is the test of this
+codeunit, since it has no source-code to unit-test.
 
-- `npm run build-<target-environment>` builds the application.
-- `npm run test-<target-environment>` runs the unit-tests (executed by vitest in jsdom) including the coverage-measurement.
-- `npm run lint` runs the linting.
-
-The visual-regression-tests are defined in `e2e` and are configured in `playwright.config.ts`. They open the page in chromium, firefox and webkit and compare a screenshot with the corresponding baseline in `Other/Resources/VisualRegressionBaselines`. Additionally the layouts of the page in the different browsers are compared with each other. They run in the playwright-container (image `Playwright` in `.ScriptCollection/OCIImages/ImageDefinition.csv`), so the version of `@playwright/test` in `package.json` has to be the same as the version in the tag of that image.
+The base-image and the images which the build itself uses are declared in
+`.ScriptCollection/OCIImages/ImageDefinition.csv` of the repository and are addressed by the build-argument
+`image_<name>` instead of by a registry-address in the `Dockerfile`, so the registry which is preferred on the
+building machine applies to them.
 
 ## Run locally
 
-Run `task RunFrontend` (or shorter: `task rf`) in the repository-root, or `npm start` in this folder, to serve the application at `http://localhost:4200`. The logo and the data of the countries are copied into this codeunit by `Other/CommonTasks.py`, so the codeunit has to be built once before (for example by `task bb`).
-
-## Update the baseline-screenshots
-
-After an intended change of the appearance of the page the baseline-screenshots are regenerated with `task UpdateVisualRegressionBaselines` (or shorter: `task uvrb`) in the repository-root. The regenerated screenshots have to be reviewed before they are committed, because that command accepts every change of the appearance as the new expected state.
+Run `task BaseExampleStart` (or shorter: `task beu`) in the repository-root to start the built image with the
+docker-compose-file of
+[the example](./Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile/ReadMe.md), and
+`task BaseExampleStop` (`task bed`) to stop it again. The website is then reachable at `https://localhost:443`.
 
 ## Further information
 
-- Which requirements have to be fulfilled to run the scripts of this codeunit is documented in [Hints.md](./Other/Reference/ReferenceContent/Hints.md).
+- Which requirements have to be fulfilled to run the scripts of this codeunit is documented in
+  [Hints.md](./Other/Reference/ReferenceContent/Hints.md).
 - How this codeunit is built is documented in [HowToBuild.md](./Other/Reference/ReferenceContent/HowToBuild.md).

@@ -7,16 +7,13 @@
           "**.md",
           "**.yml"
         ],
-        "exclude": [
-          "Examples/MinimalDockerComposeFile/**"
-        ],
         "src": "./ReferenceContent"
       }
     ],
     "resource": [
       {
         "files": [
-          "Images/**"
+          "images/**"
         ],
         "src": "./ReferenceContent"
       }

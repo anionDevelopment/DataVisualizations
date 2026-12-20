@@ -11,7 +11,7 @@ product, which is not trusted publicly, so the browser asks whether the certific
 
 ## Maintenance-mode
 
-Create the file `Volumes/worldexplorerc/Configuration/MaintenanceMode.enabled` to let the container serve the
+Create the file `Volumes/worldexplorer/Configuration/MaintenanceMode.enabled` to let the container serve the
 maintenance-page instead of the website, and delete it to serve the website again.
 
 ## Stop

@@ -4,16 +4,15 @@
   <version>0.1.0</version>
   <codeunitownername>Marius Göcke</codeunitownername>
   <codeunitowneremailaddress>marius.goecke@gmail.com</codeunitowneremailaddress>
-  <properties codeunithastestablesourcecode="true" codeunithasupdatabledependencies="true" throwexceptionifcodeunitfilecannotbevalidated="true" developmentstate="Active development" description="WorldExplorer is an Angular-web-application which shows the earth as interactive globe on which the borders of a country are highlighted when it is clicked.">
-    <testsettings minimalcodecoverageinpercent="1" />
+  <properties codeunithastestablesourcecode="false" codeunithasupdatabledependencies="false" throwexceptionifcodeunitfilecannotbevalidated="true" developmentstate="Active development" description="WorldExplorer is the container-image which hosts WorldExplorerWebsite as a static website.">
     <pipelinedemands />
     <updatesettings>
-      <ignoreddependencies>
-        <ignoreddependency>d3-geo</ignoreddependency>
-      </ignoreddependencies>
+      <ignoreddependencies />
     </updatesettings>
   </properties>
-  <dependentcodeunits />
+  <dependentcodeunits>
+    <dependentcodeunit>WorldExplorerWebsite</dependentcodeunit>
+  </dependentcodeunits>
   <developerteam>
     <developer>
       <developername>Marius Göcke</developername>

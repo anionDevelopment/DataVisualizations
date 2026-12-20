@@ -15,7 +15,7 @@ tasks:
   BaseExampleStart:
     desc: "Base: Example start"
     silent: true
-    dir: "./WorldExplorerC/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
+    dir: "./WorldExplorer/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
     cmds:
       - "python StartExample.py {{.CLI_ARGS}}"
     aliases:
@@ -25,7 +25,7 @@ tasks:
   BaseExampleStop:
     desc: "Base: Example stop"
     silent: true
-    dir: "./WorldExplorerC/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
+    dir: "./WorldExplorer/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
     cmds:
       - "python StopExample.py {{.CLI_ARGS}}"
     aliases:
@@ -35,7 +35,7 @@ tasks:
   RunFrontend:
     desc: "Run: Frontend"
     silent: true
-    dir: "./WorldExplorer"
+    dir: "./WorldExplorerWebsite"
     cmds:
       - "npm run start {{.CLI_ARGS}}"
     aliases:
