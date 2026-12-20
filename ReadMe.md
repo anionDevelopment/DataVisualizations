@@ -9,6 +9,7 @@ The `DataVisualizations`-repository contains visualizations of certain data.
 | Codeunit        | Description                                                                                                                                                                                                                 |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `WorldExplorer` | an Angular-web-application which shows the earth as interactive globe: it can be rotated and zoomed, the borders of the countries are shown, and a click on a country highlights its borders and shows its name in a popup. |
+| `WorldExplorerC` | the container-image (Debian with nginx) which hosts the build-result of `WorldExplorer` as a static website; see [its ReadMe](./WorldExplorerC/ReadMe.md). |
 
 ## Development-state
 
@@ -21,6 +22,8 @@ The development-state of this product is `Active development`, which is the stat
 Run `task BaseBuildAllCodeunits` (or shorter: `task bb`) to run the whole pipeline for all enabled codeunits: building, linting, running the testcases, generating the reference and creating the artifacts.
 
 ### Run locally
+
+Run `task BaseExampleStart` (or shorter: `task beu`) to start the built container-image of `WorldExplorerC` with its example-docker-compose-file at `https://localhost:443` (with the development-certificate of the product, which is not trusted publicly), and `task BaseExampleStop` (`task bed`) to stop it again.
 
 Run `task RunFrontend` (or shorter: `task rf`) to serve `WorldExplorer` at `http://localhost:4200`. The codeunit has to be built once before (for example by `task bb`), because the build copies the logo and the data of the countries into it.
 

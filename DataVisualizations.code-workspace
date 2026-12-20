@@ -21,6 +21,32 @@
         "allowcustomarguments": true
       },
       {
+        "label": "Base: Example start",
+        "command": "python StartExample.py",
+        "args": [],
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}/WorldExplorerC/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
+        },
+        "aliases": [
+          "beu"
+        ],
+        "allowcustomarguments": true
+      },
+      {
+        "label": "Base: Example stop",
+        "command": "python StopExample.py",
+        "args": [],
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}/WorldExplorerC/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
+        },
+        "aliases": [
+          "bed"
+        ],
+        "allowcustomarguments": true
+      },
+      {
         "label": "Run: Frontend",
         "command": "npm run start",
         "args": [],

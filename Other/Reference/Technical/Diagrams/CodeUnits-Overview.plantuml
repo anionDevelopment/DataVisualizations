@@ -8,5 +8,12 @@ note as WorldExplorerNote
 end note
 WorldExplorer .. WorldExplorerNote
 
+[WorldExplorerC]
+note as WorldExplorerCNote
+  WorldExplorerC is the container-image which hosts WorldExplorer as a static website.
+end note
+WorldExplorerC .. WorldExplorerCNote
+
+WorldExplorerC --> WorldExplorer
 
 @enduml

@@ -8,7 +8,8 @@ Other/Logs
 /.notes/
 CLAUDE.local.md
 .claude/settings.local.json
-.claude/*.lockCLAUDE.local.md
+.claude/*.lock
+CLAUDE.local.md
 .claude/settings.local.json
 .claude/*.lock
 /.notes/

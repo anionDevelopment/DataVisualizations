@@ -12,6 +12,26 @@ tasks:
       - basebuildallcodeunits
       - bb
 
+  BaseExampleStart:
+    desc: "Base: Example start"
+    silent: true
+    dir: "./WorldExplorerC/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
+    cmds:
+      - "python StartExample.py {{.CLI_ARGS}}"
+    aliases:
+      - baseexamplestart
+      - beu
+
+  BaseExampleStop:
+    desc: "Base: Example stop"
+    silent: true
+    dir: "./WorldExplorerC/Other/Reference/ReferenceContent/Examples/MinimalDockerComposeFile"
+    cmds:
+      - "python StopExample.py {{.CLI_ARGS}}"
+    aliases:
+      - baseexamplestop
+      - bed
+
   RunFrontend:
     desc: "Run: Frontend"
     silent: true
