@@ -1,0 +1,39 @@
+<div class="globe-container">
+  <svg #globe class="globe" [class.dragging]="isDragging()" [attr.viewBox]="viewBox" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Globe. Drag it or use the arrow-keys to rotate it, use the mouse-wheel or the keys plus and minus to zoom, select a country to highlight its borders and to show its name and its properties, press escape to remove the selection." tabindex="0" (pointerdown)="onPointerDown($event)" (click)="onBackgroundClick()" (wheel)="onWheel($event)" (keydown)="onKeyDown($event)">
+    <path class="ocean" [attr.d]="spherePath()"></path>
+    <path class="graticule" [attr.d]="graticulePath()"></path>
+    @for (visibleCountry of visibleCountries(); track visibleCountry.country.key) {
+    <path class="country" [class.selected]="visibleCountry.country === selectedCountry()" [attr.d]="visibleCountry.path" [attr.aria-label]="visibleCountry.country.name" [attr.aria-pressed]="visibleCountry.country === selectedCountry()" role="button" tabindex="0" (click)="onCountryClick(visibleCountry.country, $event)" (keydown.enter)="selectCountryByKeyboard(visibleCountry.country, $event)" (keydown.space)="selectCountryByKeyboard(visibleCountry.country, $event)"></path>
+    }
+    <path class="selected-country-border" [attr.d]="selectedCountryPath()"></path>
+  </svg>
+  <!-- The popup is positioned within the square of the coordinate-system of the svg-element. -->
+  <div class="popup-area">
+    @if (popup(); as popup) {
+    <div class="country-popup" role="status" [class.opens-below]="popup.opensBelow" [style.left.%]="popup.leftInPercent" [style.top.%]="popup.topInPercent" [style.max-height.%]="popup.maxHeightInPercent">
+      <div class="popup-header">
+        <div class="country-name">{{ popup.name }}</div>
+        <button mat-icon-button type="button" class="close-button" aria-label="Close" (click)="clearSelection()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      @if (selectedCountryFacts(); as facts) {
+      <dl class="country-facts">
+        @for (fact of facts; track fact.label) {
+        <dt>{{ fact.label }}</dt>
+        <dd>{{ fact.value }}</dd>
+        }
+      </dl>
+      }
+    </div>
+    }
+  </div>
+  <div class="zoom-controls">
+    <button mat-mini-fab type="button" aria-label="Zoom in" (click)="zoomIn()">
+      <mat-icon>add</mat-icon>
+    </button>
+    <button mat-mini-fab type="button" aria-label="Zoom out" (click)="zoomOut()">
+      <mat-icon>remove</mat-icon>
+    </button>
+  </div>
+</div>

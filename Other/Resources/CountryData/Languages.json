@@ -1,0 +1,582 @@
+[
+  {
+    "name": "Afrikaans",
+    "languageCodeIso6391": "af",
+    "languageCodeIso6393": "afr"
+  },
+  {
+    "name": "Albanian",
+    "languageCodeIso6391": "sq",
+    "languageCodeIso6393": "sqi"
+  },
+  {
+    "name": "Amharic",
+    "languageCodeIso6391": "am",
+    "languageCodeIso6393": "amh"
+  },
+  {
+    "name": "Arabic",
+    "languageCodeIso6391": "ar",
+    "languageCodeIso6393": "ara"
+  },
+  {
+    "name": "Armenian",
+    "languageCodeIso6391": "hy",
+    "languageCodeIso6393": "hye"
+  },
+  {
+    "name": "Aymara",
+    "languageCodeIso6391": "ay",
+    "languageCodeIso6393": "aym"
+  },
+  {
+    "name": "Azerbaijani",
+    "languageCodeIso6391": "az",
+    "languageCodeIso6393": "aze"
+  },
+  {
+    "name": "Belarusian",
+    "languageCodeIso6391": "be",
+    "languageCodeIso6393": "bel"
+  },
+  {
+    "name": "Bengali",
+    "languageCodeIso6391": "bn",
+    "languageCodeIso6393": "ben"
+  },
+  {
+    "name": "Bislama",
+    "languageCodeIso6391": "bi",
+    "languageCodeIso6393": "bis"
+  },
+  {
+    "name": "Bosnian",
+    "languageCodeIso6391": "bs",
+    "languageCodeIso6393": "bos"
+  },
+  {
+    "name": "Bulgarian",
+    "languageCodeIso6391": "bg",
+    "languageCodeIso6393": "bul"
+  },
+  {
+    "name": "Burmese",
+    "languageCodeIso6391": "my",
+    "languageCodeIso6393": "mya"
+  },
+  {
+    "name": "Catalan",
+    "languageCodeIso6391": "ca",
+    "languageCodeIso6393": "cat"
+  },
+  {
+    "name": "Chewa",
+    "languageCodeIso6391": "ny",
+    "languageCodeIso6393": "nya"
+  },
+  {
+    "name": "Chinese",
+    "languageCodeIso6391": "zh",
+    "languageCodeIso6393": "zho"
+  },
+  {
+    "name": "Croatian",
+    "languageCodeIso6391": "hr",
+    "languageCodeIso6393": "hrv"
+  },
+  {
+    "name": "Czech",
+    "languageCodeIso6391": "cs",
+    "languageCodeIso6393": "ces"
+  },
+  {
+    "name": "Danish",
+    "languageCodeIso6391": "da",
+    "languageCodeIso6393": "dan"
+  },
+  {
+    "name": "Dutch",
+    "languageCodeIso6391": "nl",
+    "languageCodeIso6393": "nld"
+  },
+  {
+    "name": "Dzongkha",
+    "languageCodeIso6391": "dz",
+    "languageCodeIso6393": "dzo"
+  },
+  {
+    "name": "English",
+    "languageCodeIso6391": "en",
+    "languageCodeIso6393": "eng"
+  },
+  {
+    "name": "Estonian",
+    "languageCodeIso6391": "et",
+    "languageCodeIso6393": "est"
+  },
+  {
+    "name": "Fijian",
+    "languageCodeIso6391": "fj",
+    "languageCodeIso6393": "fij"
+  },
+  {
+    "name": "Filipino",
+    "languageCodeIso6391": "tl",
+    "languageCodeIso6393": "fil"
+  },
+  {
+    "name": "Finnish",
+    "languageCodeIso6391": "fi",
+    "languageCodeIso6393": "fin"
+  },
+  {
+    "name": "French",
+    "languageCodeIso6391": "fr",
+    "languageCodeIso6393": "fra"
+  },
+  {
+    "name": "Georgian",
+    "languageCodeIso6391": "ka",
+    "languageCodeIso6393": "kat"
+  },
+  {
+    "name": "German",
+    "languageCodeIso6391": "de",
+    "languageCodeIso6393": "deu"
+  },
+  {
+    "name": "Greek",
+    "languageCodeIso6391": "el",
+    "languageCodeIso6393": "ell"
+  },
+  {
+    "name": "Guaraní",
+    "languageCodeIso6391": "gn",
+    "languageCodeIso6393": "grn"
+  },
+  {
+    "name": "Gujarati",
+    "languageCodeIso6391": "gu",
+    "languageCodeIso6393": "guj"
+  },
+  {
+    "name": "Haitian Creole",
+    "languageCodeIso6391": "ht",
+    "languageCodeIso6393": "hat"
+  },
+  {
+    "name": "Hausa",
+    "languageCodeIso6391": "ha",
+    "languageCodeIso6393": "hau"
+  },
+  {
+    "name": "Hebrew",
+    "languageCodeIso6391": "he",
+    "languageCodeIso6393": "heb"
+  },
+  {
+    "name": "Herero",
+    "languageCodeIso6391": "hz",
+    "languageCodeIso6393": "her"
+  },
+  {
+    "name": "Hindi",
+    "languageCodeIso6391": "hi",
+    "languageCodeIso6393": "hin"
+  },
+  {
+    "name": "Hiri Motu",
+    "languageCodeIso6391": "ho",
+    "languageCodeIso6393": "hmo"
+  },
+  {
+    "name": "Hungarian",
+    "languageCodeIso6391": "hu",
+    "languageCodeIso6393": "hun"
+  },
+  {
+    "name": "Icelandic",
+    "languageCodeIso6391": "is",
+    "languageCodeIso6393": "isl"
+  },
+  {
+    "name": "Indonesian",
+    "languageCodeIso6391": "id",
+    "languageCodeIso6393": "ind"
+  },
+  {
+    "name": "Irish",
+    "languageCodeIso6391": "ga",
+    "languageCodeIso6393": "gle"
+  },
+  {
+    "name": "Italian",
+    "languageCodeIso6391": "it",
+    "languageCodeIso6393": "ita"
+  },
+  {
+    "name": "Japanese",
+    "languageCodeIso6391": "ja",
+    "languageCodeIso6393": "jpn"
+  },
+  {
+    "name": "Javanese",
+    "languageCodeIso6391": "jv",
+    "languageCodeIso6393": "jav"
+  },
+  {
+    "name": "Kannada",
+    "languageCodeIso6391": "kn",
+    "languageCodeIso6393": "kan"
+  },
+  {
+    "name": "Kazakh",
+    "languageCodeIso6391": "kk",
+    "languageCodeIso6393": "kaz"
+  },
+  {
+    "name": "Khmer",
+    "languageCodeIso6391": "km",
+    "languageCodeIso6393": "khm"
+  },
+  {
+    "name": "Kikongo",
+    "languageCodeIso6391": "kg",
+    "languageCodeIso6393": "kon"
+  },
+  {
+    "name": "Kinyarwanda",
+    "languageCodeIso6391": "rw",
+    "languageCodeIso6393": "kin"
+  },
+  {
+    "name": "Kirundi",
+    "languageCodeIso6391": "rn",
+    "languageCodeIso6393": "run"
+  },
+  {
+    "name": "Korean",
+    "languageCodeIso6391": "ko",
+    "languageCodeIso6393": "kor"
+  },
+  {
+    "name": "Kurdish",
+    "languageCodeIso6391": "ku",
+    "languageCodeIso6393": "kur"
+  },
+  {
+    "name": "Kyrgyz",
+    "languageCodeIso6391": "ky",
+    "languageCodeIso6393": "kir"
+  },
+  {
+    "name": "Lao",
+    "languageCodeIso6391": "lo",
+    "languageCodeIso6393": "lao"
+  },
+  {
+    "name": "Latin",
+    "languageCodeIso6391": "la",
+    "languageCodeIso6393": "lat"
+  },
+  {
+    "name": "Latvian",
+    "languageCodeIso6391": "lv",
+    "languageCodeIso6393": "lav"
+  },
+  {
+    "name": "Lingala",
+    "languageCodeIso6391": "ln",
+    "languageCodeIso6393": "lin"
+  },
+  {
+    "name": "Lithuanian",
+    "languageCodeIso6391": "lt",
+    "languageCodeIso6393": "lit"
+  },
+  {
+    "name": "Luxembourgish",
+    "languageCodeIso6391": "lb",
+    "languageCodeIso6393": "ltz"
+  },
+  {
+    "name": "Macedonian",
+    "languageCodeIso6391": "mk",
+    "languageCodeIso6393": "mkd"
+  },
+  {
+    "name": "Malagasy",
+    "languageCodeIso6391": "mg",
+    "languageCodeIso6393": "mlg"
+  },
+  {
+    "name": "Malay",
+    "languageCodeIso6391": "ms",
+    "languageCodeIso6393": "msa"
+  },
+  {
+    "name": "Maldivian",
+    "languageCodeIso6391": "dv",
+    "languageCodeIso6393": "div"
+  },
+  {
+    "name": "Maltese",
+    "languageCodeIso6391": "mt",
+    "languageCodeIso6393": "mlt"
+  },
+  {
+    "name": "Marathi",
+    "languageCodeIso6391": "mr",
+    "languageCodeIso6393": "mar"
+  },
+  {
+    "name": "Marshallese",
+    "languageCodeIso6391": "mh",
+    "languageCodeIso6393": "mah"
+  },
+  {
+    "name": "Mongolian",
+    "languageCodeIso6391": "mn",
+    "languageCodeIso6393": "mon"
+  },
+  {
+    "name": "Māori",
+    "languageCodeIso6391": "mi",
+    "languageCodeIso6393": "mri"
+  },
+  {
+    "name": "Nauru",
+    "languageCodeIso6391": "na",
+    "languageCodeIso6393": "nau"
+  },
+  {
+    "name": "Ndonga",
+    "languageCodeIso6391": "ng",
+    "languageCodeIso6393": "ndo"
+  },
+  {
+    "name": "Nepali",
+    "languageCodeIso6391": "ne",
+    "languageCodeIso6393": "nep"
+  },
+  {
+    "name": "Northern Ndebele",
+    "languageCodeIso6391": "nd",
+    "languageCodeIso6393": "nde"
+  },
+  {
+    "name": "Norwegian Bokmål",
+    "languageCodeIso6391": "nb",
+    "languageCodeIso6393": "nob"
+  },
+  {
+    "name": "Norwegian Nynorsk",
+    "languageCodeIso6391": "nn",
+    "languageCodeIso6393": "nno"
+  },
+  {
+    "name": "Pashto",
+    "languageCodeIso6391": "ps",
+    "languageCodeIso6393": "pus"
+  },
+  {
+    "name": "Persian (Farsi)",
+    "languageCodeIso6391": "fa",
+    "languageCodeIso6393": "fas"
+  },
+  {
+    "name": "Polish",
+    "languageCodeIso6391": "pl",
+    "languageCodeIso6393": "pol"
+  },
+  {
+    "name": "Portuguese",
+    "languageCodeIso6391": "pt",
+    "languageCodeIso6393": "por"
+  },
+  {
+    "name": "Punjabi",
+    "languageCodeIso6391": "pa",
+    "languageCodeIso6393": "pan"
+  },
+  {
+    "name": "Quechua",
+    "languageCodeIso6391": "qu",
+    "languageCodeIso6393": "que"
+  },
+  {
+    "name": "Romanian",
+    "languageCodeIso6391": "ro",
+    "languageCodeIso6393": "ron"
+  },
+  {
+    "name": "Romansh",
+    "languageCodeIso6391": "rm",
+    "languageCodeIso6393": "roh"
+  },
+  {
+    "name": "Russian",
+    "languageCodeIso6391": "ru",
+    "languageCodeIso6393": "rus"
+  },
+  {
+    "name": "Samoan",
+    "languageCodeIso6391": "sm",
+    "languageCodeIso6393": "smo"
+  },
+  {
+    "name": "Sango",
+    "languageCodeIso6391": "sg",
+    "languageCodeIso6393": "sag"
+  },
+  {
+    "name": "Serbian",
+    "languageCodeIso6391": "sr",
+    "languageCodeIso6393": "srp"
+  },
+  {
+    "name": "Shona",
+    "languageCodeIso6391": "sn",
+    "languageCodeIso6393": "sna"
+  },
+  {
+    "name": "Sinhala",
+    "languageCodeIso6391": "si",
+    "languageCodeIso6393": "sin"
+  },
+  {
+    "name": "Slovak",
+    "languageCodeIso6391": "sk",
+    "languageCodeIso6393": "slk"
+  },
+  {
+    "name": "Slovene",
+    "languageCodeIso6391": "sl",
+    "languageCodeIso6393": "slv"
+  },
+  {
+    "name": "Somali",
+    "languageCodeIso6391": "so",
+    "languageCodeIso6393": "som"
+  },
+  {
+    "name": "Sotho",
+    "languageCodeIso6391": "st",
+    "languageCodeIso6393": "sot"
+  },
+  {
+    "name": "Southern Ndebele",
+    "languageCodeIso6391": "nr",
+    "languageCodeIso6393": "nbl"
+  },
+  {
+    "name": "Spanish",
+    "languageCodeIso6391": "es",
+    "languageCodeIso6393": "spa"
+  },
+  {
+    "name": "Sundanese",
+    "languageCodeIso6391": "su",
+    "languageCodeIso6393": "sun"
+  },
+  {
+    "name": "Swahili",
+    "languageCodeIso6391": "sw",
+    "languageCodeIso6393": "swa"
+  },
+  {
+    "name": "Swazi",
+    "languageCodeIso6391": "ss",
+    "languageCodeIso6393": "ssw"
+  },
+  {
+    "name": "Swedish",
+    "languageCodeIso6391": "sv",
+    "languageCodeIso6393": "swe"
+  },
+  {
+    "name": "Tajik",
+    "languageCodeIso6391": "tg",
+    "languageCodeIso6393": "tgk"
+  },
+  {
+    "name": "Tamil",
+    "languageCodeIso6391": "ta",
+    "languageCodeIso6393": "tam"
+  },
+  {
+    "name": "Telugu",
+    "languageCodeIso6391": "te",
+    "languageCodeIso6393": "tel"
+  },
+  {
+    "name": "Thai",
+    "languageCodeIso6391": "th",
+    "languageCodeIso6393": "tha"
+  },
+  {
+    "name": "Tigrinya",
+    "languageCodeIso6391": "ti",
+    "languageCodeIso6393": "tir"
+  },
+  {
+    "name": "Tongan",
+    "languageCodeIso6391": "to",
+    "languageCodeIso6393": "ton"
+  },
+  {
+    "name": "Tsonga",
+    "languageCodeIso6391": "ts",
+    "languageCodeIso6393": "tso"
+  },
+  {
+    "name": "Tswana",
+    "languageCodeIso6391": "tn",
+    "languageCodeIso6393": "tsn"
+  },
+  {
+    "name": "Turkish",
+    "languageCodeIso6391": "tr",
+    "languageCodeIso6393": "tur"
+  },
+  {
+    "name": "Turkmen",
+    "languageCodeIso6391": "tk",
+    "languageCodeIso6393": "tuk"
+  },
+  {
+    "name": "Ukrainian",
+    "languageCodeIso6391": "uk",
+    "languageCodeIso6393": "ukr"
+  },
+  {
+    "name": "Urdu",
+    "languageCodeIso6391": "ur",
+    "languageCodeIso6393": "urd"
+  },
+  {
+    "name": "Uzbek",
+    "languageCodeIso6391": "uz",
+    "languageCodeIso6393": "uzb"
+  },
+  {
+    "name": "Venda",
+    "languageCodeIso6391": "ve",
+    "languageCodeIso6393": "ven"
+  },
+  {
+    "name": "Vietnamese",
+    "languageCodeIso6391": "vi",
+    "languageCodeIso6393": "vie"
+  },
+  {
+    "name": "Xhosa",
+    "languageCodeIso6391": "xh",
+    "languageCodeIso6393": "xho"
+  },
+  {
+    "name": "Zulu",
+    "languageCodeIso6391": "zu",
+    "languageCodeIso6393": "zul"
+  }
+]

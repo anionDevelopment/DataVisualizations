@@ -1,0 +1,2 @@
+[codespell]
+skip = */Other/Artifacts,*/Other/Resources,./Other/Resources/Sources/*,./Other/Resources/CountryData/*,*/node_modules,*/package-lock.json

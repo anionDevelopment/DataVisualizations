@@ -1,0 +1,12 @@
+@startuml CodeUnits-Overview
+skinparam defaultFontName "DejaVu Sans"
+title CodeUnits of DataVisualizations
+
+[WorldExplorer]
+note as WorldExplorerNote
+  WorldExplorer is an Angular-web-application which shows the earth as interactive globe on which the borders of a country are highlighted when it is clicked.
+end note
+WorldExplorer .. WorldExplorerNote
+
+
+@enduml

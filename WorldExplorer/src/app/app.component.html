@@ -1,0 +1,32 @@
+<mat-toolbar class="toolbar">
+  <button mat-icon-button type="button" aria-label="Open the menu" (click)="menu.toggle()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>{{ title }}</span>
+  <span class="toolbar-spacer"></span>
+  <!-- The default is "system", so the color-scheme of the operating-system applies until the user chooses another one. -->
+  <ngx-darkmode-toggle-button aria-label="Color-scheme" lightLabel="Light" systemLabel="System" darkLabel="Dark"></ngx-darkmode-toggle-button>
+</mat-toolbar>
+<mat-sidenav-container class="content">
+  <mat-sidenav #menu mode="over" class="menu" aria-label="Menu"></mat-sidenav>
+  <mat-sidenav-content>
+    <main>
+      <mat-tab-group class="views" mat-stretch-tabs="false" mat-align-tabs="center" animationDuration="0ms">
+        <mat-tab label="Globe">
+          <div class="view">
+            <app-globe></app-globe>
+          </div>
+        </mat-tab>
+        <mat-tab label="Table">
+          <!-- The table is only created when its tab is opened the first time, because it has many cells. -->
+          <ng-template matTabContent>
+            <div class="view">
+              <app-country-table></app-country-table>
+            </div>
+          </ng-template>
+        </mat-tab>
+      </mat-tab-group>
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

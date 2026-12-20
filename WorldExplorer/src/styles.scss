@@ -1,0 +1,74 @@
+/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+/*
+ * The font-packages which deliver "Material Icons" only contain the font itself and not this class, which the
+ * stylesheet of the external font-provider used to contain. The class is required because Angular Material adds
+ * it to every "mat-icon"-element but does not define which font such an element uses; without it an icon would
+ * be displayed as the name of the icon instead of as the icon.
+ */
+.material-icons {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Material 3 with a light and a dark color-scheme. Roboto and the icons are delivered with the application (see "styles" in
+ * angular.json), so the page looks the same on every system. The light theme is the default; the dark one is layered on top
+ * whenever dark-mode is active.
+ */
+html {
+  height: 100%;
+
+  @include mat.theme((color: (theme-type: light,
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    ));
+  color-scheme: light;
+
+  /*
+   * The color-scheme-toggle-button of the toolbar sets the attribute "data-theme" on this element to "light" or "dark" and
+   * removes it again for "system". Without the attribute the setting of the operating-system decides (the
+   * "prefers-color-scheme"-media-query below), and the application reacts to a change of that setting while it runs. Only the
+   * color of the theme is re-applied for dark-mode; the typography and density set above stay in effect.
+   */
+  @mixin _dark-theme {
+    @include mat.theme((color: (theme-type: dark,
+          primary: mat.$azure-palette,
+          tertiary: mat.$blue-palette,
+        )));
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:not([data-theme='light']) {
+      @include _dark-theme;
+    }
+  }
+
+  &[data-theme='dark'] {
+    @include _dark-theme;
+  }
+}
+
+body {
+  font-family: Roboto, sans-serif;
+  margin: 0;
+  height: 100%;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+}

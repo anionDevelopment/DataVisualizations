@@ -1,0 +1,316 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { CountryData } from '../country-data/country-data';
+import { createCountryData, createLanguages } from '../country-data/country-data.fixture';
+import { countryDataAddress, languagesAddress } from '../country-data/country-data-repository';
+import { unknownValue } from '../country-data/country-facts';
+import { GlobeComponent } from './globe.component';
+
+describe('GlobeComponent', () => {
+
+  let fixture: ComponentFixture<GlobeComponent>;
+  let element: HTMLElement;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [GlobeComponent],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    }).compileComponents();
+    fixture = TestBed.createComponent(GlobeComponent);
+    element = fixture.nativeElement;
+    fixture.detectChanges();
+    // jsdom does not lay out the page, so the svg-element is given the size of its own coordinate-system.
+    vi.spyOn(svg(), 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 600, 600));
+  });
+
+  function svg(): SVGSVGElement {
+    return element.querySelector('svg') as SVGSVGElement;
+  }
+
+  function countryPath(name: string): SVGPathElement | null {
+    return element.querySelector(`path.country[aria-label="${name}"]`);
+  }
+
+  function selectedBorder(): string {
+    return element.querySelector('path.selected-country-border')?.getAttribute('d') ?? '';
+  }
+
+  function popup(): HTMLElement | null {
+    return element.querySelector('.country-popup');
+  }
+
+  function popupName(): string | undefined {
+    return popup()?.querySelector('.country-name')?.textContent?.trim();
+  }
+
+  /** Returns the shown properties of the selected country as pairs of label and value. */
+  function popupFacts(): [string, string][] {
+    const labels = Array.from(popup()?.querySelectorAll('dt') ?? []);
+    return labels.map(label => [label.textContent?.trim() ?? '', label.nextElementSibling?.textContent?.trim() ?? '']);
+  }
+
+  /** Answers the requests of the country-data and of the languages, which the component sends when it is created. */
+  function deliverCountryData(countries: CountryData[]): void {
+    const httpTesting = TestBed.inject(HttpTestingController);
+    httpTesting.expectOne(countryDataAddress).flush(countries);
+    httpTesting.expectOne(languagesAddress).flush(createLanguages());
+    fixture.detectChanges();
+  }
+
+  function dispatchPointerEvent(target: EventTarget, type: string, clientX: number, clientY: number): void {
+    target.dispatchEvent(new MouseEvent(type, { clientX, clientY, bubbles: true }));
+  }
+
+  function pressKey(target: Element, key: string): void {
+    target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+  }
+
+  /** Simulates a press of the pointer at the given point which travels the given distance to the right before it is released. */
+  function pressAndRelease(target: Element, x: number, y: number, travelledDistance: number): void {
+    dispatchPointerEvent(target, 'pointerdown', x, y);
+    dispatchPointerEvent(window, 'pointermove', x + travelledDistance, y);
+    dispatchPointerEvent(window, 'pointerup', x + travelledDistance, y);
+    target.dispatchEvent(new MouseEvent('click', { clientX: x + travelledDistance, clientY: y, bubbles: true }));
+    fixture.detectChanges();
+  }
+
+  /** The point at the center of the globe, which shows the point of the earth at the center of the view. */
+  const center = 300;
+
+  it('shows the countries of the visible side of the globe only', () => {
+    expect(countryPath('Germany')).not.toBeNull();
+    expect(countryPath('New Zealand')).toBeNull();
+  });
+
+  it('highlights no borders and shows no popup initially', () => {
+    expect(selectedBorder()).toBe('');
+    expect(popup()).toBeNull();
+  });
+
+  it('highlights the borders of a country when it is clicked', () => {
+    const germany = countryPath('Germany') as SVGPathElement;
+
+    pressAndRelease(germany, center, center, 0);
+
+    expect(selectedBorder()).toBe(germany.getAttribute('d'));
+    expect(germany.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('shows the name of a clicked country in a popup at the clicked point', () => {
+    pressAndRelease(countryPath('Algeria') as SVGPathElement, 150, 450, 0);
+
+    expect(popupName()).toBe('Algeria');
+    expect(parseFloat(popup()?.style.left ?? '')).toBeCloseTo(25, 5);
+    expect(parseFloat(popup()?.style.top ?? '')).toBeCloseTo(75, 5);
+  });
+
+  it('highlights the borders of only the most recently clicked country', () => {
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
+    const france = countryPath('France') as SVGPathElement;
+
+    pressAndRelease(france, center, center, 0);
+
+    expect(selectedBorder()).toBe(france.getAttribute('d'));
+    expect(countryPath('Germany')?.getAttribute('aria-pressed')).toBe('false');
+    expect(popupName()).toBe('France');
+  });
+
+  it('does not select a country when the globe is dragged across it', () => {
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 50);
+
+    expect(selectedBorder()).toBe('');
+    expect(popup()).toBeNull();
+  });
+
+  it('rotates the globe when it is dragged', () => {
+    const rotationBefore = fixture.componentInstance.rotation();
+
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 50);
+
+    expect(fixture.componentInstance.rotation()[0]).toBeGreaterThan(rotationBefore[0]);
+  });
+
+  it('rotates the globe less when it is dragged while it is zoomed in, so that the surface follows the pointer', () => {
+    const rotationBefore = fixture.componentInstance.rotation()[0];
+    fixture.componentInstance.zoom.set(2);
+
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 50);
+
+    expect(fixture.componentInstance.rotation()[0] - rotationBefore).toBeCloseTo(50 * 180 / (Math.PI * 290 * 2), 10);
+  });
+
+  it('removes the selection when the ocean is clicked', () => {
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
+
+    pressAndRelease(element.querySelector('path.ocean') as SVGPathElement, center, center, 0);
+
+    expect(selectedBorder()).toBe('');
+    expect(popup()).toBeNull();
+  });
+
+  it('keeps the selection when the ocean is clicked at the end of a drag', () => {
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
+
+    pressAndRelease(element.querySelector('path.ocean') as SVGPathElement, center, center, 50);
+
+    expect(popupName()).toBe('Germany');
+  });
+
+  it('selects a focused country with the enter-key and shows the popup at the center of the country', () => {
+    pressKey(countryPath('Italy') as SVGPathElement, 'Enter');
+
+    expect(popupName()).toBe('Italy');
+    expect(popup()?.style.left).not.toBe('');
+  });
+
+  it('removes the selection with the escape-key', () => {
+    pressKey(countryPath('Italy') as SVGPathElement, 'Enter');
+
+    pressKey(svg(), 'Escape');
+
+    expect(selectedBorder()).toBe('');
+    expect(popup()).toBeNull();
+  });
+
+  it('rotates the globe with the arrow-keys', () => {
+    const rotationBefore = fixture.componentInstance.rotation();
+
+    pressKey(svg(), 'ArrowRight');
+
+    expect(fixture.componentInstance.rotation()).toEqual([rotationBefore[0] + 10, rotationBefore[1]]);
+  });
+
+  it('hides the highlighted borders and the popup while the selected country is on the hidden side of the globe', () => {
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
+
+    fixture.componentInstance.rotation.set([-180, 0]);
+    fixture.detectChanges();
+
+    expect(selectedBorder()).toBe('');
+    expect(popup()).toBeNull();
+  });
+
+  it('moves the popup together with the country when the globe is rotated', () => {
+    pressAndRelease(countryPath('Algeria') as SVGPathElement, 150, 450, 0);
+
+    pressKey(svg(), 'ArrowRight');
+
+    expect(parseFloat(popup()?.style.left ?? '')).toBeGreaterThan(25);
+  });
+
+  it('zooms in with the zoom-in-button', () => {
+    (element.querySelector('button[aria-label="Zoom in"]') as HTMLButtonElement).click();
+
+    expect(fixture.componentInstance.zoom()).toBe(1.5);
+  });
+
+  it('zooms out with the zoom-out-button', () => {
+    fixture.componentInstance.zoom.set(3);
+
+    (element.querySelector('button[aria-label="Zoom out"]') as HTMLButtonElement).click();
+
+    expect(fixture.componentInstance.zoom()).toBe(2);
+  });
+
+  it('zooms with the keys plus and minus', () => {
+    pressKey(svg(), '+');
+    pressKey(svg(), '+');
+    pressKey(svg(), '-');
+
+    expect(fixture.componentInstance.zoom()).toBe(1.5);
+  });
+
+  it('zooms in when the mouse-wheel is scrolled up', () => {
+    svg().dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true }));
+
+    expect(fixture.componentInstance.zoom()).toBeCloseTo(Math.exp(0.2), 10);
+  });
+
+  it('prevents that the page is scrolled while the mouse-wheel zooms the globe', () => {
+    const event = new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true });
+
+    svg().dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it('enlarges the globe when it is zoomed in', () => {
+    const outlineBefore = element.querySelector('path.ocean')?.getAttribute('d');
+
+    fixture.componentInstance.zoom.set(2);
+    fixture.detectChanges();
+
+    expect(element.querySelector('path.ocean')?.getAttribute('d')).not.toBe(outlineBefore);
+  });
+
+  it('shows the properties of the selected country after its name', () => {
+    deliverCountryData([createCountryData({})]);
+
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
+
+    expect(popupName()).toBe('Germany');
+    expect(popupFacts()).toContainEqual(['Population', '83,522,129 (2025)']);
+    expect(popupFacts()).toContainEqual(['Capitals', 'Berlin']);
+    expect(popupFacts()).toContainEqual(['Official languages', 'German']);
+  });
+
+  it('shows "unknown" for a property of the selected country whose value is null', () => {
+    deliverCountryData([createCountryData({ humanDevelopmentIndex: null, humanDevelopmentIndexYear: null })]);
+
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
+
+    expect(popupFacts()).toContainEqual(['Human Development Index', unknownValue]);
+  });
+
+  it('shows every property as "unknown" for a country without data', () => {
+    deliverCountryData([createCountryData({})]);
+
+    pressAndRelease(countryPath('France') as SVGPathElement, center, center, 0);
+
+    expect(popupFacts().length).toBeGreaterThan(0);
+    expect(popupFacts().every(([, value]) => value === unknownValue)).toBe(true);
+  });
+
+  it('shows only the name of the selected country while the country-data is loaded', () => {
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
+
+    expect(popupName()).toBe('Germany');
+    expect(popupFacts()).toEqual([]);
+  });
+
+  it('opens the popup below a point in the upper half of the globe and limits its height to the space below it', () => {
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, 150, 0);
+
+    expect(popup()?.classList).toContain('opens-below');
+    expect(parseFloat(popup()?.style.maxHeight ?? '')).toBeCloseTo(72, 5);
+  });
+
+  it('opens the popup above a point in the lower half of the globe and limits its height to the space above it', () => {
+    pressAndRelease(countryPath('Algeria') as SVGPathElement, 150, 450, 0);
+
+    expect(popup()?.classList).not.toContain('opens-below');
+    expect(parseFloat(popup()?.style.maxHeight ?? '')).toBeCloseTo(72, 5);
+  });
+
+  it('maps a click to the globe correctly when the area of the globe is wider than high, so that the globe is centered in it', () => {
+    vi.spyOn(svg(), 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1200, 600));
+
+    pressAndRelease(countryPath('Algeria') as SVGPathElement, 450, 450, 0);
+
+    expect(popupName()).toBe('Algeria');
+    expect(parseFloat(popup()?.style.left ?? '')).toBeCloseTo(25, 5);
+    expect(parseFloat(popup()?.style.top ?? '')).toBeCloseTo(75, 5);
+  });
+
+  it('closes the popup and removes the selection when the close-button of the popup is clicked', () => {
+    pressAndRelease(countryPath('Algeria') as SVGPathElement, 150, 450, 0);
+
+    (popup()?.querySelector('.close-button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(popup()).toBeNull();
+    expect(element.querySelector('.selected-country-border')?.getAttribute('d')).toBeFalsy();
+  });
+});

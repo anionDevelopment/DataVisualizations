@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+
+/*
+ * The table is wider and higher than the screen, so it is scrolled within its container, which fills the screen below the
+ * toolbar and the tabs, and not the whole page. This way both scrollbars are always visible and the header-row stays at the top.
+ */
+.table-container {
+  overflow: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 9.5rem);
+}
+
+/* Every column is as wide as its content, so that short values are not wrapped. */
+.country-table {
+  width: max-content;
+
+  th,
+  td {
+    padding-inline: 0.75rem;
+  }
+
+  th {
+    white-space: nowrap;
+  }
+}
+
+/*
+ * Some lists are very long (for example the calling-codes of the United States), so the content of a cell is wrapped at this
+ * width. The width is limited at an element inside the cell, because browsers do not limit the width of a table-cell itself.
+ */
+.cell-value {
+  max-width: 20rem;
+}

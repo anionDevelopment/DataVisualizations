@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-diagram-type="DESCRIPTION" style="width:1063px;height:190px;background:#FFFFFF;" width="1063px" height="190px" viewBox="0 0 1063 190" zoomAndPan="magnify" preserveAspectRatio="none" contentStyleType="text/css">
+  <defs />
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="title" data-source-line="2">
+      <text x="401.535" y="22.995" fill="#000" font-size="14" textLength="253.217" font-weight="700" font-family="'DejaVu Sans'">CodeUnits of DataVisualizations</text>
+    </g>
+    <g class="entity" data-qualified-name="WorldExplorer" id="ent0001" data-source-line="4">
+      <rect x="457.37" y="44.297" width="139.538" height="46.297" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <rect x="576.908" y="49.297" width="15" height="10" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <rect x="574.908" y="51.297" width="4" height="2" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <rect x="574.908" y="55.297" width="4" height="2" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <text x="472.37" y="77.292" fill="#000" font-size="14" textLength="99.538" font-family="'DejaVu Sans'">WorldExplorer</text>
+    </g>
+    <g class="entity" data-qualified-name="WorldExplorerNote" id="ent0002" data-source-line="6">
+      <path d="M6,150.597 L6,175.73 A0,0 0 0 0 6,175.73 L1048.287,175.73 A0,0 0 0 0 1048.287,175.73 L1048.287,160.597 L1038.287,150.597 L531.14,150.597 L527.14,90.657 L523.14,150.597 L6,150.597 A0,0 0 0 0 6,150.597" style="stroke:#181818;stroke-width:0.5;" fill="#FEFFDD" />
+      <path d="M1038.287,150.597 L1038.287,160.597 L1048.287,160.597 L1038.287,150.597" style="stroke:#181818;stroke-width:0.5;" fill="#FEFFDD" />
+      <text x="12" y="167.664" fill="#000" font-size="13" textLength="1021.287" font-family="'DejaVu Sans'">WorldExplorer is an Angular-web-application which shows the earth as interactive globe on which the borders of a country are highlighted when it is clicked.</text>
+    </g>
+  </g>
+</svg>

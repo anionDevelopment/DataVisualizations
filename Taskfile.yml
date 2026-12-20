@@ -1,0 +1,33 @@
+version: '3'
+
+tasks:
+
+  BaseBuildAllCodeunits:
+    desc: "Base: Build all codeunits"
+    silent: true
+    dir: "."
+    cmds:
+      - "scbuildcodeunits {{.CLI_ARGS}}"
+    aliases:
+      - basebuildallcodeunits
+      - bb
+
+  RunFrontend:
+    desc: "Run: Frontend"
+    silent: true
+    dir: "./WorldExplorer"
+    cmds:
+      - "npm run start {{.CLI_ARGS}}"
+    aliases:
+      - runfrontend
+      - rf
+
+  UpdateVisualRegressionBaselines:
+    desc: "Update: Visual-regression-baselines"
+    silent: true
+    dir: "./Other/Scripts"
+    cmds:
+      - "python UpdateVisualRegressionBaselines.py {{.CLI_ARGS}}"
+    aliases:
+      - updatevisualregressionbaselines
+      - uvrb
