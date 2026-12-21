@@ -3,10 +3,13 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { geoArea, geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath, GeoPermissibleObjects } from 'd3-geo';
+import { map } from 'rxjs';
 import { CallingCodesComponent } from '../calling-codes/calling-codes.component';
 import { CountryData } from '../country-data/country-data';
 import { CountryDataRepository } from '../country-data/country-data-repository';
 import { CountryFact, describeCountry } from '../country-data/country-facts';
+import { createElevationLayers, elevationLevelsInMeters, simplificationToleranceInGridCells } from '../elevation/elevation-layers';
+import { ElevationRepository } from '../elevation/elevation-repository';
 import { injectIsCompactLayout } from '../layout/compact-layout';
 import { Country } from './country';
 import { loadWorldCountries } from './country-repository';
@@ -162,6 +165,17 @@ export class GlobeComponent {
    */
   public readonly isCompactLayout = injectIsCompactLayout();
   public readonly preserveAspectRatio = computed(() => this.isCompactLayout() ? 'xMidYMin meet' : 'xMidYMid meet');
+
+  /**
+   * The layers of the elevation (see elevationLevelsInMeters), which are computed once when the elevation-model is loaded; there
+   * is no layer while it is loaded.
+   */
+  private readonly elevationLayers = toSignal(inject(ElevationRepository).loadElevationGrid()
+    .pipe(map(grid => createElevationLayers(grid, elevationLevelsInMeters, simplificationToleranceInGridCells))), { initialValue: [] });
+
+  /** The outlines of the layers of the elevation as they are currently visible on the globe, from the lowest to the highest layer. */
+  public readonly elevationLayerPaths = computed(() => this.elevationLayers()
+    .map(layer => ({ minimalElevationInMeters: layer.minimalElevationInMeters, path: this.toPath(layer.area) })));
 
   /** The data of the countries, or null while it is loaded. */
   private readonly countryDataSet = toSignal(inject(CountryDataRepository).loadCountryDataSet(), { initialValue: null });

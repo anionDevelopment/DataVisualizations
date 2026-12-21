@@ -68,6 +68,9 @@ html {
   --globe-country-border-color: #a89e86;
   --globe-hovered-country-color: #d6ccb2;
   --globe-selected-country-color: #f2c66d;
+  /* The tint of one layer of the elevation; the layers lie on top of each other (see globe.component.scss). */
+  --globe-elevation-color: #7a5230;
+  --globe-elevation-opacity: 0.12;
   /* The popup of a selected country contrasts with the page: dark on the light page. */
   --globe-popup-background-color: var(--mat-sys-inverse-surface);
   --globe-popup-text-color: var(--mat-sys-inverse-on-surface);
@@ -100,6 +103,8 @@ html {
     --globe-country-border-color: #00ff41;
     --globe-hovered-country-color: #003a0f;
     --globe-selected-country-color: #005916;
+    --globe-elevation-color: #00ff41;
+    --globe-elevation-opacity: 0.08;
     /* The popup of a selected country stays dark in dark-mode, with a well readable gray text. */
     --globe-popup-background-color: var(--mat-sys-surface-container-high);
     --globe-popup-text-color: #c8c8c8;

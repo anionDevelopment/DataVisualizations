@@ -92,6 +92,17 @@
   stroke-width: 1;
 }
 
+/*
+ * Every layer of the elevation is a translucent area above the countries, so that the layers lie on top of each other and the
+ * higher an area is, the stronger it is tinted, while the borders and the colors of a hovered or selected country stay visible.
+ */
+.elevation-layer {
+  fill: var(--globe-elevation-color);
+  fill-opacity: var(--globe-elevation-opacity);
+  stroke: none;
+  pointer-events: none;
+}
+
 /* Drawn above all countries so that no neighbor covers a part of the borders. */
 .selected-country-border {
   fill: none;

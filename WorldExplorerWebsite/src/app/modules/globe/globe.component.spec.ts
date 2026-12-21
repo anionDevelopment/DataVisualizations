@@ -3,6 +3,8 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CountryData } from '../country-data/country-data';
 import { createCountryData, createLanguages } from '../country-data/country-data.fixture';
+import { elevationGridDescriptionAddress, elevationGridValuesAddress } from '../elevation/elevation-repository';
+import { elevationLevelsInMeters } from '../elevation/elevation-layers';
 import { countryDataAddress, languagesAddress } from '../country-data/country-data-repository';
 import { unknownValue } from '../country-data/country-facts';
 import { GlobeComponent } from './globe.component';
@@ -134,6 +136,31 @@ describe('GlobeComponent', () => {
     fixture.detectChanges();
 
     expect(shownCallingCodes()).toBe('+1, +2, +3, +4, +5, +6');
+  });
+
+  function elevationLayers(): SVGPathElement[] {
+    return Array.from(element.querySelectorAll('path.elevation-layer'));
+  }
+
+  it('shows no layer of the elevation while the elevation-model is loaded', () => {
+    expect(elevationLayers()).toEqual([]);
+  });
+
+  it('shows one layer per elevation-level when the elevation-model is loaded', () => {
+    const httpTesting = TestBed.inject(HttpTestingController);
+    httpTesting.expectOne(elevationGridDescriptionAddress).flush({
+      source: 'https://example.com/elevation', description: 'Test-elevation', license: 'Test-license', valueType: 'int16', byteOrder: 'little-endian', unit: 'meters',
+      numberOfColumns: 4, numberOfRows: 2, longitudeOfFirstColumn: -135, latitudeOfFirstRow: 45, stepInDegrees: 90,
+    });
+    const content = new ArrayBuffer(16);
+    for (let index = 0; index < 8; index++) {
+      new DataView(content).setInt16(index * 2, 5000, true);
+    }
+    httpTesting.expectOne(elevationGridValuesAddress).flush(content);
+    fixture.detectChanges();
+
+    expect(elevationLayers().length).toBe(elevationLevelsInMeters.length);
+    expect(elevationLayers().every(layer => (layer.getAttribute('d') ?? '').length > 0)).toBe(true);
   });
 
   it('highlights the borders of only the most recently clicked country', () => {

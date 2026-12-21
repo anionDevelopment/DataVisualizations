@@ -61,6 +61,12 @@ async function openPageInReproducibleState(page: Page, route: string): Promise<v
      * failed. Therefore it is checked explicitly that the required font is really usable now.
      */
     await page.waitForFunction((font: string) => document.fonts.check(font), requiredFont);
+    /*
+     * Every page starts with the globe, whose layers of the elevation are computed after the elevation-model is loaded. That
+     * takes a moment after the network is idle, so it is waited until they are drawn; otherwise a screenshot could show the
+     * globe without them.
+     */
+    await page.locator('path.elevation-layer').first().waitFor({ state: 'attached' });
 }
 
 /*
