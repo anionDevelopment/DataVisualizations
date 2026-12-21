@@ -11,10 +11,13 @@
   <!--
     The menu lies above the content without a backdrop and does not close by a click outside of it or by the escape-key: it stays
     open while the globe or the table is used and is only closed by the menu-button in the toolbar.
+    The focus stays on the menu-button when the menu opens (autoFocus), because the menu does not take the focus away from the
+    content; otherwise its first entry would be shown focused, as if it were selected.
   -->
-  <mat-sidenav #menu mode="over" [disableClose]="true" class="menu" aria-label="Menu" i18n-aria-label="@@menu">
+  <mat-sidenav #menu mode="over" [disableClose]="true" [autoFocus]="false" class="menu" aria-label="Menu" i18n-aria-label="@@menu">
     <div class="menu-content">
       <mat-nav-list>
+        <button mat-list-item type="button" (click)="openDataSources()" i18n="@@dataSources">Data-sources</button>
         <!-- The imprint is only shown if the installation is configured with one (see runtime-configuration.ts). -->
         @if (imprintUrl(); as imprintUrl) {
         <a mat-list-item [href]="imprintUrl" i18n="@@imprint">Impressum</a>

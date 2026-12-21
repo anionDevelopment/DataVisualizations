@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { MatSidenavModule } from '@angular/material/sidenav';
@@ -12,13 +13,14 @@ import { map } from 'rxjs';
 import { codeunitCommitId } from './modules/codeunit-information/codeunit-commit-id';
 import { codeunitVersion } from './modules/codeunit-information/codeunit-version';
 import { CountryTableComponent } from './modules/country-table/country-table.component';
+import { DataSourcesDialogComponent } from './modules/data-sources/data-sources-dialog.component';
 import { GlobeComponent } from './modules/globe/globe.component';
 import { injectIsCompactLayout } from './modules/layout/compact-layout';
 import { RuntimeConfigurationRepository } from './modules/runtime-configuration/runtime-configuration';
 
 /**
- * The frame of the application: a toolbar with the button of the menu, the menu itself (with the link to the imprint, if the
- * installation has one, and the version of the application at its bottom) and two tabs,
+ * The frame of the application: a toolbar with the button of the menu, the menu itself (with the entry which opens the dialog
+ * "Data-sources", the link to the imprint, if the installation has one, and the version of the application at its bottom) and two tabs,
  * one with the globe and one with the table of the data of all countries. The tabs switch without animation, so that the
  * page is in its final state immediately after a switch.
  */
@@ -40,4 +42,10 @@ export class AppComponent {
   public readonly commitId = codeunitCommitId;
   /** The address of the imprint of the installation, or null if it has none or while the configuration is loaded. */
   public readonly imprintUrl = toSignal(inject(RuntimeConfigurationRepository).loadRuntimeConfiguration().pipe(map(configuration => configuration.imprintUrl)), { initialValue: null });
+
+  private readonly dialog = inject(MatDialog);
+
+  public openDataSources(): void {
+    this.dialog.open(DataSourcesDialogComponent, { width: '48rem', maxWidth: 'calc(100vw - 2rem)' });
+  }
 }

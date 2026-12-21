@@ -182,4 +182,14 @@ describe('AppComponent', () => {
 
     expect(version?.textContent?.trim()).toBe(`v${codeunitVersion} (${codeunitCommitId})`);
   });
+
+  it('opens the dialog "Data-sources" when its entry in the menu is clicked', async () => {
+    const entry = Array.from(element.querySelectorAll('mat-sidenav button[mat-list-item]')).find(button => button.textContent?.trim() === 'Data-sources') as HTMLButtonElement;
+
+    entry.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(document.querySelector('app-data-sources-dialog')).not.toBeNull();
+  });
 });

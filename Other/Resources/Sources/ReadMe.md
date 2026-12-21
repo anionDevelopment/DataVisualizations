@@ -2,7 +2,7 @@
 
 This folder contains data of external data-providers. It is downloaded by `Other/Scripts/UpdateDependencies.py`, which replaces the subfolder of every data-provider completely, and it is committed, so that every build of a commit uses the same data. Every data-provider has its own subfolder.
 
-When this data is shown on the website, the data-providers have to be named visibly as source, as their licenses require.
+When this data is shown on the website, the data-providers have to be named visibly as source, as their licenses require. The website `WorldExplorerWebsite` names them in its dialog "Data-sources" (see the specification `data-sources` in `openspec/specs`), which has to be updated together with this folder.
 
 ## CountryInformation
 

@@ -54,6 +54,22 @@ export async function openMenu(page: Page): Promise<void> {
     await page.locator('mat-sidenav.mat-drawer-opened').waitFor();
 }
 
+/* Opens the dialog "Data-sources" by its entry in the menu (by the keyboard, for the same reason as pressButton) and waits until its tab "Data" is shown. */
+export async function openDataSources(page: Page): Promise<void> {
+    await openMenu(page);
+    await page.locator('mat-sidenav').getByRole('button', { name: 'Data-sources' }).focus();
+    await page.keyboard.press('Enter');
+    await page.locator('app-data-sources-dialog table.data-origins').waitFor();
+}
+
+/* Opens the dialog "Data-sources" and its tab "Sources" and waits until the table of the sources is shown. */
+export async function openSourcesOfDataSources(page: Page): Promise<void> {
+    await openDataSources(page);
+    await page.getByRole('tab', { name: 'Sources' }).focus();
+    await page.keyboard.press('Enter');
+    await page.locator('app-data-sources-dialog table.data-sources').waitFor();
+}
+
 /* The address of the imprint with which the testcases configure the application; the domain is reserved for examples. */
 const exampleImprintUrl = 'https://example.com/imprint';
 

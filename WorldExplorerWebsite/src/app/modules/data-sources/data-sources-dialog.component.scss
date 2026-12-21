@@ -1,0 +1,14 @@
+table {
+  width: 100%;
+}
+
+/* The tables are high, so the header stays visible while the content of the dialog is scrolled. */
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+a {
+  color: var(--mat-sys-primary);
+}

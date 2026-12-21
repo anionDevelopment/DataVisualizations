@@ -55,6 +55,16 @@
         <target>Menu</target>
       </segment>
     </unit>
+    <unit id="dataSources">
+      <notes>
+        <note category="location">src/app/app.component.html:18,19</note>
+        <note category="location">src/app/modules/data-sources/data-sources-dialog.component.html:1,2</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Data-sources</source>
+        <target>Data-sources</target>
+      </segment>
+    </unit>
     <unit id="imprint">
       <notes>
         <note category="location">src/app/app.component.html:16,18</note>
@@ -332,6 +342,123 @@
       <segment state="initial" subState="sc:fallback">
         <source>Sort by <ph id="0" equiv="column" disp="columnLabel" /></source>
         <target>Sort by <ph id="0" equiv="column" disp="columnLabel" /></target>
+      </segment>
+    </unit>
+    <unit id="dataOrigin.languageNames">
+      <notes>
+        <note category="location">src/app/modules/data-sources/data-origins.ts:18</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Names of the languages</source>
+        <target>Names of the languages</target>
+      </segment>
+    </unit>
+    <unit id="dataOrigin.countryOutlines">
+      <notes>
+        <note category="location">src/app/modules/data-sources/data-origins.ts:19</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Outlines of the countries on the globe</source>
+        <target>Outlines of the countries on the globe</target>
+      </segment>
+    </unit>
+    <unit id="dataOrigin.elevation">
+      <notes>
+        <note category="location">src/app/modules/data-sources/data-origins.ts:20</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Elevation on the globe</source>
+        <target>Elevation on the globe</target>
+      </segment>
+    </unit>
+    <unit id="dataOrigin.flagImages">
+      <notes>
+        <note category="location">src/app/modules/data-sources/data-origins.ts:21</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Images of the flags</source>
+        <target>Images of the flags</target>
+      </segment>
+    </unit>
+    <unit id="dataSourcesDataTab">
+      <notes>
+        <note category="location">src/app/modules/data-sources/data-sources-dialog.component.html:4</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Data</source>
+        <target>Data</target>
+      </segment>
+    </unit>
+    <unit id="dataSourcesDataColumn">
+      <notes>
+        <note category="location">src/app/modules/data-sources/data-sources-dialog.component.html:7,8</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Data</source>
+        <target>Data</target>
+      </segment>
+    </unit>
+    <unit id="dataSourcesSourceColumn">
+      <notes>
+        <note category="location">src/app/modules/data-sources/data-sources-dialog.component.html:11,12</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Source</source>
+        <target>Source</target>
+      </segment>
+    </unit>
+    <unit id="dataSourcesSourcesTab">
+      <notes>
+        <note category="location">src/app/modules/data-sources/data-sources-dialog.component.html:18</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Sources</source>
+        <target>Sources</target>
+      </segment>
+    </unit>
+    <unit id="dataSourcesNameColumn">
+      <notes>
+        <note category="location">src/app/modules/data-sources/data-sources-dialog.component.html:21,22</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Name</source>
+        <target>Name</target>
+      </segment>
+    </unit>
+    <unit id="dataSourcesLicenseColumn">
+      <notes>
+        <note category="location">src/app/modules/data-sources/data-sources-dialog.component.html:25,26</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>License</source>
+        <target>License</target>
+      </segment>
+    </unit>
+    <unit id="close">
+      <notes>
+        <note category="location">src/app/modules/data-sources/data-sources-dialog.component.html:35,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Close</source>
+        <target>Close</target>
+      </segment>
+    </unit>
+    <unit id="license.publicDomain">
+      <notes>
+        <note category="location">src/app/modules/data-sources/data-sources.ts:43</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Public domain</source>
+        <target>Public domain</target>
+      </segment>
+    </unit>
+    <unit id="license.etopo2022">
+      <notes>
+        <note category="location">src/app/modules/data-sources/data-sources.ts:51</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Free use and redistribution, not intended for legal use</source>
+        <target>Free use and redistribution, not intended for legal use</target>
       </segment>
     </unit>
     <unit id="globeDescription">

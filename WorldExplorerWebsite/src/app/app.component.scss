@@ -38,6 +38,19 @@ mat-nav-list {
   flex: 1;
 }
 
+/*
+ * An entry which opens a dialog is a button and not a link. A list-item of Material does not reset the style which the browser
+ * gives a button (border, background, centered text), so it is reset here, so that the entry looks like the link to the imprint.
+ */
+button[mat-list-item] {
+  width: 100%;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
 .application-version {
   padding: 0.75rem 1rem;
   font: var(--mat-sys-body-small);
