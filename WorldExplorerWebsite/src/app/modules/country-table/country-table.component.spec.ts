@@ -55,8 +55,8 @@ describe('CountryTableComponent', () => {
   function createCountriesToSort(): CountryData[] {
     return [
       createCountryData({ name: 'Germany', countryCodeIso3166Numeric: '276', population: 83000000, humanDevelopmentIndex: 0.959 }),
-      createCountryData({ name: 'Brazil', countryCodeIso3166Numeric: '076', population: 212000000, humanDevelopmentIndex: null, humanDevelopmentIndexYear: null }),
-      createCountryData({ name: 'Chad', countryCodeIso3166Numeric: '148', population: 19000000, humanDevelopmentIndex: 0.394 }),
+      createCountryData({ name: 'Brazil', countryCodeIso3166Alpha3: 'BRA', countryCodeIso3166Numeric: '076', population: 212000000, humanDevelopmentIndex: null, humanDevelopmentIndexYear: null }),
+      createCountryData({ name: 'Chad', countryCodeIso3166Alpha3: 'TCD', countryCodeIso3166Numeric: '148', population: 19000000, humanDevelopmentIndex: 0.394 }),
     ];
   }
 
@@ -112,7 +112,7 @@ describe('CountryTableComponent', () => {
   });
 
   it('shows one row per country in the order of the country-data with the formatted values', () => {
-    deliverCountryData([createCountryData({}), createCountryData({ name: 'France', countryCodeIso3166Numeric: '250', population: 68000000 })]);
+    deliverCountryData([createCountryData({}), createCountryData({ name: 'France', countryCodeIso3166Alpha3: 'FRA', countryCodeIso3166Numeric: '250', population: 68000000 })]);
 
     expect(columnValues('Name')).toEqual(['Germany', 'France']);
     expect(columnValues('Population')).toEqual(['83,522,129 (2025)', '68,000,000 (2025)']);

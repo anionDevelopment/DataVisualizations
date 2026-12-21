@@ -2,6 +2,8 @@ import { CountryData } from './country-data';
 
 /** One property of a country as it is shown to the user. */
 export interface CountryFact {
+  /** The property which the fact shows (see CountryProperty). */
+  readonly key: keyof CountryData;
   readonly label: string;
   readonly value: string;
 }
@@ -143,5 +145,5 @@ export const countryProperties: readonly CountryProperty[] = [
  * data of the country at all (for example for a territory which is not an independent country), every value is unknown.
  */
 export function describeCountry(country: CountryData | null, languageNames: ReadonlyMap<string, string>): CountryFact[] {
-  return countryProperties.map(property => ({ label: property.label, value: country === null ? unknownValue : property.describe(country, languageNames) }));
+  return countryProperties.map(property => ({ key: property.key, label: property.label, value: country === null ? unknownValue : property.describe(country, languageNames) }));
 }

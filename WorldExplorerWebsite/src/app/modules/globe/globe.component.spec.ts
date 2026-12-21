@@ -313,4 +313,58 @@ describe('GlobeComponent', () => {
     expect(popup()).toBeNull();
     expect(element.querySelector('.selected-country-border')?.getAttribute('d')).toBeFalsy();
   });
+  /** Germany, which borders Austria, Belgium and Czechia, and Austria; there is no data of Belgium and Czechia. */
+  function createGermanyAndAustria(): CountryData[] {
+    return [
+      createCountryData({}),
+      createCountryData({ name: 'Austria', countryCodeIso3166Alpha3: 'AUT', countryCodeIso3166Numeric: '040', borderingCountries: ['DEU'] }),
+    ];
+  }
+
+  function borderingCountryLinks(): HTMLButtonElement[] {
+    return Array.from(popup()?.querySelectorAll<HTMLButtonElement>('button.country-link') ?? []);
+  }
+
+  it('shows the bordering countries of the selected country as links if the globe contains them', () => {
+    deliverCountryData(createGermanyAndAustria());
+
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
+
+    expect(popupFacts()).toContainEqual(['Bordering countries', 'AUT,BEL,CZE']);
+    expect(borderingCountryLinks().map(link => link.textContent?.trim())).toEqual(['AUT']);
+  });
+
+  it('selects a bordering country with its popup when its link is clicked, like a click on the globe', () => {
+    deliverCountryData(createGermanyAndAustria());
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
+
+    borderingCountryLinks()[0].click();
+    fixture.detectChanges();
+
+    expect(popupName()).toBe('Austria');
+    expect(selectedBorder()).toBe(countryPath('Austria')?.getAttribute('d'));
+    expect(popupFacts()).toContainEqual(['Bordering countries', 'DEU']);
+  });
+
+  it('rotates the globe so that the bordering country which is selected by its link is in the middle of the view', () => {
+    deliverCountryData(createGermanyAndAustria());
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
+
+    borderingCountryLinks()[0].click();
+    fixture.detectChanges();
+
+    expect(parseFloat(popup()?.style.left ?? '')).toBeCloseTo(50, 5);
+    expect(parseFloat(popup()?.style.top ?? '')).toBeCloseTo(50, 5);
+  });
+
+  it('shows a bordering country which the globe does not contain without a link', () => {
+    const france = createCountryData({ name: 'France', countryCodeIso3166Alpha3: 'FRA', countryCodeIso3166Numeric: '250', borderingCountries: ['AND'] });
+    const andorra = createCountryData({ name: 'Andorra', countryCodeIso3166Alpha3: 'AND', countryCodeIso3166Numeric: '020' });
+    deliverCountryData([france, andorra]);
+
+    pressAndRelease(countryPath('France') as SVGPathElement, center, center, 0);
+
+    expect(popupFacts()).toContainEqual(['Bordering countries', 'AND']);
+    expect(borderingCountryLinks()).toEqual([]);
+  });
 });

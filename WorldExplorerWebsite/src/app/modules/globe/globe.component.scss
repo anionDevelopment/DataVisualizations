@@ -173,6 +173,36 @@
   }
 }
 
+/*
+ * Every bordering country is an item together with its comma, so that a line is only wrapped between two countries and never
+ * before a comma; the gap between the items replaces the space after the comma.
+ */
+.bordering-countries {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.3em;
+}
+
+/* A bordering country which is contained in the map is a link which selects it, styled like a link of a text. */
+.country-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+  }
+}
+
 .zoom-controls {
   position: absolute;
   /* The touch-target of a mini-fab is larger than the button, so the buttons keep that distance to the edge; otherwise the touch-target would make the page scrollable. */
