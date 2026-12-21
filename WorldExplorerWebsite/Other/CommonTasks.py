@@ -113,6 +113,9 @@ def common_tasks():
     # The country-data and the languages are delivered with the application as "data/Countries.json" and "data/Languages.json",
     # see the "assets"-section of angular.json.
     tf.tfcps_Tools_General.copy_product_resource_to_codeunit_resource_folder(codeunit_folder, "CountryData")
+    # The elevation-model is delivered with the application as "data/Elevation.bin" and "data/Elevation.json" (see the
+    # "assets"-section of angular.json and Other/Resources/Sources/ReadMe.md of the repository).
+    tf.tfcps_Tools_General.copy_product_resource_to_codeunit_resource_folder(codeunit_folder, "Sources/ETOPO2022")
     write_typescript_constant_file(codeunit_folder, VERSION_FILE, "The version of the codeunit the application is built from.", "codeunitVersion", version)
     write_commit_id_file(codeunit_folder)
     write_small_countries_file(codeunit_folder)

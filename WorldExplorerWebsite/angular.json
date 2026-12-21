@@ -225,6 +225,11 @@
                 "output": "data"
               },
               {
+                "glob": "Elevation.*",
+                "input": "Other/Resources/Sources/ETOPO2022",
+                "output": "data"
+              },
+              {
                 "glob": "LICENSE.md",
                 "input": "node_modules/country-flag-emoji-polyfill",
                 "output": "licenses/TwemojiCountryFlags"

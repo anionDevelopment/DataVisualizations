@@ -39,3 +39,14 @@ The composite indices (among them the Human Development Index, columns `hdi_<yea
 The UNDP recalculates the whole time-series with every edition of the report, so values of different editions must not be mixed. The edition is defined by the address in `Other/Scripts/UpdateDependencies.py`.
 
 License: [CC BY 3.0 IGO](https://hdr.undp.org/copyright-and-terms-use).
+
+## ETOPO2022
+
+The elevation of the whole earth from the global relief model [ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-global-relief-model) of the NOAA NCEI (60 arc-second, ice surface: the elevation of the surface of the ice-sheets of Greenland and Antarctica), downloaded by the [ERDDAP-server of the NOAA](https://oceanwatch.pifsc.noaa.gov/erddap/info/ETOPO_2022_v1_60s/index.html). Only every 30th grid-point of the model is downloaded, which gives a grid with a resolution of 0.5 degrees (720 x 360 grid-points). The grid-points are samples of the model and no averages, so a summit is only contained if it is next to a grid-point.
+
+- `Elevation.bin` contains the elevation of every grid-point in whole meters above the sea-level (EGM2008) as signed 16-bit integer in little-endian byte-order, row by row from north to south and in every row from west to east. The depth of the oceans is negative.
+- `Elevation.json` describes the grid: the number of columns and rows, the longitude of the first column, the latitude of the first row and the distance between two grid-points in degrees.
+
+The data is stored in this compact form instead of the downloaded CSV-file (about 12 MB), because it is delivered to the browser: the website `WorldExplorerWebsite` delivers both files as `data/Elevation.bin` and `data/Elevation.json`.
+
+License: the data may be used and redistributed for free, but is not intended for legal use, since it may contain inaccuracies (see the attribute `license` of the dataset).
