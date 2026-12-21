@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<coverage version="1.0" date="2026-12-21_00-51-26" tag="v1.1.0">
+  <assembly name="WorldExplorerWebsite">
+    <class name="app.component.html" coveredlines="19" coverablelines="19" totallines="32" coveredbranches="0" totalbranches="0" coveredcodeelements="1" fullcoveredcodeelements="1" totalcodeelements="1" />
+    <class name="app.component.ts" coveredlines="5" coverablelines="5" totallines="25" coveredbranches="8" totalbranches="8" coveredcodeelements="1" fullcoveredcodeelements="1" totalcodeelements="1" />
+    <class name="country-data-repository.ts" coveredlines="22" coverablelines="22" totallines="66" coveredbranches="7" totalbranches="7" coveredcodeelements="10" fullcoveredcodeelements="10" totalcodeelements="10" />
+    <class name="country-data.fixture.ts" coveredlines="7" coverablelines="7" totallines="49" coveredbranches="0" totalbranches="0" coveredcodeelements="5" fullcoveredcodeelements="5" totalcodeelements="5" />
+    <class name="country-facts.ts" coveredlines="57" coverablelines="57" totallines="149" coveredbranches="16" totalbranches="18" coveredcodeelements="59" fullcoveredcodeelements="59" totalcodeelements="59" />
+    <class name="country-repository.ts" coveredlines="5" coverablelines="5" totallines="30" coveredbranches="0" totalbranches="0" coveredcodeelements="4" fullcoveredcodeelements="4" totalcodeelements="4" />
+    <class name="country-table.component.html" coveredlines="15" coverablelines="15" totallines="22" coveredbranches="2" totalbranches="2" coveredcodeelements="1" fullcoveredcodeelements="1" totalcodeelements="1" />
+    <class name="country-table.component.ts" coveredlines="32" coverablelines="32" totallines="91" coveredbranches="28" totalbranches="28" coveredcodeelements="10" fullcoveredcodeelements="10" totalcodeelements="10" />
+    <class name="globe-rotation.ts" coveredlines="11" coverablelines="11" totallines="32" coveredbranches="2" totalbranches="2" coveredcodeelements="4" fullcoveredcodeelements="4" totalcodeelements="4" />
+    <class name="globe-zoom.ts" coveredlines="5" coverablelines="5" totallines="13" coveredbranches="0" totalbranches="0" coveredcodeelements="2" fullcoveredcodeelements="2" totalcodeelements="2" />
+    <class name="globe.component.html" coveredlines="38" coverablelines="38" totallines="54" coveredbranches="10" totalbranches="10" coveredcodeelements="11" fullcoveredcodeelements="11" totalcodeelements="11" />
+    <class name="globe.component.ts" coveredlines="136" coverablelines="142" totallines="336" coveredbranches="53" totalbranches="59" coveredcodeelements="43" fullcoveredcodeelements="43" totalcodeelements="46" />
+    <class name="pointer-gesture.ts" coveredlines="19" coverablelines="19" totallines="46" coveredbranches="2" totalbranches="2" coveredcodeelements="6" fullcoveredcodeelements="6" totalcodeelements="6" />
+  </assembly>
+</coverage>
