@@ -36,9 +36,9 @@
           @for (borderingCountry of borderingCountries(); track borderingCountry.code; let last = $last) {
           <span class="bordering-country">
             @if (borderingCountry.country; as country) {
-            <button type="button" class="country-link" [attr.title]="borderingCountry.name" [attr.aria-label]="selectCountryDescription(borderingCountry.name ?? borderingCountry.code)" (click)="selectBorderingCountry(country)">{{ borderingCountry.code }}</button>
+            <button type="button" class="country-link" [attr.title]="borderingCountry.name" [attr.aria-label]="selectCountryDescription(borderingCountry.name ?? borderingCountry.code)" (click)="selectBorderingCountry(country)">{{ borderingCountry.label }}</button>
             } @else {
-            <span [attr.title]="borderingCountry.name">{{ borderingCountry.code }}</span>
+            <span [attr.title]="borderingCountry.name">{{ borderingCountry.label }}</span>
             } @if (!last) {
             <span>,</span>
             }

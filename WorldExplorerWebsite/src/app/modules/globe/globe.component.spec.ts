@@ -415,7 +415,7 @@ describe('GlobeComponent', () => {
   function createGermanyAndAustria(): CountryData[] {
     return [
       createCountryData({}),
-      createCountryData({ name: 'Austria', countryCodeIso3166Alpha3: 'AUT', countryCodeIso3166Numeric: '040', borderingCountries: ['DEU'] }),
+      createCountryData({ name: 'Austria', countryCodeIso3166Alpha3: 'AUT', countryCodeIso3166Numeric: '040', flagEmoji: '🇦🇹', borderingCountries: ['DEU'] }),
     ];
   }
 
@@ -428,8 +428,8 @@ describe('GlobeComponent', () => {
 
     pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
 
-    expect(popupFacts()).toContainEqual(['Bordering countries', 'AUT,BEL,CZE']);
-    expect(borderingCountryLinks().map(link => link.textContent?.trim())).toEqual(['AUT']);
+    expect(popupFacts()).toContainEqual(['Bordering countries', 'AUT 🇦🇹,BEL,CZE']);
+    expect(borderingCountryLinks().map(link => link.textContent?.trim())).toEqual(['AUT 🇦🇹']);
   });
 
   it('selects a bordering country with its popup when its link is clicked, like a click on the globe', () => {
@@ -441,7 +441,7 @@ describe('GlobeComponent', () => {
 
     expect(popupName()).toBe('Austria');
     expect(selectedBorder()).toBe(countryPath('Austria')?.getAttribute('d'));
-    expect(popupFacts()).toContainEqual(['Bordering countries', 'DEU']);
+    expect(popupFacts()).toContainEqual(['Bordering countries', 'DEU 🇩🇪']);
   });
 
   it('rotates the globe so that the bordering country which is selected by its link is in the middle of the view', () => {
@@ -457,23 +457,41 @@ describe('GlobeComponent', () => {
 
   it('shows a bordering country which the globe does not contain without a link', () => {
     const spain = createCountryData({ name: 'Spain', countryCodeIso3166Alpha3: 'ESP', countryCodeIso3166Numeric: '724', borderingCountries: ['GIB'] });
-    const gibraltar = createCountryData({ name: 'Gibraltar', countryCodeIso3166Alpha3: 'GIB', countryCodeIso3166Numeric: '292' });
+    const gibraltar = createCountryData({ name: 'Gibraltar', countryCodeIso3166Alpha3: 'GIB', countryCodeIso3166Numeric: '292', flagEmoji: '🇬🇮' });
     deliverCountryData([spain, gibraltar]);
 
     pressAndRelease(countryPath('Spain') as SVGPathElement, center, center, 0);
 
-    expect(popupFacts()).toContainEqual(['Bordering countries', 'GIB']);
+    expect(popupFacts()).toContainEqual(['Bordering countries', 'GIB 🇬🇮']);
     expect(borderingCountryLinks()).toEqual([]);
+  });
+
+  it('shows a bordering country without data only by its code, because its flag-emoji is not known', () => {
+    deliverCountryData([createCountryData({ borderingCountries: ['XXX'] })]);
+
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
+
+    expect(popupFacts()).toContainEqual(['Bordering countries', 'XXX']);
+  });
+
+  it('shows a bordering country whose data has no flag-emoji only by its code', () => {
+    const germany = createCountryData({ borderingCountries: ['AUT'] });
+    const austria = createCountryData({ name: 'Austria', countryCodeIso3166Alpha3: 'AUT', countryCodeIso3166Numeric: '040', flagEmoji: '' });
+    deliverCountryData([germany, austria]);
+
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
+
+    expect(borderingCountryLinks().map(link => link.textContent?.trim())).toEqual(['AUT']);
   });
 
   it('links a small bordering country which the globe shows by a marker', () => {
     const france = createCountryData({ name: 'France', countryCodeIso3166Alpha3: 'FRA', countryCodeIso3166Numeric: '250', borderingCountries: ['AND'] });
-    const andorra = createCountryData({ name: 'Andorra', countryCodeIso3166Alpha3: 'AND', countryCodeIso3166Numeric: '020' });
+    const andorra = createCountryData({ name: 'Andorra', countryCodeIso3166Alpha3: 'AND', countryCodeIso3166Numeric: '020', flagEmoji: '🇦🇩' });
     deliverCountryData([france, andorra]);
 
     pressAndRelease(countryPath('France') as SVGPathElement, center, center, 0);
 
-    expect(borderingCountryLinks().map(link => link.textContent?.trim())).toEqual(['AND']);
+    expect(borderingCountryLinks().map(link => link.textContent?.trim())).toEqual(['AND 🇦🇩']);
   });
 
   function countryMarker(name: string): SVGCircleElement | null {

@@ -72,6 +72,11 @@ interface CountryExtent {
  */
 interface BorderingCountry {
   readonly code: string;
+  /**
+   * The text which shows the bordering country: its code followed by its flag-emoji, or only its code if there is no data of it
+   * or its data has no flag-emoji.
+   */
+  readonly label: string;
   /** The name of the country, or null if there is no data of it (for example for a dependent territory). */
   readonly name: string | null;
   /** The country of the globe, or null if the map of the globe does not contain it (for example a small country like Andorra). */
@@ -317,7 +322,8 @@ export class GlobeComponent {
     return countryData.borderingCountries.map(code => {
       const borderingCountryData = countryDataSet.countriesByAlpha3Code.get(code);
       const country = borderingCountryData === undefined ? undefined : this.countriesByNumericCode.get(borderingCountryData.countryCodeIso3166Numeric);
-      return { code, name: borderingCountryData?.name ?? null, country: country ?? null };
+      const flagEmoji = borderingCountryData?.flagEmoji ?? '';
+      return { code, label: flagEmoji === '' ? code : `${code} ${flagEmoji}`, name: borderingCountryData?.name ?? null, country: country ?? null };
     });
   });
 
