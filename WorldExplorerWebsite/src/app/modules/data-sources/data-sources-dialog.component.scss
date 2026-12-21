@@ -1,5 +1,14 @@
+/* The widths of the columns are fixed, because otherwise every browser derives them from the content in its own way,
+   so that the tables look different in different browsers as soon as the content has to wrap. */
 table {
   width: 100%;
+  table-layout: fixed;
+}
+
+th,
+td {
+  width: 50%;
+  overflow-wrap: break-word;
 }
 
 /* The tables are high, so the header stays visible while the content of the dialog is scrolled. */
