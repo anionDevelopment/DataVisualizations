@@ -1,0 +1,40 @@
+<h2 mat-dialog-title i18n="@@dataSources">Data-sources</h2>
+<mat-dialog-content>
+  <mat-tab-group animationDuration="0ms" mat-stretch-tabs="false">
+    <mat-tab label="Data" i18n-label="@@dataSourcesDataTab">
+      <table mat-table class="data-origins" [dataSource]="dataOrigins">
+        <ng-container matColumnDef="data">
+          <th mat-header-cell *matHeaderCellDef i18n="@@dataSourcesDataColumn">Data</th>
+          <td mat-cell *matCellDef="let origin">{{ origin.data }}</td>
+        </ng-container>
+        <ng-container matColumnDef="source">
+          <th mat-header-cell *matHeaderCellDef i18n="@@dataSourcesSourceColumn">Source</th>
+          <td mat-cell *matCellDef="let origin">{{ origin.source.name }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="dataOriginColumns"></tr>
+        <tr mat-row *matRowDef="let origin; columns: dataOriginColumns"></tr>
+      </table>
+    </mat-tab>
+    <mat-tab label="Sources" i18n-label="@@dataSourcesSourcesTab">
+      <table mat-table class="data-sources" [dataSource]="dataSources">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef i18n="@@dataSourcesNameColumn">Name</th>
+          <td mat-cell *matCellDef="let source">
+            <a [href]="source.address" target="_blank" rel="noopener noreferrer">{{ source.name }}</a>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="license">
+          <th mat-header-cell *matHeaderCellDef i18n="@@dataSourcesLicenseColumn">License</th>
+          <td mat-cell *matCellDef="let source">
+            <a [href]="source.licenseAddress" target="_blank" rel="noopener noreferrer">{{ source.license }}</a>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="dataSourceColumns"></tr>
+        <tr mat-row *matRowDef="let source; columns: dataSourceColumns"></tr>
+      </table>
+    </mat-tab>
+  </mat-tab-group>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close i18n="@@close">Close</button>
+</mat-dialog-actions>

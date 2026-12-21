@@ -1,0 +1,3 @@
+@if (callingCodes().length === 0) { {{ noItems }} } @else { {{ shownCallingCodes().join(', ') }}@if (isExpandable() && !isExpanded()) {,
+<button type="button" class="expand-link" aria-label="Show all calling codes" i18n-aria-label="@@showAllCallingCodes" (click)="expand()">...</button>
+} }

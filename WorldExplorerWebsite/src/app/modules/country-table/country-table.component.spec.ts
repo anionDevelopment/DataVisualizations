@@ -45,6 +45,14 @@ describe('CountryTableComponent', () => {
   });
 
   /** Clicks on the header of the given column, which sorts the rows by that column. */
+  it('shows only the first five calling-codes of a country with a link which shows all of them', () => {
+    deliverCountryData([createCountryData({ callingCodes: ['+1201', '+1202', '+1203', '+1204', '+1205', '+1206'] })]);
+
+    const cell = columnValues('Calling codes')[0];
+
+    expect(cell.replace(/\s+/g, ' ')).toBe('+1201, +1202, +1203, +1204, +1205, ...');
+  });
+
   function clickHeader(label: string): void {
     const header = Array.from(element.querySelectorAll<HTMLElement>('th')).find(candidate => candidate.textContent?.trim() === label);
     header?.querySelector<HTMLElement>('.mat-sort-header-container')?.click();

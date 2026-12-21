@@ -1,0 +1,13 @@
+{
+  "source": "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.html",
+  "description": "Elevation in meters above the sea-level (EGM2008) of the global relief model ETOPO 2022 (60 arc-second, ice surface) of the NOAA NCEI.",
+  "license": "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies.",
+  "valueType": "int16",
+  "byteOrder": "little-endian",
+  "unit": "meters",
+  "numberOfColumns": 720,
+  "numberOfRows": 360,
+  "longitudeOfFirstColumn": -179.99166666666667,
+  "latitudeOfFirstRow": 89.50833333333333,
+  "stepInDegrees": 0.5
+}

@@ -5,9 +5,11 @@
 /*
  * The globe uses the whole width of the page and the height of the screen without the toolbar, the tabs and the spaces around
  * the globe. The globe itself is as large as the smaller side of this area, but when it is zoomed in, it fills the whole area.
+ * The height of the screen is the dynamic one ("dvh"), which excludes the address-bar of a mobile browser while it is shown;
+ * with "vh" the lower part of the area (and the zoom-buttons in it) would be hidden behind that bar. On a desktop both are equal.
  */
 .globe-container {
-  --globe-area-height: calc(100vh - 11rem);
+  --globe-area-height: calc(100dvh - 11rem);
   position: relative;
   width: 100%;
   height: var(--globe-area-height);
@@ -79,6 +81,34 @@
     stroke: var(--mat-sys-primary);
     stroke-width: 1.5;
   }
+}
+
+/*
+ * A country which is colored by the highlight which is chosen in the menu (see country-highlight.ts). The colors of a hovered and
+ * of the selected country have precedence, so that these states stay visible.
+ */
+.country.highlighted:not(:hover, .selected) {
+  fill: var(--highlight-color);
+}
+
+/*
+ * A small country which is too small to be seen by its outline (see minimalCountrySize in globe.component.ts) is shown by a
+ * circle in the colors of a country, with a border which is stronger than the borders of the outlines, so that the circle is
+ * visible on the ocean and on a neighbor.
+ */
+.country-marker {
+  stroke-width: 1;
+}
+
+/*
+ * Every layer of the elevation is a translucent area above the countries, so that the layers lie on top of each other and the
+ * higher an area is, the stronger it is tinted, while the borders and the colors of a hovered or selected country stay visible.
+ */
+.elevation-layer {
+  fill: var(--globe-elevation-color);
+  fill-opacity: var(--globe-elevation-opacity);
+  stroke: none;
+  pointer-events: none;
 }
 
 /* Drawn above all countries so that no neighbor covers a part of the borders. */
@@ -157,6 +187,8 @@
 }
 
 .country-facts {
+  /* The background of the popup is dark in both color-schemes, so its links have their own color (see styles.scss). */
+  --calling-codes-link-color: var(--globe-popup-link-color);
   display: grid;
   grid-template-columns: 12rem minmax(0, 1fr);
   column-gap: 0.75rem;
@@ -211,4 +243,53 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+}
+
+/*
+ * The compact layout of a smartphone which is held upright (see compact-layout.ts). The area of the globe is narrow and high
+ * there, so the globe is placed at its top (see PlacementOnScreen in globe.component.ts) and the popup is docked below it over
+ * the whole width instead of pointing at its anchor, where it would cover most of the small globe and would not fit into the
+ * width of the screen. The zoom-buttons move to the top, so that the docked popup does not cover them.
+ */
+:host(.compact-layout) {
+  /* The toolbar of the compact layout is lower and the spaces around the globe are smaller (see app.component.scss). */
+  .globe-container {
+    --globe-area-height: calc(100dvh - 7.5rem);
+    /* Makes the size of the area available to the popup as container-query-units ("cqw" and "cqh"). */
+    container-type: size;
+  }
+
+  .popup-area {
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+    transform: none;
+  }
+
+  /*
+   * The popup starts below the globe, whose height is the width of the area, but it is at least 12rem high, so that enough of its
+   * content is visible on a screen which is only a bit higher than wide; there it covers the lower edge of the globe.
+   */
+  .country-popup.docked {
+    top: min(100cqw, 100cqh - 12rem);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    transform: none;
+  }
+
+  /*
+   * The label-column is narrower than in the popup next to the anchor, but wide enough for the longest label ("Human Development
+   * Index") with a margin: a label which only just fits is wrapped by some browsers and not by others, because they measure a
+   * text slightly differently.
+   */
+  .country-facts {
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  }
+
+  .zoom-controls {
+    top: 0.25rem;
+    bottom: auto;
+  }
 }

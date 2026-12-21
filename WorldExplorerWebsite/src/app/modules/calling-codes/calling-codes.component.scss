@@ -1,0 +1,23 @@
+/*
+ * The link which expands the list is a button which is styled like a link of a text, in the color of a link. The color can be
+ * changed by the surrounding element by the variable "--calling-codes-link-color" (the popup of the globe does that, because its
+ * background is dark in the light color-scheme as well).
+ */
+.expand-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--calling-codes-link-color, var(--mat-sys-primary));
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+  }
+}

@@ -9,7 +9,26 @@
 .table-container {
   overflow: auto;
   max-width: 100%;
-  max-height: calc(100vh - 9.5rem);
+  /* The dynamic height of the screen, which excludes the address-bar of a mobile browser while it is shown (see globe.component.scss). */
+  max-height: calc(100dvh - 9.5rem);
+}
+
+/* The compact layout of a smartphone which is held upright (see compact-layout.ts): the toolbar is lower and the spaces are smaller. */
+:host(.compact-layout) {
+  .table-container {
+    max-height: calc(100dvh - 7.5rem);
+  }
+
+  .country-table {
+    th,
+    td {
+      padding-inline: 0.5rem;
+    }
+  }
+
+  .cell-value {
+    max-width: 14rem;
+  }
 }
 
 /* Every column is as wide as its content, so that short values are not wrapped. */

@@ -3,10 +3,10 @@ import { saveLayoutOfPage } from './PageLayout';
 
 /*
  * Elements whose content changes without a change of the layout. They are masked in every screenshot because
- * otherwise every release would invalidate all baseline-screenshots. The application currently has no such
- * element; the list exists so that such an element (a version-number for example) is masked at one place.
+ * otherwise every release would invalidate all baseline-screenshots. The version in the menu contains the id of
+ * the commit, so it even changes with every commit.
  */
-const selectorsOfVolatileElements: string[] = [];
+const selectorsOfVolatileElements: string[] = ['.application-version'];
 
 /*
  * Something a testcase does with the page after it was opened and before its screenshot is taken, for example
@@ -61,6 +61,12 @@ async function openPageInReproducibleState(page: Page, route: string): Promise<v
      * failed. Therefore it is checked explicitly that the required font is really usable now.
      */
     await page.waitForFunction((font: string) => document.fonts.check(font), requiredFont);
+    /*
+     * Every page starts with the globe, whose layers of the elevation are computed after the elevation-model is loaded. That
+     * takes a moment after the network is idle, so it is waited until they are drawn; otherwise a screenshot could show the
+     * globe without them.
+     */
+    await page.locator('path.elevation-layer').first().waitFor({ state: 'attached' });
 }
 
 /*

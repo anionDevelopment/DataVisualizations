@@ -1,19 +1,29 @@
 <div class="globe-container">
-  <svg #globe class="globe" [class.dragging]="isDragging()" [attr.viewBox]="viewBox" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Globe. Drag it or use the arrow-keys to rotate it, use the mouse-wheel or the keys plus and minus to zoom, select a country to highlight its borders and to show its name and its properties, press escape to remove the selection." tabindex="0" (pointerdown)="onPointerDown($event)" (click)="onBackgroundClick()" (wheel)="onWheel($event)" (keydown)="onKeyDown($event)">
+  <svg #globe class="globe" [class.dragging]="isDragging()" [attr.viewBox]="viewBox" [attr.preserveAspectRatio]="preserveAspectRatio()" role="application" i18n-aria-label="@@globeDescription" aria-label="Globe. Drag it or use the arrow-keys to rotate it, use the mouse-wheel or the keys plus and minus to zoom, select a country to highlight its borders and to show its name and its properties, press escape to remove the selection." tabindex="0" (pointerdown)="onPointerDown($event)" (click)="onBackgroundClick()" (wheel)="onWheel($event)" (keydown)="onKeyDown($event)">
     <path class="ocean" [attr.d]="spherePath()"></path>
     <path class="graticule" [attr.d]="graticulePath()"></path>
     @for (visibleCountry of visibleCountries(); track visibleCountry.country.key) {
-    <path class="country" [class.selected]="visibleCountry.country === selectedCountry()" [attr.d]="visibleCountry.path" [attr.aria-label]="visibleCountry.country.name" [attr.aria-pressed]="visibleCountry.country === selectedCountry()" role="button" tabindex="0" (click)="onCountryClick(visibleCountry.country, $event)" (keydown.enter)="selectCountryByKeyboard(visibleCountry.country, $event)" (keydown.space)="selectCountryByKeyboard(visibleCountry.country, $event)"></path>
+    <path class="country" [class.selected]="visibleCountry.country === selectedCountry()" [class.highlighted]="visibleCountry.highlightColor !== null" [style.--highlight-color]="visibleCountry.highlightColor" [attr.d]="visibleCountry.path" [attr.aria-label]="visibleCountry.country.name" [attr.aria-pressed]="visibleCountry.country === selectedCountry()" role="button" tabindex="0" (click)="onCountryClick(visibleCountry.country, $event)" (keydown.enter)="selectCountryByKeyboard(visibleCountry.country, $event)" (keydown.space)="selectCountryByKeyboard(visibleCountry.country, $event)"></path>
     }
+    <!-- The layers of the elevation tint the countries; they do not take clicks, so the countries below them can be clicked. -->
+    <g class="elevation-layers" aria-hidden="true">
+      @for (layer of elevationLayerPaths(); track layer.minimalElevationInMeters) {
+      <path class="elevation-layer" [attr.d]="layer.path"></path>
+      }
+    </g>
     <path class="selected-country-border" [attr.d]="selectedCountryPath()"></path>
+    <!-- The markers of the small countries are drawn above the border of the selected country, so that a selected marker stays visible. -->
+    @for (marker of countryMarkers(); track marker.country.key) {
+    <circle class="country country-marker" [class.selected]="marker.country === selectedCountry()" [class.highlighted]="marker.highlightColor !== null" [style.--highlight-color]="marker.highlightColor" [attr.cx]="marker.x" [attr.cy]="marker.y" [attr.r]="countryMarkerRadius" [attr.aria-label]="marker.country.name" [attr.aria-pressed]="marker.country === selectedCountry()" role="button" tabindex="0" (click)="onCountryClick(marker.country, $event)" (keydown.enter)="selectCountryByKeyboard(marker.country, $event)" (keydown.space)="selectCountryByKeyboard(marker.country, $event)"></circle>
+    }
   </svg>
-  <!-- The popup is positioned within the square of the coordinate-system of the svg-element. -->
+  <!-- The popup is positioned within the square of the coordinate-system of the svg-element, except in the compact layout, where it is docked below the globe. -->
   <div class="popup-area">
     @if (popup(); as popup) {
-    <div class="country-popup" role="status" [class.opens-below]="popup.opensBelow" [style.left.%]="popup.leftInPercent" [style.top.%]="popup.topInPercent" [style.max-height.%]="popup.maxHeightInPercent">
+    <div class="country-popup" role="status" [class.docked]="popup.anchoredPlacement === null" [class.opens-below]="popup.anchoredPlacement?.opensBelow" [style.left.%]="popup.anchoredPlacement?.leftInPercent" [style.top.%]="popup.anchoredPlacement?.topInPercent" [style.max-height.%]="popup.anchoredPlacement?.maxHeightInPercent">
       <div class="popup-header">
         <div class="country-name">{{ popup.name }}</div>
-        <button mat-icon-button type="button" class="close-button" aria-label="Close" (click)="clearSelection()">
+        <button mat-icon-button type="button" class="close-button" aria-label="Close" i18n-aria-label="@@closePopup" (click)="clearSelection()">
           <mat-icon>close</mat-icon>
         </button>
       </div>
@@ -26,14 +36,18 @@
           @for (borderingCountry of borderingCountries(); track borderingCountry.code; let last = $last) {
           <span class="bordering-country">
             @if (borderingCountry.country; as country) {
-            <button type="button" class="country-link" [attr.title]="borderingCountry.name" [attr.aria-label]="'Select ' + (borderingCountry.name ?? borderingCountry.code)" (click)="selectBorderingCountry(country)">{{ borderingCountry.code }}</button>
+            <button type="button" class="country-link" [attr.title]="borderingCountry.name" [attr.aria-label]="selectCountryDescription(borderingCountry.name ?? borderingCountry.code)" (click)="selectBorderingCountry(country)">{{ borderingCountry.label }}</button>
             } @else {
-            <span [attr.title]="borderingCountry.name">{{ borderingCountry.code }}</span>
+            <span [attr.title]="borderingCountry.name">{{ borderingCountry.label }}</span>
             } @if (!last) {
             <span>,</span>
             }
           </span>
           }
+        </dd>
+        } @else if (fact.key === 'callingCodes' && selectedCallingCodes(); as callingCodes) {
+        <dd>
+          <app-calling-codes [callingCodes]="callingCodes"></app-calling-codes>
         </dd>
         } @else {
         <dd>{{ fact.value }}</dd>
@@ -44,10 +58,10 @@
     }
   </div>
   <div class="zoom-controls">
-    <button mat-mini-fab type="button" aria-label="Zoom in" (click)="zoomIn()">
+    <button mat-mini-fab type="button" aria-label="Zoom in" i18n-aria-label="@@zoomIn" (click)="zoomIn()">
       <mat-icon>add</mat-icon>
     </button>
-    <button mat-mini-fab type="button" aria-label="Zoom out" (click)="zoomOut()">
+    <button mat-mini-fab type="button" aria-label="Zoom out" i18n-aria-label="@@zoomOut" (click)="zoomOut()">
       <mat-icon>remove</mat-icon>
     </button>
   </div>

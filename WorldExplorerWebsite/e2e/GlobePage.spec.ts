@@ -1,4 +1,5 @@
-import { Page, test } from '@playwright/test';
+import { test } from '@playwright/test';
+import { configureImprint, expectImprintLinkInMenu, expectNoImprintLinkInMenu, highlightPopulation, openDataSources, openMenu, openSourcesOfDataSources, openTableTab, rotateGlobe, selectCountry, zoomIn } from './support/PageInteractions';
 import { expectPageToLookLikeBaseline, noInteraction } from './support/VisualRegression';
 
 /*
@@ -8,55 +9,6 @@ import { expectPageToLookLikeBaseline, noInteraction } from './support/VisualReg
  * set by the setting of the (emulated) operating-system, because the default mode of the application is "system". The
  * checks in the dark scheme are limited to the states which show the most different elements.
  */
-
-/*
- * Selects a country by the keyboard and not by a click of the pointer: a click hits whatever is rendered at the
- * clicked position, which depends on the exact geometry of the globe, while the keyboard addresses the country itself.
- */
-async function selectCountry(page: Page, name: string): Promise<void> {
-    await page.locator(`path.country[aria-label="${name}"]`).focus();
-    await page.keyboard.press('Enter');
-    // The properties of the country are shown as soon as the country-data is loaded, which happens independently of the selection.
-    await page.locator('.country-popup .country-facts').waitFor();
-}
-
-/* Rotates the globe by the arrow-keys, which rotate it by a fixed angle per press and are therefore reproducible. */
-async function rotateGlobe(page: Page, key: string, numberOfPresses: number): Promise<void> {
-    await page.locator('svg.globe').focus();
-    for (let press = 0; press < numberOfPresses; press++) {
-        await page.keyboard.press(key);
-    }
-}
-
-/*
- * Presses the given button by the keyboard and not by a click of the pointer: Material shows a ripple-effect on a button
- * which is pressed by the pointer, and webkit keeps the elements of that effect longer than the other browsers, so the
- * page would not have the same layout in all browsers. The keyboard does not cause that effect.
- */
-async function pressButton(page: Page, name: string): Promise<void> {
-    await page.getByRole('button', { name }).focus();
-    await page.keyboard.press('Enter');
-}
-
-/* Zooms in by the zoom-in-button, which changes the zoom by a fixed factor per press and is therefore reproducible. */
-async function zoomIn(page: Page, numberOfPresses: number): Promise<void> {
-    for (let press = 0; press < numberOfPresses; press++) {
-        await pressButton(page, 'Zoom in');
-    }
-}
-
-/* Opens the tab with the table by the keyboard (for the same reason as pressButton) and waits until the table is shown. */
-async function openTableTab(page: Page): Promise<void> {
-    await page.getByRole('tab', { name: 'Table' }).focus();
-    await page.keyboard.press('Enter');
-    await page.locator('app-country-table table').waitFor();
-}
-
-/* Opens the menu. Its opening-animation is awaited by expectPageToLookLikeBaseline like every other effect of an interaction. */
-async function openMenu(page: Page): Promise<void> {
-    await pressButton(page, 'Open the menu');
-    await page.locator('mat-sidenav.mat-drawer-opened').waitFor();
-}
 
 test.describe('Globe-page', () => {
 
@@ -83,6 +35,29 @@ test.describe('Globe-page', () => {
     test('looks like the baseline-screenshot when the menu is opened', async ({ page }) => {
         await page.emulateMedia({ colorScheme: 'light' });
         await expectPageToLookLikeBaseline(page, '/', 'light-globe-page-with-opened-menu', openMenu);
+        await expectNoImprintLinkInMenu(page);
+    });
+
+    test('looks like the baseline-screenshot when the menu of an installation with an imprint is opened', async ({ page }) => {
+        await page.emulateMedia({ colorScheme: 'light' });
+        await configureImprint(page);
+        await expectPageToLookLikeBaseline(page, '/', 'light-globe-page-with-opened-menu-and-imprint', openMenu);
+        await expectImprintLinkInMenu(page);
+    });
+
+    test('looks like the baseline-screenshot when the countries are highlighted by their population', async ({ page }) => {
+        await page.emulateMedia({ colorScheme: 'light' });
+        await expectPageToLookLikeBaseline(page, '/', 'light-globe-page-with-population-highlighted', highlightPopulation);
+    });
+
+    test('looks like the baseline-screenshot when the dialog with the data-sources is opened', async ({ page }) => {
+        await page.emulateMedia({ colorScheme: 'light' });
+        await expectPageToLookLikeBaseline(page, '/', 'light-globe-page-with-data-sources', openDataSources);
+    });
+
+    test('looks like the baseline-screenshot when the tab with the sources of the dialog with the data-sources is opened', async ({ page }) => {
+        await page.emulateMedia({ colorScheme: 'light' });
+        await expectPageToLookLikeBaseline(page, '/', 'light-globe-page-with-sources-of-data-sources', openSourcesOfDataSources);
     });
 
     test('looks like the baseline-screenshot in the dark color-scheme', async ({ page }) => {

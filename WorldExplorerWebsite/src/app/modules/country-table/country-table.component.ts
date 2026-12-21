@@ -2,9 +2,11 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatSortModule, Sort } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
+import { CallingCodesComponent } from '../calling-codes/calling-codes.component';
 import { CountryData } from '../country-data/country-data';
 import { CountryDataRepository } from '../country-data/country-data-repository';
 import { countryProperties } from '../country-data/country-facts';
+import { injectIsCompactLayout } from '../layout/compact-layout';
 
 /** A value by which a row is sorted, or null if it is not known. */
 type SortValue = string | number | null;
@@ -12,6 +14,8 @@ type SortValue = string | number | null;
 /** One row of the table: the formatted value and the value to sort by of every property of a country, by the key of the property. */
 interface CountryRow {
   readonly cells: Readonly<Record<string, string>>;
+  /** The calling-codes of the country, which are shown by their own component (see CallingCodesComponent) and not as text. */
+  readonly callingCodes: readonly string[];
   readonly sortValues: Readonly<Record<string, SortValue>>;
 }
 
@@ -35,11 +39,17 @@ const textCollator = new Intl.Collator('en-US');
  */
 @Component({
   selector: 'app-country-table',
-  imports: [MatTableModule, MatSortModule],
+  imports: [MatTableModule, MatSortModule, CallingCodesComponent],
   templateUrl: './country-table.component.html',
   styleUrl: './country-table.component.scss',
+  host: {
+    '[class.compact-layout]': 'isCompactLayout()',
+  },
 })
 export class CountryTableComponent {
+
+  /** Whether the compact layout of a smartphone which is held upright is active; it makes the cells narrower. */
+  public readonly isCompactLayout = injectIsCompactLayout();
 
   public readonly columns = countryProperties;
   public readonly positionColumnKey = positionColumnKey;
@@ -47,6 +57,11 @@ export class CountryTableComponent {
 
   /** The column and the direction the rows are currently sorted by. */
   public readonly sort = signal<Sort>(unsorted);
+
+  /** The text by which a screen-reader announces the header of the column with the given label, which sorts by that column. */
+  public sortActionDescription(columnLabel: string): string {
+    return $localize`:@@sortBy:Sort by ${columnLabel}:column:`;
+  }
 
   /** The data of the countries, or null while it is loaded. */
   private readonly countryDataSet = toSignal(inject(CountryDataRepository).loadCountryDataSet(), { initialValue: null });
@@ -72,6 +87,7 @@ export class CountryTableComponent {
 function toRow(country: CountryData, languageNames: ReadonlyMap<string, string>): CountryRow {
   return {
     cells: Object.fromEntries(countryProperties.map(property => [property.key, property.describe(country, languageNames)])),
+    callingCodes: country.callingCodes,
     sortValues: Object.fromEntries(countryProperties.map(property => [property.key, property.sorting.value(country, languageNames)])),
   };
 }

@@ -1,3 +1,5 @@
+import { geoArea } from 'd3-geo';
+import { Country } from './country';
 import { CountriesTopology, extractCountries, loadWorldCountries } from './country-repository';
 
 describe('extractCountries', () => {
@@ -58,5 +60,23 @@ describe('loadWorldCountries', () => {
     const countries = loadWorldCountries();
 
     expect(new Set(countries.map(country => country.key)).size).toBe(countries.length);
+  });
+
+  it('contains the small countries which the 1:110m-scale-dataset does not contain', () => {
+    const countries = loadWorldCountries();
+
+    expect(countries.map(country => country.name)).toEqual(expect.arrayContaining(['Andorra', 'Liechtenstein', 'Monaco', 'San Marino', 'Maldives', 'Vatican']));
+  });
+
+  it('contains every country only once by its numeric ISO-code', () => {
+    const codes = loadWorldCountries().map(country => country.isoNumericCode).filter(code => code !== null);
+
+    expect(new Set(codes).size).toBe(codes.length);
+  });
+
+  it('outlines every small country by a small area and not by the rest of the sphere, which a reversed winding-order would cause', () => {
+    const andorra = loadWorldCountries().find(country => country.name === 'Andorra') as Country;
+
+    expect(geoArea(andorra.feature)).toBeLessThan(0.0001);
   });
 });
