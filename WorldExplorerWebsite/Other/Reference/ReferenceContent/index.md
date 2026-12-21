@@ -6,9 +6,11 @@
 
 - Drag the globe with the pointer (mouse, pen or touch) to rotate it. When the globe has the focus, the arrow-keys rotate it by 10 degrees per press at the zoom 1 (at a larger zoom by 10 degrees divided by the zoom).
 - Zoom with the mouse-wheel, with the zoom-buttons next to the globe or, when the globe has the focus, with the keys `+` and `-` (factor 1.5 per press). The zoom ranges from 1 (whole globe) to 8.
-- The borders of all countries are always shown discreetly.
+- The borders of all countries are always shown: discreetly in the light color-scheme, in bright green on black countries and seas in the dark color-scheme.
 - Use the tab "Table" to see the data of all countries as table and the tab "Globe" to return to the globe.
+- Click on the header of a column of the table to sort the countries by that column (numbers start descending, texts ascending; the next click reverses the direction, the third one restores the original order). The first column (`#`) shows the position of every country in the current order, which is its rank regarding the sorted column. Countries with an unknown value are always at the end.
 - Click on a country to highlight its borders and to show its name and its properties in a popup at the clicked point. A value which is not known is shown as "unknown". A country which has the focus can be selected by the enter- or the space-key as well; then the popup is shown at the center of the country.
+- Click on a bordering country in the popup to select it like by a click on the globe; the globe is rotated so that the center of that country is in the middle of the view. Bordering countries which the map does not contain have no link.
 - Click on the ocean or press the escape-key to remove the selection.
 - The button at the top left opens the menu, which has no entries yet.
 

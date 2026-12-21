@@ -1,11 +1,15 @@
 @if (rows(); as rows) {
 <div class="table-container">
-  <table mat-table class="country-table" [dataSource]="rows">
+  <table mat-table matSort class="country-table" [dataSource]="rows" (matSortChange)="sort.set($event)">
+    <ng-container [matColumnDef]="positionColumnKey" sticky>
+      <th mat-header-cell *matHeaderCellDef>#</th>
+      <td mat-cell *matCellDef="let row; let index = index">{{ index + 1 }}</td>
+    </ng-container>
     @for (column of columns; track column.key) {
     <ng-container [matColumnDef]="column.key">
-      <th mat-header-cell *matHeaderCellDef>{{ column.label }}</th>
+      <th mat-header-cell *matHeaderCellDef mat-sort-header [start]="column.sorting.firstDirection" [sortActionDescription]="'Sort by ' + column.label">{{ column.label }}</th>
       <td mat-cell *matCellDef="let row">
-        <div class="cell-value">{{ row[column.key] }}</div>
+        <div class="cell-value">{{ row.cells[column.key] }}</div>
       </td>
     </ng-container>
     }

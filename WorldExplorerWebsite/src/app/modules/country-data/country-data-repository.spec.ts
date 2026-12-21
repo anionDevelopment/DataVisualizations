@@ -6,15 +6,16 @@ import { countryDataAddress, CountryDataRepository, CountryDataSet, createCountr
 
 describe('createCountryDataSet', () => {
 
-  it('indexes the countries by their numeric code and the names of the languages by their ISO-639-3-code', () => {
+  it('indexes the countries by their numeric and their alpha-3 code and the names of the languages by their ISO-639-3-code', () => {
     const germany = createCountryData({});
-    const france = createCountryData({ name: 'France', countryCodeIso3166Numeric: '250' });
+    const france = createCountryData({ name: 'France', countryCodeIso3166Alpha3: 'FRA', countryCodeIso3166Numeric: '250' });
 
     const dataSet = createCountryDataSet([germany, france], createLanguages());
 
     expect(dataSet.countries).toEqual([germany, france]);
     expect(dataSet.countriesByNumericCode.get('276')).toBe(germany);
     expect(dataSet.countriesByNumericCode.get('250')).toBe(france);
+    expect(dataSet.countriesByAlpha3Code.get('FRA')).toBe(france);
     expect(dataSet.languageNamesByIso6393Code.get('deu')).toBe('German');
   });
 
@@ -22,6 +23,12 @@ describe('createCountryDataSet', () => {
     const countries = [createCountryData({}), createCountryData({ name: 'Other' })];
 
     expect(() => createCountryDataSet(countries, createLanguages())).toThrowError(/"276" occurs more than once/);
+  });
+
+  it('rejects an alpha-3 country-code which occurs more than once, because a bordering country could not be found unambiguously', () => {
+    const countries = [createCountryData({}), createCountryData({ name: 'Other', countryCodeIso3166Numeric: '999' })];
+
+    expect(() => createCountryDataSet(countries, createLanguages())).toThrowError(/"DEU" occurs more than once/);
   });
 
   it('rejects a language-code which occurs more than once, because the name of the language would be ambiguous', () => {

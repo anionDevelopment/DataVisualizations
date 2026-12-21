@@ -38,34 +38,35 @@
   }
 }
 
+/* The colors of the globe depend on the color-scheme; they are defined together with the themes in "src/styles.scss". */
 .ocean {
-  fill: #a8d0ee;
-  stroke: #5b8db8;
+  fill: var(--globe-ocean-color);
+  stroke: var(--globe-ocean-border-color);
   stroke-width: 1;
 }
 
 .graticule {
   fill: none;
-  stroke: #ffffff;
-  stroke-opacity: 0.4;
+  stroke: var(--globe-graticule-color);
+  stroke-opacity: var(--globe-graticule-opacity);
   stroke-width: 0.5;
   pointer-events: none;
 }
 
-/* The borders of all countries are always shown, but discreetly; the borders of the selected country are highlighted by ".selected-country-border". */
+/* The borders of all countries are always shown; the borders of the selected country are highlighted by ".selected-country-border". */
 .country {
-  fill: #e4dcc8;
-  stroke: #a89e86;
+  fill: var(--globe-country-color);
+  stroke: var(--globe-country-border-color);
   stroke-width: 0.5;
   stroke-linejoin: round;
   cursor: pointer;
 
   &:hover {
-    fill: #d6ccb2;
+    fill: var(--globe-hovered-country-color);
   }
 
   &.selected {
-    fill: #f2c66d;
+    fill: var(--globe-selected-country-color);
   }
 
   /* The rectangular focus-ring of the browser does not fit the shape of a country, so a focused country is highlighted by its color instead. */
@@ -113,8 +114,8 @@
   transform: translate(-50%, calc(-100% - 0.5rem));
   padding: 0.25rem 0.75rem;
   border-radius: var(--mat-sys-corner-small);
-  background-color: var(--mat-sys-inverse-surface);
-  color: var(--mat-sys-inverse-on-surface);
+  background-color: var(--globe-popup-background-color);
+  color: var(--globe-popup-text-color);
   font: var(--mat-sys-body-small);
   box-shadow: var(--mat-sys-level2);
   /* The area around the popup does not take the pointer, but the popup does, so that its content can be scrolled. */
@@ -146,7 +147,7 @@
   padding: 0;
   margin: -0.25rem -0.25rem 0 0;
   /* Gray in both color-schemes: the color of the text of the popup, but only partly opaque. */
-  color: color-mix(in srgb, var(--mat-sys-inverse-on-surface) 60%, transparent);
+  color: color-mix(in srgb, var(--globe-popup-text-color) 60%, transparent);
 
   mat-icon {
     font-size: 1.125rem;
@@ -169,6 +170,36 @@
   dd {
     margin: 0;
     overflow-wrap: anywhere;
+  }
+}
+
+/*
+ * Every bordering country is an item together with its comma, so that a line is only wrapped between two countries and never
+ * before a comma; the gap between the items replaces the space after the comma.
+ */
+.bordering-countries {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.3em;
+}
+
+/* A bordering country which is contained in the map is a link which selects it, styled like a link of a text. */
+.country-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
   }
 }
 

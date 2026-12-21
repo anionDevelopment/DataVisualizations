@@ -21,8 +21,23 @@
       <dl class="country-facts">
         @for (fact of facts; track fact.label) {
         <dt>{{ fact.label }}</dt>
+        @if (fact.key === 'borderingCountries' && borderingCountries().length > 0) {
+        <dd class="bordering-countries">
+          @for (borderingCountry of borderingCountries(); track borderingCountry.code; let last = $last) {
+          <span class="bordering-country">
+            @if (borderingCountry.country; as country) {
+            <button type="button" class="country-link" [attr.title]="borderingCountry.name" [attr.aria-label]="'Select ' + (borderingCountry.name ?? borderingCountry.code)" (click)="selectBorderingCountry(country)">{{ borderingCountry.code }}</button>
+            } @else {
+            <span [attr.title]="borderingCountry.name">{{ borderingCountry.code }}</span>
+            } @if (!last) {
+            <span>,</span>
+            }
+          </span>
+          }
+        </dd>
+        } @else {
         <dd>{{ fact.value }}</dd>
-        }
+        } }
       </dl>
       }
     </div>

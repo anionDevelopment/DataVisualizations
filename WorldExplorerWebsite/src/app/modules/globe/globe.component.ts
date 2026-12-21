@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath, GeoPermissibleObjects } from 'd3-geo';
+import { CountryData } from '../country-data/country-data';
 import { CountryDataRepository } from '../country-data/country-data-repository';
 import { CountryFact, describeCountry } from '../country-data/country-facts';
 import { Country } from './country';
@@ -40,6 +41,18 @@ function placementOnScreen(rectangle: DOMRect): PlacementOnScreen {
 interface VisibleCountry {
   readonly country: Country;
   readonly path: string;
+}
+
+/**
+ * A bordering country of the selected country as it is shown in the popup. It is shown by its ISO-3166-1-alpha-3-code; if it is
+ * contained in the map of the globe, it can be selected by a click.
+ */
+interface BorderingCountry {
+  readonly code: string;
+  /** The name of the country, or null if there is no data of it (for example for a dependent territory). */
+  readonly name: string | null;
+  /** The country of the globe, or null if the map of the globe does not contain it (for example a small country like Andorra). */
+  readonly country: Country | null;
 }
 
 /** The selected country together with the point on the earth at which the popup with its name is shown. */
@@ -100,6 +113,10 @@ export class GlobeComponent {
 
   public readonly viewBox = `0 0 ${viewBoxSize} ${viewBoxSize}`;
   public readonly countries: readonly Country[] = loadWorldCountries();
+  /** The countries of the globe which have a numeric ISO-3166-1-code, by that code. */
+  private readonly countriesByNumericCode: ReadonlyMap<string, Country> = new Map(this.countries
+    .filter(country => country.isoNumericCode !== null)
+    .map(country => [country.isoNumericCode as string, country]));
   public readonly rotation = signal<GlobeRotation>(initialRotation);
   public readonly zoom = signal(1);
   public readonly selection = signal<CountrySelection | null>(null);
@@ -180,8 +197,34 @@ export class GlobeComponent {
     if (selectedCountry === null || countryDataSet === null) {
       return null;
     }
-    const countryData = selectedCountry.isoNumericCode === null ? undefined : countryDataSet.countriesByNumericCode.get(selectedCountry.isoNumericCode);
-    return describeCountry(countryData ?? null, countryDataSet.languageNamesByIso6393Code);
+    return describeCountry(this.selectedCountryData(), countryDataSet.languageNamesByIso6393Code);
+  });
+
+  /**
+   * The bordering countries of the selected country in the order of its data, or an empty list if no country is selected, while
+   * the data of the countries is loaded or if there is no data of the selected country.
+   */
+  public readonly borderingCountries = computed<BorderingCountry[]>(() => {
+    const countryData = this.selectedCountryData();
+    const countryDataSet = this.countryDataSet();
+    if (countryData === null || countryDataSet === null) {
+      return [];
+    }
+    return countryData.borderingCountries.map(code => {
+      const borderingCountryData = countryDataSet.countriesByAlpha3Code.get(code);
+      const country = borderingCountryData === undefined ? undefined : this.countriesByNumericCode.get(borderingCountryData.countryCodeIso3166Numeric);
+      return { code, name: borderingCountryData?.name ?? null, country: country ?? null };
+    });
+  });
+
+  /** The data of the selected country, or null if no country is selected, while the data is loaded or if there is no data of it. */
+  private readonly selectedCountryData = computed<CountryData | null>(() => {
+    const selectedCountry = this.selectedCountry();
+    const countryDataSet = this.countryDataSet();
+    if (selectedCountry === null || countryDataSet === null || selectedCountry.isoNumericCode === null) {
+      return null;
+    }
+    return countryDataSet.countriesByNumericCode.get(selectedCountry.isoNumericCode) ?? null;
   });
 
   /** Starts a drag. */
@@ -225,6 +268,17 @@ export class GlobeComponent {
     event.stopPropagation();
     event.preventDefault();
     this.selection.set({ country, anchor: geoCentroid(country.feature) });
+  }
+
+  /**
+   * Selects the given bordering country of the selected country, like a click on it on the globe would do. There is no clicked
+   * point, so the popup is shown at the center of the country, and the globe is rotated so that this center is in the middle of
+   * the view; otherwise the country and its popup could be on the hidden side of the globe or outside of the visible area.
+   */
+  public selectBorderingCountry(country: Country): void {
+    const center = geoCentroid(country.feature);
+    this.rotation.set([-center[0], -center[1]]);
+    this.selection.set({ country, anchor: center });
   }
 
   public onKeyDown(event: KeyboardEvent): void {
