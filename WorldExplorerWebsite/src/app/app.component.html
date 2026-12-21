@@ -16,6 +16,19 @@
   -->
   <mat-sidenav #menu mode="over" [disableClose]="true" [autoFocus]="false" class="menu" aria-label="Menu" i18n-aria-label="@@menu">
     <div class="menu-content">
+      <div class="highlight">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label i18n="@@highlight">Highlight</mat-label>
+          <mat-select [value]="highlight()" (valueChange)="highlight.set($event)">
+            @for (option of highlights; track option.key) {
+            <mat-option [value]="option">{{ option.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        @if (highlight().legend; as legend) {
+        <div class="highlight-legend">{{ legend }}</div>
+        }
+      </div>
       <mat-nav-list>
         <button mat-list-item type="button" (click)="openDataSources()" i18n="@@dataSources">Data-sources</button>
         <!-- The imprint is only shown if the installation is configured with one (see runtime-configuration.ts). -->
@@ -31,7 +44,7 @@
       <mat-tab-group class="views" mat-stretch-tabs="false" mat-align-tabs="center" animationDuration="0ms">
         <mat-tab label="Globe" i18n-label="@@globeTab">
           <div class="view">
-            <app-globe></app-globe>
+            <app-globe [highlight]="highlight()"></app-globe>
           </div>
         </mat-tab>
         <mat-tab label="Table" i18n-label="@@tableTab">

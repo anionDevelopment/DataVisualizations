@@ -49,9 +49,17 @@
         <source>Menu</source>
       </segment>
     </unit>
+    <unit id="highlight">
+      <notes>
+        <note category="location">src/app/app.component.html:21,22</note>
+      </notes>
+      <segment>
+        <source>Highlight</source>
+      </segment>
+    </unit>
     <unit id="dataSources">
       <notes>
-        <note category="location">src/app/app.component.html:20,21</note>
+        <note category="location">src/app/app.component.html:33,34</note>
         <note category="location">src/app/modules/data-sources/data-sources-dialog.component.html:1,2</note>
       </notes>
       <segment>
@@ -60,7 +68,7 @@
     </unit>
     <unit id="imprint">
       <notes>
-        <note category="location">src/app/app.component.html:23,25</note>
+        <note category="location">src/app/app.component.html:36,38</note>
       </notes>
       <segment>
         <source>Impressum</source>
@@ -68,7 +76,7 @@
     </unit>
     <unit id="globeTab">
       <notes>
-        <note category="location">src/app/app.component.html:32</note>
+        <note category="location">src/app/app.component.html:45</note>
       </notes>
       <segment>
         <source>Globe</source>
@@ -76,7 +84,7 @@
     </unit>
     <unit id="tableTab">
       <notes>
-        <note category="location">src/app/app.component.html:37</note>
+        <note category="location">src/app/app.component.html:50</note>
       </notes>
       <segment>
         <source>Table</source>
@@ -290,6 +298,62 @@
         <source>Human Development Index</source>
       </segment>
     </unit>
+    <unit id="highlight.none">
+      <notes>
+        <note category="location">src/app/modules/country-highlight/country-highlight.ts:63</note>
+      </notes>
+      <segment>
+        <source>None</source>
+      </segment>
+    </unit>
+    <unit id="highlight.legend.area">
+      <notes>
+        <note category="location">src/app/modules/country-highlight/country-highlight.ts:71</note>
+      </notes>
+      <segment>
+        <source>Red: smallest area, blue: largest area</source>
+      </segment>
+    </unit>
+    <unit id="highlight.legend.population">
+      <notes>
+        <note category="location">src/app/modules/country-highlight/country-highlight.ts:72</note>
+      </notes>
+      <segment>
+        <source>Red: smallest population, blue: largest population</source>
+      </segment>
+    </unit>
+    <unit id="highlight.legend.gdp">
+      <notes>
+        <note category="location">src/app/modules/country-highlight/country-highlight.ts:73</note>
+      </notes>
+      <segment>
+        <source>Red: lowest GDP, blue: highest GDP</source>
+      </segment>
+    </unit>
+    <unit id="highlight.legend.gdpPerCapita">
+      <notes>
+        <note category="location">src/app/modules/country-highlight/country-highlight.ts:74</note>
+      </notes>
+      <segment>
+        <source>Red: lowest GDP per capita, blue: highest GDP per capita</source>
+      </segment>
+    </unit>
+    <unit id="highlight.legend.humanDevelopmentIndex">
+      <notes>
+        <note category="location">src/app/modules/country-highlight/country-highlight.ts:75</note>
+      </notes>
+      <segment>
+        <source>Red: lowest Human Development Index, blue: highest Human Development Index</source>
+      </segment>
+    </unit>
+    <unit id="highlight.legend.unitedNationsMember">
+      <notes>
+        <note category="location">src/app/modules/country-highlight/country-highlight.ts:79</note>
+      </notes>
+      <segment>
+        <source>Red: no member, blue: member of the United Nations</source>
+      </segment>
+    </unit>
     <unit id="loadingCountryData">
       <notes>
         <note category="location">src/app/modules/country-table/country-table.component.html:25,26</note>
@@ -444,7 +508,7 @@
     </unit>
     <unit id="selectCountry">
       <notes>
-        <note category="location">src/app/modules/globe/globe.component.ts:411</note>
+        <note category="location">src/app/modules/globe/globe.component.ts:429</note>
       </notes>
       <segment>
         <source>Select <ph id="0" equiv="country" disp="nameOfCountry" /></source>

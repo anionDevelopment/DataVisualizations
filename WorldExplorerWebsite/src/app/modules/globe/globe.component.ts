@@ -1,4 +1,4 @@
-import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -8,6 +8,7 @@ import { CallingCodesComponent } from '../calling-codes/calling-codes.component'
 import { CountryData } from '../country-data/country-data';
 import { CountryDataRepository } from '../country-data/country-data-repository';
 import { CountryFact, describeCountry } from '../country-data/country-facts';
+import { CountryHighlight } from '../country-highlight/country-highlight';
 import { createElevationLayers, elevationLevelsInMeters, simplificationToleranceInGridCells } from '../elevation/elevation-layers';
 import { ElevationRepository } from '../elevation/elevation-repository';
 import { injectIsCompactLayout } from '../layout/compact-layout';
@@ -48,6 +49,8 @@ function placementOnScreen(rectangle: DOMRect, isSquareAtTop: boolean): Placemen
 interface VisibleCountry {
   readonly country: Country;
   readonly path: string;
+  /** The color by which the country is highlighted (see CountryHighlight), or null if it keeps its usual color. */
+  readonly highlightColor: string | null;
 }
 
 /** A country which is too small to be seen and clicked by its outline, together with the position of its marker on the globe. */
@@ -55,6 +58,8 @@ interface CountryMarker {
   readonly country: Country;
   readonly x: number;
   readonly y: number;
+  /** The color by which the country is highlighted (see CountryHighlight), or null if it keeps its usual color. */
+  readonly highlightColor: string | null;
 }
 
 /** The properties of a country which are needed to decide whether it is shown by its outline or by a marker. */
@@ -154,6 +159,9 @@ const dragThreshold = 5;
 })
 export class GlobeComponent {
 
+  /** The property by which the countries are colored (chosen in the menu); a country whose value is not known keeps its usual color. */
+  public readonly highlight = input.required<CountryHighlight>();
+
   public readonly viewBox = `0 0 ${viewBoxSize} ${viewBoxSize}`;
   public readonly countries: readonly Country[] = loadWorldCountries();
   /** The countries of the globe which have a numeric ISO-3166-1-code, by that code. */
@@ -228,7 +236,7 @@ export class GlobeComponent {
     const isShownByMarker = this.isShownByMarker();
     return this.countryExtents
       .filter(extent => !isShownByMarker(extent))
-      .map(extent => ({ country: extent.country, path: this.toPath(extent.country.feature) }))
+      .map(extent => ({ country: extent.country, path: this.toPath(extent.country.feature), highlightColor: this.highlightColorOf(extent.country) }))
       .filter(visibleCountry => visibleCountry.path.length > 0);
   });
 
@@ -242,10 +250,20 @@ export class GlobeComponent {
       .filter(extent => isShownByMarker(extent) && geoDistance(extent.center, centerOfView) < Math.PI / 2)
       .map(extent => {
         const [x, y] = projection(extent.center) as [number, number];
-        return { country: extent.country, x, y };
+        return { country: extent.country, x, y, highlightColor: this.highlightColorOf(extent.country) };
       });
   });
   public readonly countryMarkerRadius = countryMarkerRadius;
+
+  /** The colors of the highlight by the numeric ISO-3166-1-code of the countries; there is none while the country-data is loaded. */
+  private readonly highlightColors = computed<ReadonlyMap<string, string>>(() => {
+    const countryDataSet = this.countryDataSet();
+    return countryDataSet === null ? new Map() : this.highlight().colorsByNumericCode(countryDataSet.countries);
+  });
+
+  private highlightColorOf(country: Country): string | null {
+    return country.isoNumericCode === null ? null : this.highlightColors().get(country.isoNumericCode) ?? null;
+  }
 
   /** The highlighted outline of the selected country, or an empty string if no country is selected or if it is on the hidden side of the globe. */
   public readonly selectedCountryPath = computed(() => {

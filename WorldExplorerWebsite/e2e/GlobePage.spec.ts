@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { configureImprint, expectImprintLinkInMenu, expectNoImprintLinkInMenu, openDataSources, openMenu, openSourcesOfDataSources, openTableTab, rotateGlobe, selectCountry, zoomIn } from './support/PageInteractions';
+import { configureImprint, expectImprintLinkInMenu, expectNoImprintLinkInMenu, highlightPopulation, openDataSources, openMenu, openSourcesOfDataSources, openTableTab, rotateGlobe, selectCountry, zoomIn } from './support/PageInteractions';
 import { expectPageToLookLikeBaseline, noInteraction } from './support/VisualRegression';
 
 /*
@@ -43,6 +43,11 @@ test.describe('Globe-page', () => {
         await configureImprint(page);
         await expectPageToLookLikeBaseline(page, '/', 'light-globe-page-with-opened-menu-and-imprint', openMenu);
         await expectImprintLinkInMenu(page);
+    });
+
+    test('looks like the baseline-screenshot when the countries are highlighted by their population', async ({ page }) => {
+        await page.emulateMedia({ colorScheme: 'light' });
+        await expectPageToLookLikeBaseline(page, '/', 'light-globe-page-with-population-highlighted', highlightPopulation);
     });
 
     test('looks like the baseline-screenshot when the dialog with the data-sources is opened', async ({ page }) => {

@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+import { countryHighlights } from './modules/country-highlight/country-highlight';
 import { codeunitCommitId } from './modules/codeunit-information/codeunit-commit-id';
 import { codeunitVersion } from './modules/codeunit-information/codeunit-version';
 import { runtimeConfigurationAddress } from './modules/runtime-configuration/runtime-configuration';
@@ -191,5 +192,23 @@ describe('AppComponent', () => {
     await fixture.whenStable();
 
     expect(document.querySelector('app-data-sources-dialog')).not.toBeNull();
+  });
+
+  it('offers the highlights in a dropdown of the menu with "None" chosen initially and without legend', async () => {
+    // The dropdown shows the label of the chosen option only after its options are rendered.
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const select = element.querySelector('mat-sidenav mat-select');
+
+    expect(select?.textContent?.trim()).toBe('None');
+    expect(element.querySelector('mat-sidenav .highlight-legend')).toBeNull();
+  });
+
+  it('shows the legend of the chosen highlight below the dropdown', () => {
+    fixture.componentInstance.highlight.set(countryHighlights[2]);
+    fixture.detectChanges();
+
+    expect(element.querySelector('mat-sidenav .highlight-legend')?.textContent?.trim()).toBe('Red: smallest population, blue: largest population');
   });
 });

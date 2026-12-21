@@ -7,6 +7,7 @@ import { elevationGridDescriptionAddress, elevationGridValuesAddress } from '../
 import { elevationLevelsInMeters } from '../elevation/elevation-layers';
 import { countryDataAddress, languagesAddress } from '../country-data/country-data-repository';
 import { unknownValue } from '../country-data/country-facts';
+import { countryHighlights, highestValueColor, lowestValueColor, noHighlight } from '../country-highlight/country-highlight';
 import { GlobeComponent } from './globe.component';
 
 describe('GlobeComponent', () => {
@@ -20,6 +21,7 @@ describe('GlobeComponent', () => {
       providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
     fixture = TestBed.createComponent(GlobeComponent);
+    fixture.componentRef.setInput('highlight', noHighlight);
     element = fixture.nativeElement;
     fixture.detectChanges();
     // jsdom does not lay out the page, so the svg-element is given the size of its own coordinate-system.
@@ -161,6 +163,35 @@ describe('GlobeComponent', () => {
 
     expect(elevationLayers().length).toBe(elevationLevelsInMeters.length);
     expect(elevationLayers().every(layer => (layer.getAttribute('d') ?? '').length > 0)).toBe(true);
+  });
+
+  function populationHighlight() {
+    return countryHighlights.find(highlight => highlight.label === 'Population');
+  }
+
+  it('colors no country while no property is highlighted', () => {
+    deliverCountryData(createGermanyAndAustria());
+
+    expect(element.querySelectorAll('.country.highlighted').length).toBe(0);
+  });
+
+  it('colors the countries by the rank of the highlighted property and not the countries without data', () => {
+    deliverCountryData([createCountryData({ population: 80000000 }), createCountryData({ name: 'Austria', countryCodeIso3166Alpha3: 'AUT', countryCodeIso3166Numeric: '040', population: 9000000 })]);
+
+    fixture.componentRef.setInput('highlight', populationHighlight());
+    fixture.detectChanges();
+
+    expect([countryPath('Germany')?.style.getPropertyValue('--highlight-color'), countryPath('Austria')?.style.getPropertyValue('--highlight-color')]).toEqual([highestValueColor, lowestValueColor]);
+    expect(countryPath('France')?.classList.contains('highlighted')).toBe(false);
+  });
+
+  it('colors a small country which is shown by a marker', () => {
+    deliverCountryData([createCountryData({ name: 'Malta', countryCodeIso3166Alpha3: 'MLT', countryCodeIso3166Numeric: '470', population: 500000 })]);
+
+    fixture.componentRef.setInput('highlight', populationHighlight());
+    fixture.detectChanges();
+
+    expect(element.querySelector('circle.country-marker[aria-label="Malta"]')?.classList.contains('highlighted')).toBe(true);
   });
 
   it('highlights the borders of only the most recently clicked country', () => {

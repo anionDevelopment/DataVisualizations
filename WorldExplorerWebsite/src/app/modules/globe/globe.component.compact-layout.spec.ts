@@ -3,6 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
+import { noHighlight } from '../country-highlight/country-highlight';
 import { GlobeComponent } from './globe.component';
 
 /** A BreakpointObserver which reports that every media-query matches, so that the compact layout is active. */
@@ -25,6 +26,7 @@ describe('GlobeComponent in the compact layout', () => {
       providers: [provideHttpClient(), provideHttpClientTesting(), { provide: BreakpointObserver, useValue: createMatchingBreakpointObserver() }],
     }).compileComponents();
     fixture = TestBed.createComponent(GlobeComponent);
+    fixture.componentRef.setInput('highlight', noHighlight);
     element = fixture.nativeElement;
     fixture.detectChanges();
     // jsdom does not lay out the page, so the svg-element is given the size of a narrow and high area of a smartphone.

@@ -54,6 +54,24 @@ export async function openMenu(page: Page): Promise<void> {
     await page.locator('mat-sidenav.mat-drawer-opened').waitFor();
 }
 
+/*
+ * Chooses the highlight "Population" in the dropdown of the menu by the keyboard (for the same reason as pressButton): the
+ * dropdown opens with the active option "None", and "Population" is the second option below it. It waits until the legend is
+ * shown and the countries are colored, which requires the country-data.
+ */
+export async function highlightPopulation(page: Page): Promise<void> {
+    await openMenu(page);
+    await page.locator('mat-sidenav mat-select').focus();
+    await page.keyboard.press('Enter');
+    await page.getByRole('listbox').waitFor();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.getByRole('listbox').waitFor({ state: 'detached' });
+    await expect(page.locator('mat-sidenav .highlight-legend')).toHaveText('Red: smallest population, blue: largest population');
+    await page.locator('path.country.highlighted').first().waitFor();
+}
+
 /* Opens the dialog "Data-sources" by its entry in the menu (by the keyboard, for the same reason as pressButton) and waits until its tab "Data" is shown. */
 export async function openDataSources(page: Page): Promise<void> {
     await openMenu(page);

@@ -84,6 +84,14 @@
 }
 
 /*
+ * A country which is colored by the highlight which is chosen in the menu (see country-highlight.ts). The colors of a hovered and
+ * of the selected country have precedence, so that these states stay visible.
+ */
+.country.highlighted:not(:hover, .selected) {
+  fill: var(--highlight-color);
+}
+
+/*
  * A small country which is too small to be seen by its outline (see minimalCountrySize in globe.component.ts) is shown by a
  * circle in the colors of a country, with a border which is stronger than the borders of the outlines, so that the circle is
  * visible on the ocean and on a neighbor.

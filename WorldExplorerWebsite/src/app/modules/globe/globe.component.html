@@ -3,7 +3,7 @@
     <path class="ocean" [attr.d]="spherePath()"></path>
     <path class="graticule" [attr.d]="graticulePath()"></path>
     @for (visibleCountry of visibleCountries(); track visibleCountry.country.key) {
-    <path class="country" [class.selected]="visibleCountry.country === selectedCountry()" [attr.d]="visibleCountry.path" [attr.aria-label]="visibleCountry.country.name" [attr.aria-pressed]="visibleCountry.country === selectedCountry()" role="button" tabindex="0" (click)="onCountryClick(visibleCountry.country, $event)" (keydown.enter)="selectCountryByKeyboard(visibleCountry.country, $event)" (keydown.space)="selectCountryByKeyboard(visibleCountry.country, $event)"></path>
+    <path class="country" [class.selected]="visibleCountry.country === selectedCountry()" [class.highlighted]="visibleCountry.highlightColor !== null" [style.--highlight-color]="visibleCountry.highlightColor" [attr.d]="visibleCountry.path" [attr.aria-label]="visibleCountry.country.name" [attr.aria-pressed]="visibleCountry.country === selectedCountry()" role="button" tabindex="0" (click)="onCountryClick(visibleCountry.country, $event)" (keydown.enter)="selectCountryByKeyboard(visibleCountry.country, $event)" (keydown.space)="selectCountryByKeyboard(visibleCountry.country, $event)"></path>
     }
     <!-- The layers of the elevation tint the countries; they do not take clicks, so the countries below them can be clicked. -->
     <g class="elevation-layers" aria-hidden="true">
@@ -14,7 +14,7 @@
     <path class="selected-country-border" [attr.d]="selectedCountryPath()"></path>
     <!-- The markers of the small countries are drawn above the border of the selected country, so that a selected marker stays visible. -->
     @for (marker of countryMarkers(); track marker.country.key) {
-    <circle class="country country-marker" [class.selected]="marker.country === selectedCountry()" [attr.cx]="marker.x" [attr.cy]="marker.y" [attr.r]="countryMarkerRadius" [attr.aria-label]="marker.country.name" [attr.aria-pressed]="marker.country === selectedCountry()" role="button" tabindex="0" (click)="onCountryClick(marker.country, $event)" (keydown.enter)="selectCountryByKeyboard(marker.country, $event)" (keydown.space)="selectCountryByKeyboard(marker.country, $event)"></circle>
+    <circle class="country country-marker" [class.selected]="marker.country === selectedCountry()" [class.highlighted]="marker.highlightColor !== null" [style.--highlight-color]="marker.highlightColor" [attr.cx]="marker.x" [attr.cy]="marker.y" [attr.r]="countryMarkerRadius" [attr.aria-label]="marker.country.name" [attr.aria-pressed]="marker.country === selectedCountry()" role="button" tabindex="0" (click)="onCountryClick(marker.country, $event)" (keydown.enter)="selectCountryByKeyboard(marker.country, $event)" (keydown.space)="selectCountryByKeyboard(marker.country, $event)"></circle>
     }
   </svg>
   <!-- The popup is positioned within the square of the coordinate-system of the svg-element, except in the compact layout, where it is docked below the globe. -->

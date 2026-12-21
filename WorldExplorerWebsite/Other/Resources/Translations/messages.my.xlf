@@ -55,6 +55,15 @@
         <target>Menu</target>
       </segment>
     </unit>
+    <unit id="highlight">
+      <notes>
+        <note category="location">src/app/app.component.html:21,22</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Highlight</source>
+        <target>Highlight</target>
+      </segment>
+    </unit>
     <unit id="dataSources">
       <notes>
         <note category="location">src/app/app.component.html:18,19</note>
@@ -324,6 +333,69 @@
       <segment state="initial" subState="sc:fallback">
         <source>Human Development Index</source>
         <target>Human Development Index</target>
+      </segment>
+    </unit>
+    <unit id="highlight.none">
+      <notes>
+        <note category="location">src/app/modules/country-highlight/country-highlight.ts:63</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>None</source>
+        <target>None</target>
+      </segment>
+    </unit>
+    <unit id="highlight.legend.area">
+      <notes>
+        <note category="location">src/app/modules/country-highlight/country-highlight.ts:71</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Red: smallest area, blue: largest area</source>
+        <target>Red: smallest area, blue: largest area</target>
+      </segment>
+    </unit>
+    <unit id="highlight.legend.population">
+      <notes>
+        <note category="location">src/app/modules/country-highlight/country-highlight.ts:72</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Red: smallest population, blue: largest population</source>
+        <target>Red: smallest population, blue: largest population</target>
+      </segment>
+    </unit>
+    <unit id="highlight.legend.gdp">
+      <notes>
+        <note category="location">src/app/modules/country-highlight/country-highlight.ts:73</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Red: lowest GDP, blue: highest GDP</source>
+        <target>Red: lowest GDP, blue: highest GDP</target>
+      </segment>
+    </unit>
+    <unit id="highlight.legend.gdpPerCapita">
+      <notes>
+        <note category="location">src/app/modules/country-highlight/country-highlight.ts:74</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Red: lowest GDP per capita, blue: highest GDP per capita</source>
+        <target>Red: lowest GDP per capita, blue: highest GDP per capita</target>
+      </segment>
+    </unit>
+    <unit id="highlight.legend.humanDevelopmentIndex">
+      <notes>
+        <note category="location">src/app/modules/country-highlight/country-highlight.ts:75</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Red: lowest Human Development Index, blue: highest Human Development Index</source>
+        <target>Red: lowest Human Development Index, blue: highest Human Development Index</target>
+      </segment>
+    </unit>
+    <unit id="highlight.legend.unitedNationsMember">
+      <notes>
+        <note category="location">src/app/modules/country-highlight/country-highlight.ts:79</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Red: no member, blue: member of the United Nations</source>
+        <target>Red: no member, blue: member of the United Nations</target>
       </segment>
     </unit>
     <unit id="loadingCountryData">
