@@ -1,5 +1,5 @@
 <div class="globe-container">
-  <svg #globe class="globe" [class.dragging]="isDragging()" [attr.viewBox]="viewBox" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Globe. Drag it or use the arrow-keys to rotate it, use the mouse-wheel or the keys plus and minus to zoom, select a country to highlight its borders and to show its name and its properties, press escape to remove the selection." tabindex="0" (pointerdown)="onPointerDown($event)" (click)="onBackgroundClick()" (wheel)="onWheel($event)" (keydown)="onKeyDown($event)">
+  <svg #globe class="globe" [class.dragging]="isDragging()" [attr.viewBox]="viewBox" [attr.preserveAspectRatio]="preserveAspectRatio()" role="application" aria-label="Globe. Drag it or use the arrow-keys to rotate it, use the mouse-wheel or the keys plus and minus to zoom, select a country to highlight its borders and to show its name and its properties, press escape to remove the selection." tabindex="0" (pointerdown)="onPointerDown($event)" (click)="onBackgroundClick()" (wheel)="onWheel($event)" (keydown)="onKeyDown($event)">
     <path class="ocean" [attr.d]="spherePath()"></path>
     <path class="graticule" [attr.d]="graticulePath()"></path>
     @for (visibleCountry of visibleCountries(); track visibleCountry.country.key) {
@@ -7,10 +7,10 @@
     }
     <path class="selected-country-border" [attr.d]="selectedCountryPath()"></path>
   </svg>
-  <!-- The popup is positioned within the square of the coordinate-system of the svg-element. -->
+  <!-- The popup is positioned within the square of the coordinate-system of the svg-element, except in the compact layout, where it is docked below the globe. -->
   <div class="popup-area">
     @if (popup(); as popup) {
-    <div class="country-popup" role="status" [class.opens-below]="popup.opensBelow" [style.left.%]="popup.leftInPercent" [style.top.%]="popup.topInPercent" [style.max-height.%]="popup.maxHeightInPercent">
+    <div class="country-popup" role="status" [class.docked]="popup.anchoredPlacement === null" [class.opens-below]="popup.anchoredPlacement?.opensBelow" [style.left.%]="popup.anchoredPlacement?.leftInPercent" [style.top.%]="popup.anchoredPlacement?.topInPercent" [style.max-height.%]="popup.anchoredPlacement?.maxHeightInPercent">
       <div class="popup-header">
         <div class="country-name">{{ popup.name }}</div>
         <button mat-icon-button type="button" class="close-button" aria-label="Close" (click)="clearSelection()">

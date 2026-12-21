@@ -206,6 +206,47 @@ describe('GlobeComponent', () => {
     expect(fixture.componentInstance.zoom()).toBe(1.5);
   });
 
+  /** Dispatches a pointer-event of the pointer with the given id; jsdom has no PointerEvent, so the id is added to a MouseEvent. */
+  function dispatchPointerEventOf(pointerId: number, target: EventTarget, type: string, clientX: number, clientY: number): void {
+    const event = new MouseEvent(type, { clientX, clientY, bubbles: true });
+    Object.defineProperty(event, 'pointerId', { value: pointerId });
+    target.dispatchEvent(event);
+  }
+
+  /** Simulates two fingers on the given target which are pressed at the given distance and moved to the other distance. */
+  function pinch(target: Element, distanceBefore: number, distanceAfter: number): void {
+    dispatchPointerEventOf(1, target, 'pointerdown', center - distanceBefore / 2, center);
+    dispatchPointerEventOf(2, target, 'pointerdown', center + distanceBefore / 2, center);
+    dispatchPointerEventOf(2, window, 'pointermove', center - distanceBefore / 2 + distanceAfter, center);
+    dispatchPointerEventOf(1, window, 'pointerup', center - distanceBefore / 2, center);
+    dispatchPointerEventOf(2, window, 'pointerup', center - distanceBefore / 2 + distanceAfter, center);
+    target.dispatchEvent(new MouseEvent('click', { clientX: center, clientY: center, bubbles: true }));
+    fixture.detectChanges();
+  }
+
+  it('zooms in when two fingers are moved apart', () => {
+    pinch(countryPath('Germany') as SVGPathElement, 100, 200);
+
+    expect(fixture.componentInstance.zoom()).toBe(2);
+  });
+
+  it('zooms out when two fingers are moved together', () => {
+    fixture.componentInstance.zoom.set(4);
+
+    pinch(countryPath('Germany') as SVGPathElement, 200, 100);
+
+    expect(fixture.componentInstance.zoom()).toBe(2);
+  });
+
+  it('neither rotates the globe nor selects a country by a pinch', () => {
+    const rotationBefore = fixture.componentInstance.rotation();
+
+    pinch(countryPath('Germany') as SVGPathElement, 100, 200);
+
+    expect(fixture.componentInstance.rotation()).toEqual(rotationBefore);
+    expect(popup()).toBeNull();
+  });
+
   it('zooms out with the zoom-out-button', () => {
     fixture.componentInstance.zoom.set(3);
 

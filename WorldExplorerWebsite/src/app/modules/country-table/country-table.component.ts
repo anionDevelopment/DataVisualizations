@@ -5,6 +5,7 @@ import { MatTableModule } from '@angular/material/table';
 import { CountryData } from '../country-data/country-data';
 import { CountryDataRepository } from '../country-data/country-data-repository';
 import { countryProperties } from '../country-data/country-facts';
+import { injectIsCompactLayout } from '../layout/compact-layout';
 
 /** A value by which a row is sorted, or null if it is not known. */
 type SortValue = string | number | null;
@@ -38,8 +39,14 @@ const textCollator = new Intl.Collator('en-US');
   imports: [MatTableModule, MatSortModule],
   templateUrl: './country-table.component.html',
   styleUrl: './country-table.component.scss',
+  host: {
+    '[class.compact-layout]': 'isCompactLayout()',
+  },
 })
 export class CountryTableComponent {
+
+  /** Whether the compact layout of a smartphone which is held upright is active; it makes the cells narrower. */
+  public readonly isCompactLayout = injectIsCompactLayout();
 
   public readonly columns = countryProperties;
   public readonly positionColumnKey = positionColumnKey;

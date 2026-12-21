@@ -29,3 +29,32 @@ main {
 .view {
   padding-top: 1rem;
 }
+
+/*
+ * The compact layout of a smartphone which is held upright (see compact-layout.ts). The spaces around the content are smaller,
+ * so that the globe and the table get as much of the narrow screen as possible, and the title is smaller, so that it fits next
+ * to the menu-button and the color-scheme-toggle-button without making the page wider than the screen.
+ */
+:host(.compact-layout) {
+  .toolbar {
+    padding-inline: 0.5rem;
+    gap: 0.25rem;
+  }
+
+  .toolbar-title {
+    font: var(--mat-sys-title-medium);
+    /* Allows the title to become narrower than its text, so that it is cut off with an ellipsis instead of widening the page. */
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  main {
+    padding: 0 0.5rem 0.5rem;
+  }
+
+  .view {
+    padding-top: 0.5rem;
+  }
+}
