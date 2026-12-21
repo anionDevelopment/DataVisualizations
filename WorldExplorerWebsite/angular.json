@@ -67,6 +67,11 @@
                 "glob": "*.json",
                 "input": "Other/Resources/CountryData",
                 "output": "data"
+              },
+              {
+                "glob": "LICENSE.md",
+                "input": "node_modules/country-flag-emoji-polyfill",
+                "output": "licenses/TwemojiCountryFlags"
               }
             ],
             "styles": [

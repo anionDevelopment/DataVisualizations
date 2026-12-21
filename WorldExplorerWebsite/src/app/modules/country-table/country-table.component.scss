@@ -33,3 +33,15 @@
 .cell-value {
   max-width: 20rem;
 }
+
+/*
+ * The position of a row in the current order is its rank regarding the sorted column. The column is sticky, so that the rank is
+ * visible while the table is scrolled horizontally to the sorted column. A sticky cell needs an opaque background, otherwise
+ * the cells which are scrolled below it would shine through.
+ */
+.mat-column-position {
+  text-align: end;
+  white-space: nowrap;
+  background-color: var(--mat-sys-surface);
+  border-inline-end: 1px solid var(--mat-sys-outline-variant);
+}
