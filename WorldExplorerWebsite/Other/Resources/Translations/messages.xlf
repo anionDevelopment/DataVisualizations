@@ -75,7 +75,7 @@
     </unit>
     <unit id="showAllCallingCodes">
       <notes>
-        <note category="location">src/app/modules/calling-codes/calling-codes.component.html:4</note>
+        <note category="location">src/app/modules/calling-codes/calling-codes.component.html:2</note>
       </notes>
       <segment>
         <source>Show all calling codes</source>
@@ -283,7 +283,7 @@
     </unit>
     <unit id="loadingCountryData">
       <notes>
-        <note category="location">src/app/modules/country-table/country-table.component.html:27,28</note>
+        <note category="location">src/app/modules/country-table/country-table.component.html:25,26</note>
       </notes>
       <segment>
         <source>Loading the data of the countries...</source>
@@ -307,7 +307,7 @@
     </unit>
     <unit id="closePopup">
       <notes>
-        <note category="location">src/app/modules/globe/globe.component.html:16</note>
+        <note category="location">src/app/modules/globe/globe.component.html:20</note>
       </notes>
       <segment>
         <source>Close</source>
@@ -315,7 +315,7 @@
     </unit>
     <unit id="zoomIn">
       <notes>
-        <note category="location">src/app/modules/globe/globe.component.html:49</note>
+        <note category="location">src/app/modules/globe/globe.component.html:55</note>
       </notes>
       <segment>
         <source>Zoom in</source>
@@ -323,7 +323,7 @@
     </unit>
     <unit id="zoomOut">
       <notes>
-        <note category="location">src/app/modules/globe/globe.component.html:52</note>
+        <note category="location">src/app/modules/globe/globe.component.html:58</note>
       </notes>
       <segment>
         <source>Zoom out</source>
@@ -331,7 +331,7 @@
     </unit>
     <unit id="selectCountry">
       <notes>
-        <note category="location">src/app/modules/globe/globe.component.ts:335</note>
+        <note category="location">src/app/modules/globe/globe.component.ts:391</note>
       </notes>
       <segment>
         <source>Select <ph id="0" equiv="country" disp="nameOfCountry" /></source>

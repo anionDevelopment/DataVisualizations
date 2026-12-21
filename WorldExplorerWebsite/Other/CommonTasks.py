@@ -1,3 +1,4 @@
+import json
 import os
 from ScriptCollection.GeneralUtilities import GeneralUtilities
 from ScriptCollection.TFCPS.NodeJS.TFCPS_CodeUnitSpecific_NodeJS import TFCPS_CodeUnitSpecific_NodeJS_Functions,TFCPS_CodeUnitSpecific_NodeJS_CLI
@@ -31,15 +32,90 @@ def write_commit_id_file(codeunit_folder: str) -> None:
     write_typescript_constant_file(codeunit_folder, COMMIT_ID_FILE, "The first characters of the id of the commit the application is built from.", "codeunitCommitId", commit_id)
 
 
+# The map of the globe is the 1:110m-scale-dataset of Natural Earth (see country-repository.ts), which does not contain the
+# small countries and islands (for example Andorra, Monaco or the Maldives). They are taken from the 1:50m-scale-dataset of the
+# same package and written into this file, which is not committed (see the .gitignore of the codeunit), because it is derived
+# from the installed package. Only the missing countries are taken and not the whole 1:50m-dataset, because drawing the whole
+# dataset takes about seven times as long as drawing the 1:110m-dataset, which would make the rotation of the globe jerky.
+WORLD_ATLAS_FOLDER = "node_modules/world-atlas"
+SMALL_COUNTRIES_FILE = "src/app/modules/globe/generated/small-countries.json"
+COORDINATE_DECIMALS = 4
+
+
+def decode_arcs(topology: dict) -> list[list[list[float]]]:
+    """Returns the arcs of the given quantized TopoJSON-topology as lists of [longitude, latitude]."""
+    scale_x, scale_y = topology["transform"]["scale"]
+    translate_x, translate_y = topology["transform"]["translate"]
+    result = []
+    for arc in topology["arcs"]:
+        x = 0
+        y = 0
+        points = []
+        for delta_x, delta_y in arc:
+            x += delta_x
+            y += delta_y
+            points.append([round(x * scale_x + translate_x, COORDINATE_DECIMALS), round(y * scale_y + translate_y, COORDINATE_DECIMALS)])
+        result.append(points)
+    return result
+
+
+def decode_ring(arc_indices: list[int], arcs: list[list[list[float]]]) -> list[list[float]]:
+    """Joins the given arcs to one ring; a negative index ~i references the arc i in reverse direction (see the TopoJSON-specification)."""
+    ring = []
+    for arc_index in arc_indices:
+        points = arcs[arc_index] if arc_index >= 0 else list(reversed(arcs[~arc_index]))
+        # Consecutive arcs share their end- and start-point, which is contained only once in the ring.
+        ring.extend(points if len(ring) == 0 else points[1:])
+    return ring
+
+
+def to_feature(geometry: dict, arcs: list[list[list[float]]]) -> dict:
+    if geometry["type"] == "Polygon":
+        coordinates = [decode_ring(ring, arcs) for ring in geometry["arcs"]]
+    elif geometry["type"] == "MultiPolygon":
+        coordinates = [[decode_ring(ring, arcs) for ring in polygon] for polygon in geometry["arcs"]]
+    else:
+        raise ValueError(f"The geometry of \"{geometry['properties']['name']}\" has the unsupported type \"{geometry['type']}\".")
+    return {
+        "type": "Feature",
+        "id": geometry["id"],
+        "properties": {"name": geometry["properties"]["name"]},
+        "geometry": {"type": geometry["type"], "coordinates": coordinates},
+    }
+
+
+def write_small_countries_file(codeunit_folder: str) -> None:
+    with open(os.path.join(codeunit_folder, WORLD_ATLAS_FOLDER, "countries-110m.json"), encoding="utf-8") as file:
+        coarse_geometries = json.load(file)["objects"]["countries"]["geometries"]
+    with open(os.path.join(codeunit_folder, WORLD_ATLAS_FOLDER, "countries-50m.json"), encoding="utf-8") as file:
+        detailed_topology = json.load(file)
+    coarse_names = {geometry["properties"]["name"] for geometry in coarse_geometries}
+    coarse_ids = {geometry.get("id") for geometry in coarse_geometries}
+    arcs = decode_arcs(detailed_topology)
+    # A geometry without a numeric code can not be assigned to the country-data, and a geometry whose code is contained in the
+    # coarse dataset already is a part of a country of the map (for example the Ashmore and Cartier Islands of Australia).
+    missing_geometries = [geometry for geometry in detailed_topology["objects"]["countries"]["geometries"]
+                          if geometry["properties"]["name"] not in coarse_names and geometry.get("id") is not None and geometry["id"] not in coarse_ids]
+    feature_collection = {"type": "FeatureCollection", "features": [to_feature(geometry, arcs) for geometry in missing_geometries]}
+    target_file = os.path.join(codeunit_folder, SMALL_COUNTRIES_FILE)
+    os.makedirs(os.path.dirname(target_file), exist_ok=True)
+    with open(target_file, "w", encoding="utf-8", newline="\n") as file:
+        json.dump(feature_collection, file, ensure_ascii=False, separators=(",", ":"))
+        file.write("\n")
+
+
 def common_tasks():
     tf:TFCPS_CodeUnitSpecific_NodeJS_Functions=TFCPS_CodeUnitSpecific_NodeJS_CLI.parse(__file__)
     version = tf.get_version_of_project()
     tf.do_common_tasks(version)#codeunit-version should always be the same as project-version
     codeunit_folder = tf.get_codeunit_folder()
     tf.tfcps_Tools_General.copy_product_resource_to_codeunit_resource_folder(codeunit_folder, "Logo")#the logo is delivered with the application, see the "assets"-section of angular.json
-    tf.tfcps_Tools_General.copy_product_resource_to_codeunit_resource_folder(codeunit_folder, "CountryData")#the country-data and the languages are delivered with the application as "data/Countries.json" and "data/Languages.json", see the "assets"-section of angular.json
+    # The country-data and the languages are delivered with the application as "data/Countries.json" and "data/Languages.json",
+    # see the "assets"-section of angular.json.
+    tf.tfcps_Tools_General.copy_product_resource_to_codeunit_resource_folder(codeunit_folder, "CountryData")
     write_typescript_constant_file(codeunit_folder, VERSION_FILE, "The version of the codeunit the application is built from.", "codeunitVersion", version)
     write_commit_id_file(codeunit_folder)
+    write_small_countries_file(codeunit_folder)
     #the same languages as the other web-applications of the products (for example ConSurvFrontend); the texts are extracted into
     #"Other/Resources/Translations" and translated by the task "Translate" (see "Other/Translate.py"), never manually
     tf.organize_translations(GeneralUtilities.get_common_supported_ui_languages_for_angular(True))

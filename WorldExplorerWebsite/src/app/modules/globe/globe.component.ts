@@ -2,7 +2,7 @@ import { Component, computed, ElementRef, inject, signal, viewChild } from '@ang
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath, GeoPermissibleObjects } from 'd3-geo';
+import { geoArea, geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath, GeoPermissibleObjects } from 'd3-geo';
 import { CallingCodesComponent } from '../calling-codes/calling-codes.component';
 import { CountryData } from '../country-data/country-data';
 import { CountryDataRepository } from '../country-data/country-data-repository';
@@ -45,6 +45,22 @@ function placementOnScreen(rectangle: DOMRect, isSquareAtTop: boolean): Placemen
 interface VisibleCountry {
   readonly country: Country;
   readonly path: string;
+}
+
+/** A country which is too small to be seen and clicked by its outline, together with the position of its marker on the globe. */
+interface CountryMarker {
+  readonly country: Country;
+  readonly x: number;
+  readonly y: number;
+}
+
+/** The properties of a country which are needed to decide whether it is shown by its outline or by a marker. */
+interface CountryExtent {
+  readonly country: Country;
+  /** The center of the country (see geoCentroid), at which its marker is shown. */
+  readonly center: GeographicCoordinates;
+  /** The side of a square of the same area as the country, as angle in radians (the square-root of its area in steradians). */
+  readonly size: number;
 }
 
 /**
@@ -99,6 +115,14 @@ const zoomStep = 1.5;
 const wheelZoomSensitivity = 0.002;
 /** The distance between the popup and the edge of the globe, in percent of the size of the globe. */
 const popupMarginInPercent = 3;
+/**
+ * A country whose size on the globe is smaller than this (in units of the coordinate-system of the svg-element) is shown by a
+ * marker instead of its outline, because its outline would be too small to be seen and to be clicked (for example Monaco). The
+ * decision depends on the zoom: a country which is shown by a marker at the zoom 1 is shown by its outline when it is zoomed in.
+ */
+const minimalCountrySize = 3;
+/** The radius of the marker of a small country in units of the coordinate-system of the svg-element. */
+export const countryMarkerRadius = 4;
 /** The distance in pixels which the pointer has to travel while it is pressed so that the gesture counts as drag and not as click. */
 const dragThreshold = 5;
 
@@ -167,10 +191,42 @@ export class GlobeComponent {
   public readonly spherePath = computed(() => this.toPath({ type: 'Sphere' }));
   public readonly graticulePath = computed(() => this.toPath(geoGraticule10()));
 
-  /** The countries which are at least partially on the visible side of the globe. */
-  public readonly visibleCountries = computed<VisibleCountry[]>(() => this.countries
-    .map(country => ({ country, path: this.toPath(country.feature) }))
-    .filter(visibleCountry => visibleCountry.path.length > 0));
+  /** The center and the size of every country, which do not change, so they are computed only once. */
+  private readonly countryExtents: readonly CountryExtent[] = this.countries.map(country => ({
+    country,
+    center: geoCentroid(country.feature),
+    size: Math.sqrt(geoArea(country.feature)),
+  }));
+
+  /** Whether the given country is so small at the current zoom that it is shown by a marker (see minimalCountrySize). */
+  private readonly isShownByMarker = computed(() => {
+    const radiusOnGlobe = radius * this.zoom();
+    return (extent: CountryExtent): boolean => extent.size * radiusOnGlobe < minimalCountrySize;
+  });
+
+  /** The countries which are shown by their outline and are at least partially on the visible side of the globe. */
+  public readonly visibleCountries = computed<VisibleCountry[]>(() => {
+    const isShownByMarker = this.isShownByMarker();
+    return this.countryExtents
+      .filter(extent => !isShownByMarker(extent))
+      .map(extent => ({ country: extent.country, path: this.toPath(extent.country.feature) }))
+      .filter(visibleCountry => visibleCountry.path.length > 0);
+  });
+
+  /** The markers of the countries which are too small to be shown by their outline and whose center is on the visible side of the globe. */
+  public readonly countryMarkers = computed<CountryMarker[]>(() => {
+    const isShownByMarker = this.isShownByMarker();
+    const rotation = this.rotation();
+    const centerOfView: GeographicCoordinates = [-rotation[0], -rotation[1]];
+    const projection = this.projection();
+    return this.countryExtents
+      .filter(extent => isShownByMarker(extent) && geoDistance(extent.center, centerOfView) < Math.PI / 2)
+      .map(extent => {
+        const [x, y] = projection(extent.center) as [number, number];
+        return { country: extent.country, x, y };
+      });
+  });
+  public readonly countryMarkerRadius = countryMarkerRadius;
 
   /** The highlighted outline of the selected country, or an empty string if no country is selected or if it is on the hidden side of the globe. */
   public readonly selectedCountryPath = computed(() => {

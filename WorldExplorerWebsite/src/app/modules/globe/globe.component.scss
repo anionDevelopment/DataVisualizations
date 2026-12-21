@@ -83,6 +83,15 @@
   }
 }
 
+/*
+ * A small country which is too small to be seen by its outline (see minimalCountrySize in globe.component.ts) is shown by a
+ * circle in the colors of a country, with a border which is stronger than the borders of the outlines, so that the circle is
+ * visible on the ocean and on a neighbor.
+ */
+.country-marker {
+  stroke-width: 1;
+}
+
 /* Drawn above all countries so that no neighbor covers a part of the borders. */
 .selected-country-border {
   fill: none;

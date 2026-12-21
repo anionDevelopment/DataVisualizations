@@ -429,13 +429,57 @@ describe('GlobeComponent', () => {
   });
 
   it('shows a bordering country which the globe does not contain without a link', () => {
+    const spain = createCountryData({ name: 'Spain', countryCodeIso3166Alpha3: 'ESP', countryCodeIso3166Numeric: '724', borderingCountries: ['GIB'] });
+    const gibraltar = createCountryData({ name: 'Gibraltar', countryCodeIso3166Alpha3: 'GIB', countryCodeIso3166Numeric: '292' });
+    deliverCountryData([spain, gibraltar]);
+
+    pressAndRelease(countryPath('Spain') as SVGPathElement, center, center, 0);
+
+    expect(popupFacts()).toContainEqual(['Bordering countries', 'GIB']);
+    expect(borderingCountryLinks()).toEqual([]);
+  });
+
+  it('links a small bordering country which the globe shows by a marker', () => {
     const france = createCountryData({ name: 'France', countryCodeIso3166Alpha3: 'FRA', countryCodeIso3166Numeric: '250', borderingCountries: ['AND'] });
     const andorra = createCountryData({ name: 'Andorra', countryCodeIso3166Alpha3: 'AND', countryCodeIso3166Numeric: '020' });
     deliverCountryData([france, andorra]);
 
     pressAndRelease(countryPath('France') as SVGPathElement, center, center, 0);
 
-    expect(popupFacts()).toContainEqual(['Bordering countries', 'AND']);
-    expect(borderingCountryLinks()).toEqual([]);
+    expect(borderingCountryLinks().map(link => link.textContent?.trim())).toEqual(['AND']);
+  });
+
+  function countryMarker(name: string): SVGCircleElement | null {
+    return element.querySelector(`circle.country-marker[aria-label="${name}"]`);
+  }
+
+  it('shows a country which is too small for its outline by a marker instead of its outline', () => {
+    expect(countryMarker('Monaco')).not.toBeNull();
+    expect(countryPath('Monaco')).toBeNull();
+  });
+
+  it('shows a large country by its outline and not by a marker', () => {
+    expect(countryPath('Germany')).not.toBeNull();
+    expect(countryMarker('Germany')).toBeNull();
+  });
+
+  it('shows a small country by its outline instead of its marker when the globe is zoomed in far enough', () => {
+    fixture.componentInstance.zoom.set(8);
+    fixture.componentInstance.rotation.set([-1.5, -42.5]);
+    fixture.detectChanges();
+
+    expect(countryPath('Andorra')).not.toBeNull();
+    expect(countryMarker('Andorra')).toBeNull();
+  });
+
+  it('selects a small country by a click on its marker', () => {
+    const marker = countryMarker('Malta') as SVGCircleElement;
+    const x = Number(marker.getAttribute('cx'));
+    const y = Number(marker.getAttribute('cy'));
+
+    pressAndRelease(marker, x, y, 0);
+
+    expect(popupName()).toBe('Malta');
+    expect(marker.classList).toContain('selected');
   });
 });
