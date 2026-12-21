@@ -1,6 +1,15 @@
 name: buildpipeline
 on:
-  push:
+  workflow_dispatch:
+    inputs:
+      TargetEnvironmentType:
+        description: "Target environment-type for the build (e.g. QualityCheck, Productive)."
+        required: false
+        default: QualityCheck
+      FastLane:
+        description: "Fast lane for build-pipeline"
+        required: false
+        default: false
 env:
   IS_RUNNING_IN_SERVER_PIPELINE: "true"
   IS_RUNNING_IN_GITHUB_PIPELINE: "true"
