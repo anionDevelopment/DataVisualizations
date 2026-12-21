@@ -21,8 +21,11 @@ WorldExplorer provides both endpoints for the following reasons:
 
 ## Routes
 
-`WorldExplorerWebsite` is built for one culture only, so the root of the build-result is the application itself. A route
-which is not a file is answered with the `index.html`, so the router of the application decides what the route means.
+`WorldExplorerWebsite` is built once per language into a folder of that language (for example `/de/`). A path inside such
+a folder is answered with the file or, if it is not a file, with the `index.html` of that language, so the router of the
+application decides what the route means. A path without a language (for example `/`) is answered with the culture-chooser,
+which redirects the browser into the folder of the language which fits its settings best. `/3rdpartylicenses.txt` contains
+the licenses of the third-party-software which the website contains.
 
 ## Maintenance-mode
 
@@ -34,6 +37,27 @@ unavailable on purpose and not permanently gone.
 Create that file in the mounted `Configuration`-folder to switch the maintenance-mode on and delete it to switch it
 off again. nginx evaluates the existence of the file per request, so neither switch requires a restart of the
 container.
+
+## Environment-variables
+
+| Name         | Required | Content                                                                                                                                                     |
+| ------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ImprintUrl` | no       | The absolute http- or https-address of the imprint of the operator. If it is set, the menu of the website contains the entry "Impressum" which links to it. |
+
+The container writes these values into the file `/Workspace/Application/Frontend/RuntimeConfiguration.json` when it
+starts, which is served as `assets/RuntimeConfiguration.json` of the website in every language, and the website reads that
+file when it is opened, so one image can be used by every installation and a change only requires a
+restart of the container. An `ImprintUrl` which is not an absolute http- or https-address, or which contains a space, a
+quote or a backslash, stops the container with an error, so that a wrong configuration is noticed immediately.
+
+Example (in the `docker-compose.yml`):
+
+```yaml
+services:
+  worldexplorer:
+    environment:
+    - ImprintUrl=https://example.com/imprint
+```
 
 ## Health-check
 

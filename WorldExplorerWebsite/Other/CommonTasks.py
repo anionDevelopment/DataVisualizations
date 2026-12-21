@@ -1,4 +1,5 @@
 import os
+from ScriptCollection.GeneralUtilities import GeneralUtilities
 from ScriptCollection.TFCPS.NodeJS.TFCPS_CodeUnitSpecific_NodeJS import TFCPS_CodeUnitSpecific_NodeJS_Functions,TFCPS_CodeUnitSpecific_NodeJS_CLI
 
 # The folder of the files which state the version and the commit the application is built from; the menu shows both.
@@ -39,6 +40,9 @@ def common_tasks():
     tf.tfcps_Tools_General.copy_product_resource_to_codeunit_resource_folder(codeunit_folder, "CountryData")#the country-data and the languages are delivered with the application as "data/Countries.json" and "data/Languages.json", see the "assets"-section of angular.json
     write_typescript_constant_file(codeunit_folder, VERSION_FILE, "The version of the codeunit the application is built from.", "codeunitVersion", version)
     write_commit_id_file(codeunit_folder)
+    #the same languages as the other web-applications of the products (for example ConSurvFrontend); the texts are extracted into
+    #"Other/Resources/Translations" and translated by the task "Translate" (see "Other/Translate.py"), never manually
+    tf.organize_translations(GeneralUtilities.get_common_supported_ui_languages_for_angular(True))
 
 if __name__ == "__main__":
     common_tasks()

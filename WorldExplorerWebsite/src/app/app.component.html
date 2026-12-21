@@ -1,23 +1,37 @@
 <mat-toolbar class="toolbar">
-  <button mat-icon-button type="button" aria-label="Open the menu" (click)="menu.toggle()">
+  <button mat-icon-button type="button" aria-label="Open the menu" i18n-aria-label="@@openMenu" [attr.aria-expanded]="menu.opened" (click)="menu.toggle()">
     <mat-icon>menu</mat-icon>
   </button>
   <span class="toolbar-title">{{ title }}</span>
   <span class="toolbar-spacer"></span>
   <!-- The default is "system", so the color-scheme of the operating-system applies until the user chooses another one. -->
-  <ngx-darkmode-toggle-button aria-label="Color-scheme" lightLabel="Light" systemLabel="System" darkLabel="Dark"></ngx-darkmode-toggle-button>
+  <ngx-darkmode-toggle-button aria-label="Color-scheme" i18n-aria-label="@@colorScheme" lightLabel="Light" i18n-lightLabel="@@colorSchemeLight" systemLabel="System" i18n-systemLabel="@@colorSchemeSystem" darkLabel="Dark" i18n-darkLabel="@@colorSchemeDark"></ngx-darkmode-toggle-button>
 </mat-toolbar>
-<mat-sidenav-container class="content">
-  <mat-sidenav #menu mode="over" class="menu" aria-label="Menu"></mat-sidenav>
+<mat-sidenav-container class="content" [hasBackdrop]="false">
+  <!--
+    The menu lies above the content without a backdrop and does not close by a click outside of it or by the escape-key: it stays
+    open while the globe or the table is used and is only closed by the menu-button in the toolbar.
+  -->
+  <mat-sidenav #menu mode="over" [disableClose]="true" class="menu" aria-label="Menu" i18n-aria-label="@@menu">
+    <div class="menu-content">
+      <mat-nav-list>
+        <!-- The imprint is only shown if the installation is configured with one (see runtime-configuration.ts). -->
+        @if (imprintUrl(); as imprintUrl) {
+        <a mat-list-item [href]="imprintUrl" i18n="@@imprint">Impressum</a>
+        }
+      </mat-nav-list>
+      <div class="application-version">v{{ version }} ({{ commitId }})</div>
+    </div>
+  </mat-sidenav>
   <mat-sidenav-content>
     <main>
       <mat-tab-group class="views" mat-stretch-tabs="false" mat-align-tabs="center" animationDuration="0ms">
-        <mat-tab label="Globe">
+        <mat-tab label="Globe" i18n-label="@@globeTab">
           <div class="view">
             <app-globe></app-globe>
           </div>
         </mat-tab>
-        <mat-tab label="Table">
+        <mat-tab label="Table" i18n-label="@@tableTab">
           <!-- The table is only created when its tab is opened the first time, because it has many cells. -->
           <ng-template matTabContent>
             <div class="view">

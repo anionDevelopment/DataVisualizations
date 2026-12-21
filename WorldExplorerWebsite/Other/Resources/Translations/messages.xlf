@@ -1,0 +1,341 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="ngi18n" original="ng.template">
+    <unit id="openMenu">
+      <notes>
+        <note category="location">src/app/app.component.html:2</note>
+      </notes>
+      <segment>
+        <source>Open the menu</source>
+      </segment>
+    </unit>
+    <unit id="colorScheme">
+      <notes>
+        <note category="location">src/app/app.component.html:8</note>
+      </notes>
+      <segment>
+        <source>Color-scheme</source>
+      </segment>
+    </unit>
+    <unit id="colorSchemeLight">
+      <notes>
+        <note category="location">src/app/app.component.html:8</note>
+      </notes>
+      <segment>
+        <source>Light</source>
+      </segment>
+    </unit>
+    <unit id="colorSchemeSystem">
+      <notes>
+        <note category="location">src/app/app.component.html:8</note>
+      </notes>
+      <segment>
+        <source>System</source>
+      </segment>
+    </unit>
+    <unit id="colorSchemeDark">
+      <notes>
+        <note category="location">src/app/app.component.html:8</note>
+      </notes>
+      <segment>
+        <source>Dark</source>
+      </segment>
+    </unit>
+    <unit id="menu">
+      <notes>
+        <note category="location">src/app/app.component.html:15</note>
+      </notes>
+      <segment>
+        <source>Menu</source>
+      </segment>
+    </unit>
+    <unit id="imprint">
+      <notes>
+        <note category="location">src/app/app.component.html:20,22</note>
+      </notes>
+      <segment>
+        <source>Impressum</source>
+      </segment>
+    </unit>
+    <unit id="globeTab">
+      <notes>
+        <note category="location">src/app/app.component.html:29</note>
+      </notes>
+      <segment>
+        <source>Globe</source>
+      </segment>
+    </unit>
+    <unit id="tableTab">
+      <notes>
+        <note category="location">src/app/app.component.html:34</note>
+      </notes>
+      <segment>
+        <source>Table</source>
+      </segment>
+    </unit>
+    <unit id="showAllCallingCodes">
+      <notes>
+        <note category="location">src/app/modules/calling-codes/calling-codes.component.html:4</note>
+      </notes>
+      <segment>
+        <source>Show all calling codes</source>
+      </segment>
+    </unit>
+    <unit id="unknownValue">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:12</note>
+      </notes>
+      <segment>
+        <source>unknown</source>
+      </segment>
+    </unit>
+    <unit id="noItems">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:14</note>
+      </notes>
+      <segment>
+        <source>none</source>
+      </segment>
+    </unit>
+    <unit id="currencyDescription">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:58</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="name" disp="country.currencyNames[index]" /> (<ph id="1" equiv="code" disp="code" /> aka "<ph id="2" equiv="symbol" disp="country.currencySymbols[index]" />")</source>
+      </segment>
+    </unit>
+    <unit id="yes">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:62</note>
+      </notes>
+      <segment>
+        <source>yes</source>
+      </segment>
+    </unit>
+    <unit id="no">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:62</note>
+      </notes>
+      <segment>
+        <source>no</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.name">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:124</note>
+      </notes>
+      <segment>
+        <source>Name</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.officialName">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:125</note>
+      </notes>
+      <segment>
+        <source>Official name</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.countryCodeIso3166Alpha2">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:126</note>
+      </notes>
+      <segment>
+        <source>ISO 3166-1 alpha-2</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.countryCodeIso3166Alpha3">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:127</note>
+      </notes>
+      <segment>
+        <source>ISO 3166-1 alpha-3</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.countryCodeIso3166Numeric">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:128</note>
+      </notes>
+      <segment>
+        <source>ISO 3166-1 numeric</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.flagEmoji">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:129</note>
+      </notes>
+      <segment>
+        <source>Flag</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.officialLanguages">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:130</note>
+      </notes>
+      <segment>
+        <source>Official languages</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.currencyCodes">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:131</note>
+      </notes>
+      <segment>
+        <source>Currencies</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.capitals">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:132</note>
+      </notes>
+      <segment>
+        <source>Capitals</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.topLevelDomains">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:133</note>
+      </notes>
+      <segment>
+        <source>Top-level domains</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.callingCodes">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:134</note>
+      </notes>
+      <segment>
+        <source>Calling codes</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.borderingCountries">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:135</note>
+      </notes>
+      <segment>
+        <source>Bordering countries</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.areaInSquareKilometers">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:136</note>
+      </notes>
+      <segment>
+        <source>Area</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.landlocked">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:137</note>
+      </notes>
+      <segment>
+        <source>Landlocked</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.unitedNationsMember">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:138</note>
+      </notes>
+      <segment>
+        <source>Member of the United Nations</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.surfaceAreaInSquareKilometers">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:139</note>
+      </notes>
+      <segment>
+        <source>Surface area (World Bank)</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.population">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:140</note>
+      </notes>
+      <segment>
+        <source>Population</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.gdpInCurrentUsDollars">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:141</note>
+      </notes>
+      <segment>
+        <source>GDP</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.gdpPerCapitaInCurrentUsDollars">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:142</note>
+      </notes>
+      <segment>
+        <source>GDP per capita</source>
+      </segment>
+    </unit>
+    <unit id="countryProperty.humanDevelopmentIndex">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:143</note>
+      </notes>
+      <segment>
+        <source>Human Development Index</source>
+      </segment>
+    </unit>
+    <unit id="loadingCountryData">
+      <notes>
+        <note category="location">src/app/modules/country-table/country-table.component.html:27,28</note>
+      </notes>
+      <segment>
+        <source>Loading the data of the countries...</source>
+      </segment>
+    </unit>
+    <unit id="sortBy">
+      <notes>
+        <note category="location">src/app/modules/country-table/country-table.component.ts:63</note>
+      </notes>
+      <segment>
+        <source>Sort by <ph id="0" equiv="column" disp="columnLabel" /></source>
+      </segment>
+    </unit>
+    <unit id="globeDescription">
+      <notes>
+        <note category="location">src/app/modules/globe/globe.component.html:2</note>
+      </notes>
+      <segment>
+        <source>Globe. Drag it or use the arrow-keys to rotate it, use the mouse-wheel or the keys plus and minus to zoom, select a country to highlight its borders and to show its name and its properties, press escape to remove the selection.</source>
+      </segment>
+    </unit>
+    <unit id="closePopup">
+      <notes>
+        <note category="location">src/app/modules/globe/globe.component.html:16</note>
+      </notes>
+      <segment>
+        <source>Close</source>
+      </segment>
+    </unit>
+    <unit id="zoomIn">
+      <notes>
+        <note category="location">src/app/modules/globe/globe.component.html:49</note>
+      </notes>
+      <segment>
+        <source>Zoom in</source>
+      </segment>
+    </unit>
+    <unit id="zoomOut">
+      <notes>
+        <note category="location">src/app/modules/globe/globe.component.html:52</note>
+      </notes>
+      <segment>
+        <source>Zoom out</source>
+      </segment>
+    </unit>
+    <unit id="selectCountry">
+      <notes>
+        <note category="location">src/app/modules/globe/globe.component.ts:335</note>
+      </notes>
+      <segment>
+        <source>Select <ph id="0" equiv="country" disp="nameOfCountry" /></source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { openMenu, openTableTab, rotateGlobe, selectCountry, zoomIn } from './support/PageInteractions';
+import { configureImprint, expectImprintLinkInMenu, expectNoImprintLinkInMenu, openMenu, openTableTab, rotateGlobe, selectCountry, zoomIn } from './support/PageInteractions';
 import { expectPageToLookLikeBaseline, noInteraction } from './support/VisualRegression';
 
 /*
@@ -35,6 +35,14 @@ test.describe('Globe-page', () => {
     test('looks like the baseline-screenshot when the menu is opened', async ({ page }) => {
         await page.emulateMedia({ colorScheme: 'light' });
         await expectPageToLookLikeBaseline(page, '/', 'light-globe-page-with-opened-menu', openMenu);
+        await expectNoImprintLinkInMenu(page);
+    });
+
+    test('looks like the baseline-screenshot when the menu of an installation with an imprint is opened', async ({ page }) => {
+        await page.emulateMedia({ colorScheme: 'light' });
+        await configureImprint(page);
+        await expectPageToLookLikeBaseline(page, '/', 'light-globe-page-with-opened-menu-and-imprint', openMenu);
+        await expectImprintLinkInMenu(page);
     });
 
     test('looks like the baseline-screenshot in the dark color-scheme', async ({ page }) => {

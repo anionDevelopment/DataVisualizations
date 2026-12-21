@@ -159,6 +159,8 @@
 }
 
 .country-facts {
+  /* The background of the popup is dark in both color-schemes, so its links have their own color (see styles.scss). */
+  --calling-codes-link-color: var(--globe-popup-link-color);
   display: grid;
   grid-template-columns: 12rem minmax(0, 1fr);
   column-gap: 0.75rem;
@@ -249,8 +251,13 @@
     transform: none;
   }
 
+  /*
+   * The label-column is narrower than in the popup next to the anchor, but wide enough for the longest label ("Human Development
+   * Index") with a margin: a label which only just fits is wrapped by some browsers and not by others, because they measure a
+   * text slightly differently.
+   */
   .country-facts {
-    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
   }
 
   .zoom-controls {

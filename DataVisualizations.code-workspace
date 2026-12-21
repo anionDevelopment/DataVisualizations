@@ -60,6 +60,19 @@
         "allowcustomarguments": true
       },
       {
+        "label": "Translate",
+        "command": "python Translate.py",
+        "args": [],
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}/WorldExplorerWebsite/Other"
+        },
+        "aliases": [
+          "t"
+        ],
+        "allowcustomarguments": true
+      },
+      {
         "label": "Update: Visual-regression-baselines",
         "command": "python UpdateVisualRegressionBaselines.py",
         "args": [],

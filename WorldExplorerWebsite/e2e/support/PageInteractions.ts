@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import { expect, Page } from '@playwright/test';
 
 /*
  * The interactions which the testcases apply to a page before its screenshot is taken. They are shared by the testcases of the
@@ -52,4 +52,31 @@ export async function openTableTab(page: Page): Promise<void> {
 export async function openMenu(page: Page): Promise<void> {
     await pressButton(page, 'Open the menu');
     await page.locator('mat-sidenav.mat-drawer-opened').waitFor();
+}
+
+/* The address of the imprint with which the testcases configure the application; the domain is reserved for examples. */
+const exampleImprintUrl = 'https://example.com/imprint';
+
+/*
+ * Lets the application start with a runtime-configuration which has an imprint, as the container-image does when its
+ * environment-variable "ImprintUrl" is set; the file which is delivered with the application has none. It has to be called
+ * before the page is opened, because the application loads the configuration when it starts.
+ */
+export async function configureImprint(page: Page): Promise<void> {
+    await page.route('**/assets/RuntimeConfiguration.json', (route) => route.fulfill({ json: { imprintUrl: exampleImprintUrl } }));
+}
+
+/*
+ * Checks that the opened menu shows the link to the imprint which configureImprint configured, with its text, or that it shows no
+ * link to an imprint. This is checked explicitly and not only by the screenshot: the entry is a short text on a background which
+ * is only slightly darker than the menu, so its presence changes fewer pixels than the screenshot-comparison tolerates.
+ */
+export async function expectImprintLinkInMenu(page: Page): Promise<void> {
+    const imprintLink = page.locator('mat-sidenav').getByRole('link', { name: 'Impressum' });
+    await expect(imprintLink).toBeVisible();
+    await expect(imprintLink).toHaveAttribute('href', exampleImprintUrl);
+}
+
+export async function expectNoImprintLinkInMenu(page: Page): Promise<void> {
+    await expect(page.locator('mat-sidenav').getByRole('link')).toHaveCount(0);
 }

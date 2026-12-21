@@ -106,6 +106,36 @@ describe('GlobeComponent', () => {
     expect(parseFloat(popup()?.style.top ?? '')).toBeCloseTo(75, 5);
   });
 
+  it('shows the name of the country-data in the popup instead of the abbreviated name of the map', () => {
+    deliverCountryData([createCountryData({ name: 'South Sudan', countryCodeIso3166Alpha3: 'SSD', countryCodeIso3166Numeric: '728' })]);
+
+    pressKey(countryPath('S. Sudan') as SVGPathElement, 'Enter');
+
+    expect(popupName()).toBe('South Sudan');
+  });
+
+  function shownCallingCodes(): string | undefined {
+    return popupFacts().find(([label]) => label === 'Calling codes')?.[1].replace(/\s+/g, ' ');
+  }
+
+  it('shows only the first five calling-codes in the popup with the link "..."', () => {
+    deliverCountryData([createCountryData({ callingCodes: ['+1', '+2', '+3', '+4', '+5', '+6'] })]);
+
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
+
+    expect(shownCallingCodes()).toBe('+1, +2, +3, +4, +5, ...');
+  });
+
+  it('shows all calling-codes in the popup after a click on the link "..."', () => {
+    deliverCountryData([createCountryData({ callingCodes: ['+1', '+2', '+3', '+4', '+5', '+6'] })]);
+    pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
+
+    (popup()?.querySelector('button.expand-link') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(shownCallingCodes()).toBe('+1, +2, +3, +4, +5, +6');
+  });
+
   it('highlights the borders of only the most recently clicked country', () => {
     pressAndRelease(countryPath('Germany') as SVGPathElement, center, center, 0);
     const france = countryPath('France') as SVGPathElement;

@@ -1,5 +1,5 @@
 <div class="globe-container">
-  <svg #globe class="globe" [class.dragging]="isDragging()" [attr.viewBox]="viewBox" [attr.preserveAspectRatio]="preserveAspectRatio()" role="application" aria-label="Globe. Drag it or use the arrow-keys to rotate it, use the mouse-wheel or the keys plus and minus to zoom, select a country to highlight its borders and to show its name and its properties, press escape to remove the selection." tabindex="0" (pointerdown)="onPointerDown($event)" (click)="onBackgroundClick()" (wheel)="onWheel($event)" (keydown)="onKeyDown($event)">
+  <svg #globe class="globe" [class.dragging]="isDragging()" [attr.viewBox]="viewBox" [attr.preserveAspectRatio]="preserveAspectRatio()" role="application" i18n-aria-label="@@globeDescription" aria-label="Globe. Drag it or use the arrow-keys to rotate it, use the mouse-wheel or the keys plus and minus to zoom, select a country to highlight its borders and to show its name and its properties, press escape to remove the selection." tabindex="0" (pointerdown)="onPointerDown($event)" (click)="onBackgroundClick()" (wheel)="onWheel($event)" (keydown)="onKeyDown($event)">
     <path class="ocean" [attr.d]="spherePath()"></path>
     <path class="graticule" [attr.d]="graticulePath()"></path>
     @for (visibleCountry of visibleCountries(); track visibleCountry.country.key) {
@@ -13,7 +13,7 @@
     <div class="country-popup" role="status" [class.docked]="popup.anchoredPlacement === null" [class.opens-below]="popup.anchoredPlacement?.opensBelow" [style.left.%]="popup.anchoredPlacement?.leftInPercent" [style.top.%]="popup.anchoredPlacement?.topInPercent" [style.max-height.%]="popup.anchoredPlacement?.maxHeightInPercent">
       <div class="popup-header">
         <div class="country-name">{{ popup.name }}</div>
-        <button mat-icon-button type="button" class="close-button" aria-label="Close" (click)="clearSelection()">
+        <button mat-icon-button type="button" class="close-button" aria-label="Close" i18n-aria-label="@@closePopup" (click)="clearSelection()">
           <mat-icon>close</mat-icon>
         </button>
       </div>
@@ -26,7 +26,7 @@
           @for (borderingCountry of borderingCountries(); track borderingCountry.code; let last = $last) {
           <span class="bordering-country">
             @if (borderingCountry.country; as country) {
-            <button type="button" class="country-link" [attr.title]="borderingCountry.name" [attr.aria-label]="'Select ' + (borderingCountry.name ?? borderingCountry.code)" (click)="selectBorderingCountry(country)">{{ borderingCountry.code }}</button>
+            <button type="button" class="country-link" [attr.title]="borderingCountry.name" [attr.aria-label]="selectCountryDescription(borderingCountry.name ?? borderingCountry.code)" (click)="selectBorderingCountry(country)">{{ borderingCountry.code }}</button>
             } @else {
             <span [attr.title]="borderingCountry.name">{{ borderingCountry.code }}</span>
             } @if (!last) {
@@ -34,6 +34,10 @@
             }
           </span>
           }
+        </dd>
+        } @else if (fact.key === 'callingCodes' && selectedCallingCodes(); as callingCodes) {
+        <dd>
+          <app-calling-codes [callingCodes]="callingCodes"></app-calling-codes>
         </dd>
         } @else {
         <dd>{{ fact.value }}</dd>
@@ -44,10 +48,10 @@
     }
   </div>
   <div class="zoom-controls">
-    <button mat-mini-fab type="button" aria-label="Zoom in" (click)="zoomIn()">
+    <button mat-mini-fab type="button" aria-label="Zoom in" i18n-aria-label="@@zoomIn" (click)="zoomIn()">
       <mat-icon>add</mat-icon>
     </button>
-    <button mat-mini-fab type="button" aria-label="Zoom out" (click)="zoomOut()">
+    <button mat-mini-fab type="button" aria-label="Zoom out" i18n-aria-label="@@zoomOut" (click)="zoomOut()">
       <mat-icon>remove</mat-icon>
     </button>
   </div>

@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath, GeoPermissibleObjects } from 'd3-geo';
+import { CallingCodesComponent } from '../calling-codes/calling-codes.component';
 import { CountryData } from '../country-data/country-data';
 import { CountryDataRepository } from '../country-data/country-data-repository';
 import { CountryFact, describeCountry } from '../country-data/country-facts';
@@ -109,7 +110,7 @@ const dragThreshold = 5;
  */
 @Component({
   selector: 'app-globe',
-  imports: [MatButtonModule, MatIconModule],
+  imports: [MatButtonModule, MatIconModule, CallingCodesComponent],
   templateUrl: './globe.component.html',
   styleUrl: './globe.component.scss',
   host: {
@@ -187,11 +188,14 @@ export class GlobeComponent {
     if (selection === null) {
       return null;
     }
+    // The name is taken from the country-data, because the map abbreviates some names (for example "S. Sudan" for South Sudan);
+    // the name of the map is only shown for a territory without data and while the data is loaded.
+    const name = this.selectedCountryData()?.name ?? selection.country.name;
     if (this.isCompactLayout()) {
-      return { name: selection.country.name, anchoredPlacement: null };
+      return { name, anchoredPlacement: null };
     }
     const anchoredPlacement = this.anchoredPopupPlacement(selection);
-    return anchoredPlacement === null ? null : { name: selection.country.name, anchoredPlacement };
+    return anchoredPlacement === null ? null : { name, anchoredPlacement };
   });
 
   /**
@@ -246,6 +250,12 @@ export class GlobeComponent {
       return { code, name: borderingCountryData?.name ?? null, country: country ?? null };
     });
   });
+
+  /**
+   * The calling-codes of the selected country, which are shown by their own component (see CallingCodesComponent), or null if
+   * they are not known (then the popup shows the text of the fact, which is "unknown").
+   */
+  public readonly selectedCallingCodes = computed(() => this.selectedCountryData()?.callingCodes ?? null);
 
   /** The data of the selected country, or null if no country is selected, while the data is loaded or if there is no data of it. */
   private readonly selectedCountryData = computed<CountryData | null>(() => {
@@ -320,6 +330,11 @@ export class GlobeComponent {
    * point, so the popup is shown at the center of the country, and the globe is rotated so that this center is in the middle of
    * the view; otherwise the country and its popup could be on the hidden side of the globe or outside of the visible area.
    */
+  /** The text by which a screen-reader announces the link which selects the given bordering country. */
+  public selectCountryDescription(nameOfCountry: string): string {
+    return $localize`:@@selectCountry:Select ${nameOfCountry}:country:`;
+  }
+
   public selectBorderingCountry(country: Country): void {
     const center = geoCentroid(country.feature);
     this.rotation.set([-center[0], -center[1]]);

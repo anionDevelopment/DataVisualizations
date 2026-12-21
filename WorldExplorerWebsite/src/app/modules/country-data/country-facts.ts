@@ -9,11 +9,14 @@ export interface CountryFact {
 }
 
 /** The text which is shown instead of a value which is not known. */
-export const unknownValue = 'unknown';
+export const unknownValue = $localize`:@@unknownValue:unknown`;
 /** The text which is shown for an empty list. */
-export const noItems = 'none';
+export const noItems = $localize`:@@noItems:none`;
 
-/** The user-interface is English only, so the numbers are always formatted for English. */
+/**
+ * The numbers are formatted in the English notation in every language of the user-interface, because the values of the
+ * country-data (names, capitals, languages) are English as well and a page should not mix the notations of two languages.
+ */
 const locale = 'en-US';
 const wholeNumberFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
 const largeAmountFormat = new Intl.NumberFormat(locale, { notation: 'compact', compactDisplay: 'long', maximumFractionDigits: 2 });
@@ -52,11 +55,11 @@ function describeCurrencies(country: CountryData): string[] {
   if (country.currencyNames.length !== country.currencyCodes.length || country.currencySymbols.length !== country.currencyCodes.length) {
     throw new Error(`The lists of the currencies of "${country.name}" do not have the same number of items.`);
   }
-  return country.currencyCodes.map((code, index) => `${country.currencyNames[index]} (${code} aka "${country.currencySymbols[index]}")`);
+  return country.currencyCodes.map((code, index) => $localize`:@@currencyDescription:${country.currencyNames[index]}:name: (${code}:code: aka "${country.currencySymbols[index]}:symbol:")`);
 }
 
 function formatBoolean(value: boolean | null): string {
-  return formatOrUnknown(value, knownValue => knownValue ? 'yes' : 'no');
+  return formatOrUnknown(value, knownValue => knownValue ? $localize`:@@yes:yes` : $localize`:@@no:no`);
 }
 
 function formatArea(areaInSquareKilometers: number): string {
@@ -118,26 +121,26 @@ function describeCurrencyList(country: CountryData): string {
  * that year, so the years have no property of their own. A list is sorted by its formatted text.
  */
 export const countryProperties: readonly CountryProperty[] = [
-  { key: 'name', label: 'Name', describe: country => country.name, sorting: byText(country => country.name) },
-  { key: 'officialName', label: 'Official name', describe: country => country.officialName, sorting: byText(country => country.officialName) },
-  { key: 'countryCodeIso3166Alpha2', label: 'ISO 3166-1 alpha-2', describe: country => country.countryCodeIso3166Alpha2, sorting: byText(country => country.countryCodeIso3166Alpha2) },
-  { key: 'countryCodeIso3166Alpha3', label: 'ISO 3166-1 alpha-3', describe: country => country.countryCodeIso3166Alpha3, sorting: byText(country => country.countryCodeIso3166Alpha3) },
-  { key: 'countryCodeIso3166Numeric', label: 'ISO 3166-1 numeric', describe: country => country.countryCodeIso3166Numeric, sorting: byText(country => country.countryCodeIso3166Numeric) },
-  { key: 'flagEmoji', label: 'Flag', describe: country => country.flagEmoji, sorting: byText(country => country.flagEmoji) },
-  { key: 'officialLanguages', label: 'Official languages', describe: describeLanguages, sorting: byText(describeLanguages) },
-  { key: 'currencyCodes', label: 'Currencies', describe: describeCurrencyList, sorting: byText(describeCurrencyList) },
-  { key: 'capitals', label: 'Capitals', describe: country => formatList(country.capitals), sorting: byText(country => formatList(country.capitals)) },
-  { key: 'topLevelDomains', label: 'Top-level domains', describe: country => formatList(country.topLevelDomains), sorting: byText(country => formatList(country.topLevelDomains)) },
-  { key: 'callingCodes', label: 'Calling codes', describe: country => formatList(country.callingCodes), sorting: byText(country => formatList(country.callingCodes)) },
-  { key: 'borderingCountries', label: 'Bordering countries', describe: country => formatList(country.borderingCountries), sorting: byText(country => formatList(country.borderingCountries)) },
-  { key: 'areaInSquareKilometers', label: 'Area', describe: country => formatOrUnknown(country.areaInSquareKilometers, formatArea), sorting: byNumber(country => country.areaInSquareKilometers) },
-  { key: 'landlocked', label: 'Landlocked', describe: country => formatBoolean(country.landlocked), sorting: byText(country => booleanOrNull(country.landlocked)) },
-  { key: 'unitedNationsMember', label: 'Member of the United Nations', describe: country => formatBoolean(country.unitedNationsMember), sorting: byText(country => booleanOrNull(country.unitedNationsMember)) },
-  { key: 'surfaceAreaInSquareKilometers', label: 'Surface area (World Bank)', describe: country => withYear(country.surfaceAreaInSquareKilometers, country.surfaceAreaYear, formatArea), sorting: byNumber(country => country.surfaceAreaInSquareKilometers) },
-  { key: 'population', label: 'Population', describe: country => withYear(country.population, country.populationYear, value => wholeNumberFormat.format(value)), sorting: byNumber(country => country.population) },
-  { key: 'gdpInCurrentUsDollars', label: 'GDP', describe: country => withYear(country.gdpInCurrentUsDollars, country.gdpYear, value => `US$ ${largeAmountFormat.format(value)}`), sorting: byNumber(country => country.gdpInCurrentUsDollars) },
-  { key: 'gdpPerCapitaInCurrentUsDollars', label: 'GDP per capita', describe: country => withYear(country.gdpPerCapitaInCurrentUsDollars, country.gdpPerCapitaYear, value => `US$ ${wholeNumberFormat.format(value)}`), sorting: byNumber(country => country.gdpPerCapitaInCurrentUsDollars) },
-  { key: 'humanDevelopmentIndex', label: 'Human Development Index', describe: country => withYear(country.humanDevelopmentIndex, country.humanDevelopmentIndexYear, value => indexFormat.format(value)), sorting: byNumber(country => country.humanDevelopmentIndex) },
+  { key: 'name', label: $localize`:@@countryProperty.name:Name`, describe: country => country.name, sorting: byText(country => country.name) },
+  { key: 'officialName', label: $localize`:@@countryProperty.officialName:Official name`, describe: country => country.officialName, sorting: byText(country => country.officialName) },
+  { key: 'countryCodeIso3166Alpha2', label: $localize`:@@countryProperty.countryCodeIso3166Alpha2:ISO 3166-1 alpha-2`, describe: country => country.countryCodeIso3166Alpha2, sorting: byText(country => country.countryCodeIso3166Alpha2) },
+  { key: 'countryCodeIso3166Alpha3', label: $localize`:@@countryProperty.countryCodeIso3166Alpha3:ISO 3166-1 alpha-3`, describe: country => country.countryCodeIso3166Alpha3, sorting: byText(country => country.countryCodeIso3166Alpha3) },
+  { key: 'countryCodeIso3166Numeric', label: $localize`:@@countryProperty.countryCodeIso3166Numeric:ISO 3166-1 numeric`, describe: country => country.countryCodeIso3166Numeric, sorting: byText(country => country.countryCodeIso3166Numeric) },
+  { key: 'flagEmoji', label: $localize`:@@countryProperty.flagEmoji:Flag`, describe: country => country.flagEmoji, sorting: byText(country => country.flagEmoji) },
+  { key: 'officialLanguages', label: $localize`:@@countryProperty.officialLanguages:Official languages`, describe: describeLanguages, sorting: byText(describeLanguages) },
+  { key: 'currencyCodes', label: $localize`:@@countryProperty.currencyCodes:Currencies`, describe: describeCurrencyList, sorting: byText(describeCurrencyList) },
+  { key: 'capitals', label: $localize`:@@countryProperty.capitals:Capitals`, describe: country => formatList(country.capitals), sorting: byText(country => formatList(country.capitals)) },
+  { key: 'topLevelDomains', label: $localize`:@@countryProperty.topLevelDomains:Top-level domains`, describe: country => formatList(country.topLevelDomains), sorting: byText(country => formatList(country.topLevelDomains)) },
+  { key: 'callingCodes', label: $localize`:@@countryProperty.callingCodes:Calling codes`, describe: country => formatList(country.callingCodes), sorting: byText(country => formatList(country.callingCodes)) },
+  { key: 'borderingCountries', label: $localize`:@@countryProperty.borderingCountries:Bordering countries`, describe: country => formatList(country.borderingCountries), sorting: byText(country => formatList(country.borderingCountries)) },
+  { key: 'areaInSquareKilometers', label: $localize`:@@countryProperty.areaInSquareKilometers:Area`, describe: country => formatOrUnknown(country.areaInSquareKilometers, formatArea), sorting: byNumber(country => country.areaInSquareKilometers) },
+  { key: 'landlocked', label: $localize`:@@countryProperty.landlocked:Landlocked`, describe: country => formatBoolean(country.landlocked), sorting: byText(country => booleanOrNull(country.landlocked)) },
+  { key: 'unitedNationsMember', label: $localize`:@@countryProperty.unitedNationsMember:Member of the United Nations`, describe: country => formatBoolean(country.unitedNationsMember), sorting: byText(country => booleanOrNull(country.unitedNationsMember)) },
+  { key: 'surfaceAreaInSquareKilometers', label: $localize`:@@countryProperty.surfaceAreaInSquareKilometers:Surface area (World Bank)`, describe: country => withYear(country.surfaceAreaInSquareKilometers, country.surfaceAreaYear, formatArea), sorting: byNumber(country => country.surfaceAreaInSquareKilometers) },
+  { key: 'population', label: $localize`:@@countryProperty.population:Population`, describe: country => withYear(country.population, country.populationYear, value => wholeNumberFormat.format(value)), sorting: byNumber(country => country.population) },
+  { key: 'gdpInCurrentUsDollars', label: $localize`:@@countryProperty.gdpInCurrentUsDollars:GDP`, describe: country => withYear(country.gdpInCurrentUsDollars, country.gdpYear, value => `US$ ${largeAmountFormat.format(value)}`), sorting: byNumber(country => country.gdpInCurrentUsDollars) },
+  { key: 'gdpPerCapitaInCurrentUsDollars', label: $localize`:@@countryProperty.gdpPerCapitaInCurrentUsDollars:GDP per capita`, describe: country => withYear(country.gdpPerCapitaInCurrentUsDollars, country.gdpPerCapitaYear, value => `US$ ${wholeNumberFormat.format(value)}`), sorting: byNumber(country => country.gdpPerCapitaInCurrentUsDollars) },
+  { key: 'humanDevelopmentIndex', label: $localize`:@@countryProperty.humanDevelopmentIndex:Human Development Index`, describe: country => withYear(country.humanDevelopmentIndex, country.humanDevelopmentIndexYear, value => indexFormat.format(value)), sorting: byNumber(country => country.humanDevelopmentIndex) },
 ];
 
 /**

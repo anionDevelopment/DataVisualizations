@@ -71,6 +71,8 @@ html {
   /* The popup of a selected country contrasts with the page: dark on the light page. */
   --globe-popup-background-color: var(--mat-sys-inverse-surface);
   --globe-popup-text-color: var(--mat-sys-inverse-on-surface);
+  /* The popup has the inverse (dark) surface, on which the inverse primary color is the readable color of a link. */
+  --globe-popup-link-color: var(--mat-sys-inverse-primary);
 
   /*
    * The color-scheme-toggle-button of the toolbar sets the attribute "data-theme" on this element to "light" or "dark" and
@@ -101,6 +103,7 @@ html {
     /* The popup of a selected country stays dark in dark-mode, with a well readable gray text. */
     --globe-popup-background-color: var(--mat-sys-surface-container-high);
     --globe-popup-text-color: #c8c8c8;
+    --globe-popup-link-color: var(--mat-sys-primary);
   }
 
   @media (prefers-color-scheme: dark) {

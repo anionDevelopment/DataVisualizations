@@ -1,7 +1,10 @@
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+import { codeunitCommitId } from './modules/codeunit-information/codeunit-commit-id';
+import { codeunitVersion } from './modules/codeunit-information/codeunit-version';
+import { runtimeConfigurationAddress } from './modules/runtime-configuration/runtime-configuration';
 
 /** A storage which only exists in the memory of the test. */
 function createInMemoryStorage(): Storage {
@@ -69,6 +72,50 @@ describe('AppComponent', () => {
     expect(element.querySelector('mat-sidenav')?.classList).toContain('mat-drawer-opened');
   });
 
+  async function clickMenuButton(): Promise<void> {
+    (element.querySelector('button[aria-label="Open the menu"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+  }
+
+  function isMenuOpened(): boolean {
+    return element.querySelector('mat-sidenav')?.classList.contains('mat-drawer-opened') ?? false;
+  }
+
+  it('keeps the menu open when the globe is clicked', async () => {
+    await clickMenuButton();
+
+    (element.querySelector('app-globe svg') as SVGSVGElement).dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(isMenuOpened()).toBe(true);
+  });
+
+  it('keeps the menu open when the escape-key is pressed', async () => {
+    await clickMenuButton();
+
+    element.querySelector('mat-sidenav')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(isMenuOpened()).toBe(true);
+  });
+
+  it('closes the menu when the menu-button is clicked again', async () => {
+    await clickMenuButton();
+
+    await clickMenuButton();
+
+    expect(isMenuOpened()).toBe(false);
+  });
+
+  it('shows the content without a backdrop while the menu is open, so that the globe can still be used', async () => {
+    await clickMenuButton();
+
+    expect(element.querySelector('.mat-drawer-backdrop.mat-drawer-shown')).toBeNull();
+  });
+
   function tabLabels(): HTMLElement[] {
     return Array.from(element.querySelectorAll('[role="tab"]'));
   }
@@ -105,5 +152,34 @@ describe('AppComponent', () => {
     TestBed.tick();
 
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+  });
+
+  /** Answers the request of the runtime-configuration with a configuration which has the given imprint. */
+  function deliverRuntimeConfiguration(imprintUrl: string | null): void {
+    TestBed.inject(HttpTestingController).expectOne(runtimeConfigurationAddress).flush({ imprintUrl });
+    fixture.detectChanges();
+  }
+
+  function imprintLink(): HTMLAnchorElement | null {
+    return element.querySelector('mat-sidenav a[mat-list-item]');
+  }
+
+  it('links the imprint in the menu if the installation has one', () => {
+    deliverRuntimeConfiguration('https://example.com/imprint');
+
+    expect(imprintLink()?.textContent?.trim()).toBe('Impressum');
+    expect(imprintLink()?.getAttribute('href')).toBe('https://example.com/imprint');
+  });
+
+  it('shows no imprint in the menu if the installation has none', () => {
+    deliverRuntimeConfiguration(null);
+
+    expect(imprintLink()).toBeNull();
+  });
+
+  it('shows the version and the commit of the application in the menu', () => {
+    const version: HTMLElement | null = element.querySelector('mat-sidenav .application-version');
+
+    expect(version?.textContent?.trim()).toBe(`v${codeunitVersion} (${codeunitCommitId})`);
   });
 });

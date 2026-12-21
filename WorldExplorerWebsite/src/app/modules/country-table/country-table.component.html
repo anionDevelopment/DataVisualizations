@@ -7,9 +7,13 @@
     </ng-container>
     @for (column of columns; track column.key) {
     <ng-container [matColumnDef]="column.key">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header [start]="column.sorting.firstDirection" [sortActionDescription]="'Sort by ' + column.label">{{ column.label }}</th>
+      <th mat-header-cell *matHeaderCellDef mat-sort-header [start]="column.sorting.firstDirection" [sortActionDescription]="sortActionDescription(column.label)">{{ column.label }}</th>
       <td mat-cell *matCellDef="let row">
-        <div class="cell-value">{{ row.cells[column.key] }}</div>
+        <div class="cell-value">
+          @if (column.key === 'callingCodes') {
+          <app-calling-codes [callingCodes]="row.callingCodes"></app-calling-codes>
+          } @else { {{ row.cells[column.key] }} }
+        </div>
       </td>
     </ng-container>
     }
@@ -18,5 +22,5 @@
   </table>
 </div>
 } @else {
-<p class="loading" role="status">Loading the data of the countries...</p>
+<p class="loading" role="status" i18n="@@loadingCountryData">Loading the data of the countries...</p>
 }

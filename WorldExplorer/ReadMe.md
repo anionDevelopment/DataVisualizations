@@ -23,8 +23,10 @@ The image is built on Debian and installs nginx. The layout inside the container
 | `/Workspace/Configuration`                                                   | Mount-point for the configuration of a running container (currently only the optional file `MaintenanceMode.enabled`). |
 | `/Workspace/Logs`                                                            | Mount-point for the access-log and the error-log of the webserver.                                                     |
 
-The container listens on 8080 (HTTP) and on 443 (HTTPS, with the development-certificate). How it is meant to be
-hosted, which routes it answers and how the maintenance-mode is switched is documented in
+The container listens on 8080 (HTTP) and on 443 (HTTPS, with the development-certificate). When it starts,
+`EntryPoint.sh` writes the configuration of the website (`/Workspace/Application/Frontend/RuntimeConfiguration.json`, served as `assets/RuntimeConfiguration.json` of every language) from the
+environment-variables of the container (currently only the optional `ImprintUrl`). How it is meant to be hosted,
+which routes it answers, which environment-variables it has and how the maintenance-mode is switched is documented in
 [Usage.md](./Other/Reference/ReferenceContent/Articles/Usage.md).
 
 ## The development-certificate

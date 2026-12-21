@@ -1,7 +1,7 @@
 services:
   worldexplorer:
     container_name: worldexplorer
-    image: worldexplorer:1.1.0
+    image: worldexplorer:1.2.0
     ports:
     - 443:443
     volumes:

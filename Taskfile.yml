@@ -42,6 +42,16 @@ tasks:
       - runfrontend
       - rf
 
+  Translate:
+    desc: "Translate"
+    silent: true
+    dir: "./WorldExplorerWebsite/Other"
+    cmds:
+      - "python Translate.py {{.CLI_ARGS}}"
+    aliases:
+      - translate
+      - t
+
   UpdateVisualRegressionBaselines:
     desc: "Update: Visual-regression-baselines"
     silent: true

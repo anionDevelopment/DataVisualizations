@@ -19,6 +19,29 @@
 
 .menu {
   width: 16rem;
+  /*
+   * The menu has no backdrop which darkens the content (see app.component.html), so it is separated from the content by a border
+   * and a shadow; otherwise it would have the same color as the page behind it.
+   */
+  border-inline-end: 1px solid var(--mat-sys-outline-variant);
+  box-shadow: var(--mat-sys-level2);
+}
+
+/* The entries are at the top of the menu and the version is at its bottom. */
+.menu-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+mat-nav-list {
+  flex: 1;
+}
+
+.application-version {
+  padding: 0.75rem 1rem;
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
 }
 
 main {

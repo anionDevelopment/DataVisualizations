@@ -3,10 +3,10 @@ import { saveLayoutOfPage } from './PageLayout';
 
 /*
  * Elements whose content changes without a change of the layout. They are masked in every screenshot because
- * otherwise every release would invalidate all baseline-screenshots. The application currently has no such
- * element; the list exists so that such an element (a version-number for example) is masked at one place.
+ * otherwise every release would invalidate all baseline-screenshots. The version in the menu contains the id of
+ * the commit, so it even changes with every commit.
  */
-const selectorsOfVolatileElements: string[] = [];
+const selectorsOfVolatileElements: string[] = ['.application-version'];
 
 /*
  * Something a testcase does with the page after it was opened and before its screenshot is taken, for example

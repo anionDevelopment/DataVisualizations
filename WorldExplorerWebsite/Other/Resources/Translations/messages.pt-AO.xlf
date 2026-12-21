@@ -1,0 +1,383 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="pt-AO">
+  <file id="ngi18n" original="ng.template">
+    <unit id="openMenu">
+      <notes>
+        <note category="location">src/app/app.component.html:2</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Open the menu</source>
+        <target>Open the menu</target>
+      </segment>
+    </unit>
+    <unit id="colorScheme">
+      <notes>
+        <note category="location">src/app/app.component.html:8</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Color-scheme</source>
+        <target>Color-scheme</target>
+      </segment>
+    </unit>
+    <unit id="colorSchemeLight">
+      <notes>
+        <note category="location">src/app/app.component.html:8</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Light</source>
+        <target>Light</target>
+      </segment>
+    </unit>
+    <unit id="colorSchemeSystem">
+      <notes>
+        <note category="location">src/app/app.component.html:8</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>System</source>
+        <target>System</target>
+      </segment>
+    </unit>
+    <unit id="colorSchemeDark">
+      <notes>
+        <note category="location">src/app/app.component.html:8</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Dark</source>
+        <target>Dark</target>
+      </segment>
+    </unit>
+    <unit id="menu">
+      <notes>
+        <note category="location">src/app/app.component.html:11</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Menu</source>
+        <target>Menu</target>
+      </segment>
+    </unit>
+    <unit id="imprint">
+      <notes>
+        <note category="location">src/app/app.component.html:16,18</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Impressum</source>
+        <target>Impressum</target>
+      </segment>
+    </unit>
+    <unit id="globeTab">
+      <notes>
+        <note category="location">src/app/app.component.html:25</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Globe</source>
+        <target>Globe</target>
+      </segment>
+    </unit>
+    <unit id="tableTab">
+      <notes>
+        <note category="location">src/app/app.component.html:30</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Table</source>
+        <target>Table</target>
+      </segment>
+    </unit>
+    <unit id="showAllCallingCodes">
+      <notes>
+        <note category="location">src/app/modules/calling-codes/calling-codes.component.html:4</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Show all calling codes</source>
+        <target>Show all calling codes</target>
+      </segment>
+    </unit>
+    <unit id="unknownValue">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:12</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>unknown</source>
+        <target>unknown</target>
+      </segment>
+    </unit>
+    <unit id="noItems">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:14</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>none</source>
+        <target>none</target>
+      </segment>
+    </unit>
+    <unit id="currencyDescription">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:58</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source><ph id="0" equiv="name" disp="country.currencyNames[index]" /> (<ph id="1" equiv="code" disp="code" /> aka "<ph id="2" equiv="symbol" disp="country.currencySymbols[index]" />")</source>
+        <target><ph id="0" equiv="name" disp="country.currencyNames[index]" /> (<ph id="1" equiv="code" disp="code" /> aka "<ph id="2" equiv="symbol" disp="country.currencySymbols[index]" />")</target>
+      </segment>
+    </unit>
+    <unit id="yes">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:62</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>yes</source>
+        <target>yes</target>
+      </segment>
+    </unit>
+    <unit id="no">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:62</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>no</source>
+        <target>no</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.name">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:124</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Name</source>
+        <target>Name</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.officialName">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:125</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Official name</source>
+        <target>Official name</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.countryCodeIso3166Alpha2">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:126</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>ISO 3166-1 alpha-2</source>
+        <target>ISO 3166-1 alpha-2</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.countryCodeIso3166Alpha3">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:127</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>ISO 3166-1 alpha-3</source>
+        <target>ISO 3166-1 alpha-3</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.countryCodeIso3166Numeric">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:128</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>ISO 3166-1 numeric</source>
+        <target>ISO 3166-1 numeric</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.flagEmoji">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:129</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Flag</source>
+        <target>Flag</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.officialLanguages">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:130</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Official languages</source>
+        <target>Official languages</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.currencyCodes">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:131</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Currencies</source>
+        <target>Currencies</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.capitals">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:132</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Capitals</source>
+        <target>Capitals</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.topLevelDomains">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:133</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Top-level domains</source>
+        <target>Top-level domains</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.callingCodes">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:134</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Calling codes</source>
+        <target>Calling codes</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.borderingCountries">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:135</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Bordering countries</source>
+        <target>Bordering countries</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.areaInSquareKilometers">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:136</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Area</source>
+        <target>Area</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.landlocked">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:137</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Landlocked</source>
+        <target>Landlocked</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.unitedNationsMember">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:138</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Member of the United Nations</source>
+        <target>Member of the United Nations</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.surfaceAreaInSquareKilometers">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:139</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Surface area (World Bank)</source>
+        <target>Surface area (World Bank)</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.population">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:140</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Population</source>
+        <target>Population</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.gdpInCurrentUsDollars">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:141</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>GDP</source>
+        <target>GDP</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.gdpPerCapitaInCurrentUsDollars">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:142</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>GDP per capita</source>
+        <target>GDP per capita</target>
+      </segment>
+    </unit>
+    <unit id="countryProperty.humanDevelopmentIndex">
+      <notes>
+        <note category="location">src/app/modules/country-data/country-facts.ts:143</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Human Development Index</source>
+        <target>Human Development Index</target>
+      </segment>
+    </unit>
+    <unit id="loadingCountryData">
+      <notes>
+        <note category="location">src/app/modules/country-table/country-table.component.html:21,22</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Loading the data of the countries...</source>
+        <target>Loading the data of the countries...</target>
+      </segment>
+    </unit>
+    <unit id="sortBy">
+      <notes>
+        <note category="location">src/app/modules/country-table/country-table.component.ts:60</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Sort by <ph id="0" equiv="column" disp="columnLabel" /></source>
+        <target>Sort by <ph id="0" equiv="column" disp="columnLabel" /></target>
+      </segment>
+    </unit>
+    <unit id="globeDescription">
+      <notes>
+        <note category="location">src/app/modules/globe/globe.component.html:2</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Globe. Drag it or use the arrow-keys to rotate it, use the mouse-wheel or the keys plus and minus to zoom, select a country to highlight its borders and to show its name and its properties, press escape to remove the selection.</source>
+        <target>Globe. Drag it or use the arrow-keys to rotate it, use the mouse-wheel or the keys plus and minus to zoom, select a country to highlight its borders and to show its name and its properties, press escape to remove the selection.</target>
+      </segment>
+    </unit>
+    <unit id="closePopup">
+      <notes>
+        <note category="location">src/app/modules/globe/globe.component.html:16</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Close</source>
+        <target>Close</target>
+      </segment>
+    </unit>
+    <unit id="zoomIn">
+      <notes>
+        <note category="location">src/app/modules/globe/globe.component.html:47</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Zoom in</source>
+        <target>Zoom in</target>
+      </segment>
+    </unit>
+    <unit id="zoomOut">
+      <notes>
+        <note category="location">src/app/modules/globe/globe.component.html:50</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Zoom out</source>
+        <target>Zoom out</target>
+      </segment>
+    </unit>
+    <unit id="selectCountry">
+      <notes>
+        <note category="location">src/app/modules/globe/globe.component.ts:325</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Select <ph id="0" equiv="country" disp="nameOfCountry" /></source>
+        <target>Select <ph id="0" equiv="country" disp="nameOfCountry" /></target>
+      </segment>
+    </unit>
+  </file>
+</xliff>
